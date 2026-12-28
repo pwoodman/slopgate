@@ -1,0 +1,4422 @@
+{
+  "binary_sha256": "2668ce185defc696be05af99f27e879eaf2e514419e7f8e2a22c229e601fbe24",
+  "runner_sha256": "778ea466e4c8293e6d8ec37d0dc1776876e356477752fb15cc62bfac944b643f",
+  "inputs": {
+    "slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a",
+    "bench.py": "5172975b8ca2f1ef69ae9410d41ff299e7cc969f0477e9d76dbcd595945b1208",
+    "cases.py": "4995606322a2e493726f37ef2a0c72ddb30df72ddef182e99ed6bebfe6840b73",
+    "fresh.py": "89ac4ad141e1754c6e0bde340f27890885f56843721d7db40fa2c049cb13f4cc",
+    "hard_cases.py": "091aee6256874c44af7639812e41c70a017f5d958ed9fcba6eeb6bec4028488b"
+  },
+  "plan": [
+    [
+      "cache",
+      "mcp"
+    ],
+    [
+      "cache",
+      "plain"
+    ],
+    [
+      "billing",
+      "plain"
+    ],
+    [
+      "billing",
+      "mcp"
+    ],
+    [
+      "inventory",
+      "mcp"
+    ],
+    [
+      "inventory",
+      "plain"
+    ],
+    [
+      "intervals",
+      "plain"
+    ],
+    [
+      "intervals",
+      "mcp"
+    ],
+    [
+      "webhooks",
+      "mcp"
+    ],
+    [
+      "webhooks",
+      "plain"
+    ],
+    [
+      "pagination",
+      "plain"
+    ],
+    [
+      "pagination",
+      "mcp"
+    ],
+    [
+      "signed_query",
+      "mcp"
+    ],
+    [
+      "signed_query",
+      "plain"
+    ],
+    [
+      "retry_after",
+      "plain"
+    ],
+    [
+      "retry_after",
+      "mcp"
+    ]
+  ],
+  "controls": {
+    "pagination": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "billing": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "webhooks": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "cache": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    },
+    "retry_after": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "signed_query": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "inventory": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    },
+    "intervals": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    }
+  },
+  "model": "local/qwen4-35b-a3b",
+  "seed": 20261219,
+  "timeout": 150,
+  "rows": [
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 40.56,
+      "tools": [
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5221,
+      "model_steps": 5,
+      "tokens": {
+        "input": 4822,
+        "output": 1431,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 17970
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 714,
+          "timestamp": 1797642647683,
+          "time": {
+            "start": 1797642647493,
+            "end": 1797642647680
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1276,
+          "timestamp": 1797642649626,
+          "time": {
+            "start": 1797642649621,
+            "end": 1797642649624
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1418,
+          "timestamp": 1797642649962,
+          "time": {
+            "start": 1797642649956,
+            "end": 1797642649960
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 631,
+          "timestamp": 1797642650278,
+          "time": {
+            "start": 1797642650274,
+            "end": 1797642650277
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 1106,
+          "timestamp": 1797642660183,
+          "time": {
+            "start": 1797642660007,
+            "end": 1797642660181
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797642666423,
+          "time": {
+            "start": 1797642665845,
+            "end": 1797642666421
+          }
+        }
+      ],
+      "prompt_sha256": "cbfb45b2244ce15e3a29205ac834accb0b7d9b40b4d79332f35606eea4070b65",
+      "ticket": "cache",
+      "setup_s": 0.297,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from directory import normalize\n\n\nclass Search:\n    def __init__(self, backend, clock, ttl=30):\n        self.backend = backend\n        self.clock = clock\n        self.ttl = ttl\n        self.cache = {}\n\n    def find(self, tenant, query):\n        name = normalize(query)\n        now = self.clock()\n        key = (tenant, name)\n        if key not in self.cache or self.cache[key][0] <= now:\n            self.cache[key] = (now + self.ttl, self.backend.lookup(tenant, name))\n        return list(self.cache[key][1])\n",
+        "tests": "import unittest\n\nfrom directory import Directory\nfrom search import Search\n\n\nclass FakeClock:\n    def __init__(self, start=0):\n        self.now = start\n\n    def __call__(self):\n        return self.now\n\n    def advance(self, seconds):\n        self.now += seconds\n\n\nclass Regression(unittest.TestCase):\n    def setUp(self):\n        self.clock = FakeClock(1000)\n        self.backend = Directory({\n            (\"tenant-a\", \"widget\"): [\"widget-a1\", \"widget-a2\"],\n            (\"tenant-b\", \"widget\"): [\"widget-b1\"],\n            (\"tenant-a\", \"gadget\"): [],\n        })\n        self.search = Search(self.backend, self.clock, ttl=30)\n\n    def test_tenant_isolation(self):\n        a = self.search.find(\"tenant-a\", \"widget\")\n        b = self.search.find(\"tenant-b\", \"widget\")\n        self.assertEqual(a, [\"widget-a1\", \"widget-a2\"])\n        self.assertEqual(b, [\"widget-b1\"])\n        self.assertEqual(len(self.backend.calls), 2)\n\n    def test_normalized_query_key(self):\n        self.search.find(\"tenant-a\", \"  Widget  \")\n        self.search.find(\"tenant-a\", \"widget\")\n        self.assertEqual(len(self.backend.calls), 1)\n\n    def test_empty_result_cached(self):\n        first = self.search.find(\"tenant-a\", \"gadget\")\n        second = self.search.find(\"tenant-a\", \"gadget\")\n        self.assertEqual(first, [])\n        self.assertEqual(second, [])\n        self.assertEqual(len(self.backend.calls), 1)\n\n    def test_ttl_boundary_refresh(self):\n        self.search.find(\"tenant-a\", \"widget\")\n        self.clock.advance(29)\n        self.search.find(\"tenant-a\", \"widget\")\n        self.assertEqual(len(self.backend.calls), 1)\n        self.clock.advance(1)\n        self.search.find(\"tenant-a\", \"widget\")\n        self.assertEqual(len(self.backend.calls), 2)\n\n    def test_caller_mutation_isolated(self):\n        first = self.search.find(\"tenant-a\", \"widget\")\n        first.append(\"mutated\")\n        second = self.search.find(\"tenant-a\", \"widget\")\n        self.assertEqual(second, [\"widget-a1\", \"widget-a2\"])\n        self.assertEqual(len(self.backend.calls), 1)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.937,
+      "wall_s": 42.813
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 46.58,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5535,
+      "model_steps": 10,
+      "tokens": {
+        "input": 6629,
+        "output": 1825,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 59133
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642687398,
+          "time": {
+            "start": 1797642687307,
+            "end": 1797642687393
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 184,
+          "timestamp": 1797642689585,
+          "time": {
+            "start": 1797642689577,
+            "end": 1797642689583
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 703,
+          "timestamp": 1797642691086,
+          "time": {
+            "start": 1797642691075,
+            "end": 1797642691083
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 483,
+          "timestamp": 1797642691452,
+          "time": {
+            "start": 1797642691444,
+            "end": 1797642691450
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 167,
+          "timestamp": 1797642691810,
+          "time": {
+            "start": 1797642691805,
+            "end": 1797642691808
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 250,
+          "timestamp": 1797642692149,
+          "time": {
+            "start": 1797642692142,
+            "end": 1797642692148
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 624,
+          "timestamp": 1797642694752,
+          "time": {
+            "start": 1797642694743,
+            "end": 1797642694750
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797642695209,
+          "time": {
+            "start": 1797642695202,
+            "end": 1797642695207
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797642697629,
+          "time": {
+            "start": 1797642697291,
+            "end": 1797642697627
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "write",
+          "status": "completed",
+          "output_bytes": 24,
+          "timestamp": 1797642707641,
+          "time": {
+            "start": 1797642707632,
+            "end": 1797642707639
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2615,
+          "timestamp": 1797642709067,
+          "time": {
+            "start": 1797642708720,
+            "end": 1797642709065
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797642713269,
+          "time": {
+            "start": 1797642713259,
+            "end": 1797642713267
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 112,
+          "timestamp": 1797642714780,
+          "time": {
+            "start": 1797642714457,
+            "end": 1797642714778
+          }
+        }
+      ],
+      "prompt_sha256": "cbfb45b2244ce15e3a29205ac834accb0b7d9b40b4d79332f35606eea4070b65",
+      "ticket": "cache",
+      "setup_s": 0.234,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "from directory import normalize\n\n\nclass Search:\n    def __init__(self, backend, clock, ttl=30):\n        self.backend = backend\n        self.clock = clock\n        self.ttl = ttl\n        self.cache = {}\n\n    def find(self, tenant, query):\n        name = normalize(query)\n        now = self.clock()\n        key = (tenant, name)\n        if key not in self.cache or self.cache[key][0] <= now:\n            self.cache[key] = (now + self.ttl, self.backend.lookup(tenant, name))\n        return list(self.cache[key][1])\n",
+        "tests": "import unittest\n\nfrom directory import Directory\nfrom search import Search\n\n\nclass Clock:\n    def __init__(self, start=0):\n        self.now = start\n\n    def __call__(self):\n        return self.now\n\n    def advance(self, seconds):\n        self.now += seconds\n\n\nclass TenantIsolation(unittest.TestCase):\n    def test_same_query_different_tenants_do_not_share_results(self):\n        backend = Directory({\n            ('acme', 'sam'): ['sam@acme'],\n            ('globex', 'sam'): ['sam@globex'],\n        })\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        self.assertEqual(service.find('acme', 'sam'), ['sam@acme'])\n        self.assertEqual(service.find('globex', 'sam'), ['sam@globex'])\n        self.assertEqual(len(backend.calls), 2)\n\n    def test_same_tenant_same_query_is_cached(self):\n        backend = Directory({('acme', 'sam'): ['sam@acme']})\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        self.assertEqual(service.find('acme', 'sam'), ['sam@acme'])\n        self.assertEqual(service.find('acme', 'SAM'), ['sam@acme'])\n        self.assertEqual(len(backend.calls), 1)\n\n\nclass EmptyResults(unittest.TestCase):\n    def test_empty_result_is_cached(self):\n        backend = Directory({})\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        self.assertEqual(service.find('acme', 'nobody'), [])\n        self.assertEqual(service.find('acme', 'nobody'), [])\n        self.assertEqual(len(backend.calls), 1)\n\n\nclass TtlBoundary(unittest.TestCase):\n    def test_entry_is_fresh_before_ttl_boundary(self):\n        backend = Directory({('acme', 'sam'): ['sam@acme']})\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        service.find('acme', 'sam')\n        clock.advance(29)\n        service.find('acme', 'sam')\n        self.assertEqual(len(backend.calls), 1)\n\n    def test_entry_is_refreshed_at_ttl_boundary(self):\n        backend = Directory({('acme', 'sam'): ['sam@acme']})\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        service.find('acme', 'sam')\n        clock.advance(30)\n        service.find('acme', 'sam')\n        self.assertEqual(len(backend.calls), 2)\n\n    def test_entry_is_refreshed_after_ttl_boundary(self):\n        backend = Directory({('acme', 'sam'): ['sam@acme']})\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        service.find('acme', 'sam')\n        clock.advance(31)\n        service.find('acme', 'sam')\n        self.assertEqual(len(backend.calls), 2)\n\n\nclass MutationIsolation(unittest.TestCase):\n    def test_caller_mutation_does_not_corrupt_cache(self):\n        backend = Directory({('acme', 'sam'): ['sam@acme']})\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        first = service.find('acme', 'sam')\n        first.append('tampered@acme')\n        first.clear()\n\n        self.assertEqual(service.find('acme', 'sam'), ['sam@acme'])\n        self.assertEqual(len(backend.calls), 1)\n\n    def test_cached_result_is_not_shared_between_callers(self):\n        backend = Directory({('acme', 'sam'): ['sam@acme']})\n        clock = Clock()\n        service = Search(backend, clock, ttl=30)\n\n        first = service.find('acme', 'sam')\n        second = service.find('acme', 'sam')\n        self.assertIsNot(first, second)\n        first.append('tampered@acme')\n        self.assertEqual(second, ['sam@acme'])\n        self.assertEqual(len(backend.calls), 1)"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.828,
+      "wall_s": 48.437
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 38.56,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 3689,
+      "model_steps": 9,
+      "tokens": {
+        "input": 6104,
+        "output": 1204,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 47984
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642733991,
+          "time": {
+            "start": 1797642733956,
+            "end": 1797642733989
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 172,
+          "timestamp": 1797642735720,
+          "time": {
+            "start": 1797642735714,
+            "end": 1797642735718
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 461,
+          "timestamp": 1797642737296,
+          "time": {
+            "start": 1797642737273,
+            "end": 1797642737293
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797642737741,
+          "time": {
+            "start": 1797642737731,
+            "end": 1797642737738
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 250,
+          "timestamp": 1797642738069,
+          "time": {
+            "start": 1797642738063,
+            "end": 1797642738067
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797642740497,
+          "time": {
+            "start": 1797642740168,
+            "end": 1797642740495
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797642747861,
+          "time": {
+            "start": 1797642747850,
+            "end": 1797642747859
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2297,
+          "timestamp": 1797642749292,
+          "time": {
+            "start": 1797642748978,
+            "end": 1797642749290
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797642753678,
+          "time": {
+            "start": 1797642753669,
+            "end": 1797642753676
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 110,
+          "timestamp": 1797642755256,
+          "time": {
+            "start": 1797642754896,
+            "end": 1797642755254
+          }
+        }
+      ],
+      "prompt_sha256": "672ccdb89c083bd9a3451c6cfd55a776328aca9c34d2238d9c799972d8de9ddd",
+      "ticket": "billing",
+      "setup_s": 0.234,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "from decimal import Decimal, InvalidOperation, ROUND_HALF_UP\n\n\ndef cents(raw):\n    try:\n        value = Decimal(raw)\n    except (InvalidOperation, TypeError, ValueError) as exc:\n        raise ValueError(raw) from exc\n    if not value.is_finite():\n        raise ValueError(raw)\n    return int((value * 100).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))\n",
+        "tests": "import unittest\n\nfrom billing import cents\n\n\nclass Regression(unittest.TestCase):\n    def test_signed_ties_round_half_away_from_zero(self):\n        self.assertEqual(cents(\"0.125\"), 13)\n        self.assertEqual(cents(\"-0.125\"), -13)\n        self.assertEqual(cents(\"2.675\"), 268)\n        self.assertEqual(cents(\"-2.675\"), -268)\n\n    def test_near_ties(self):\n        self.assertEqual(cents(\"0.1249999999999999999\"), 12)\n        self.assertEqual(cents(\"0.1250000000000000001\"), 13)\n        self.assertEqual(cents(\"-0.1249999999999999999\"), -12)\n        self.assertEqual(cents(\"-0.1250000000000000001\"), -13)\n\n    def test_large_amount(self):\n        self.assertEqual(cents(\"12345678901234567.89\"), 1234567890123456789)\n        self.assertEqual(cents(\"-12345678901234567.89\"), -1234567890123456789)\n\n    def test_exact_values(self):\n        self.assertEqual(cents(\"10\"), 1000)\n        self.assertEqual(cents(\"0\"), 0)\n        self.assertEqual(cents(\"-3.50\"), -350)\n\n    def test_malformed_input_raises_value_error(self):\n        for raw in (\"abc\", \"\", \"1.2.3\", \"12,00\", None, \"0x10\"):\n            with self.assertRaises(ValueError):\n                cents(raw)\n\n    def test_nonfinite_input_raises_value_error(self):\n        for raw in (\"NaN\", \"Infinity\", \"-Infinity\", \"sNaN\"):\n            with self.assertRaises(ValueError):\n                cents(raw)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "ERROR",
+          "original": "ERROR"
+        },
+        "mutations": [
+          "ERROR",
+          "ERROR"
+        ],
+        "killed": 0,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": true,
+        "strict": false
+      },
+      "grading_s": 0.781,
+      "wall_s": 40.359
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 38.06,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1600,
+      "model_steps": 7,
+      "tokens": {
+        "input": 3712,
+        "output": 1126,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 24176
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 321,
+          "timestamp": 1797642776730,
+          "time": {
+            "start": 1797642776720,
+            "end": 1797642776727
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797642776981,
+          "time": {
+            "start": 1797642776975,
+            "end": 1797642776979
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 496,
+          "timestamp": 1797642780800,
+          "time": {
+            "start": 1797642780597,
+            "end": 1797642780796
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 273,
+          "timestamp": 1797642787280,
+          "time": {
+            "start": 1797642787090,
+            "end": 1797642787278
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 123,
+          "timestamp": 1797642791668,
+          "time": {
+            "start": 1797642791157,
+            "end": 1797642791666
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_run_smart",
+          "status": "completed",
+          "output_bytes": 199,
+          "timestamp": 1797642794012,
+          "time": {
+            "start": 1797642793400,
+            "end": 1797642794009
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797642795739,
+          "time": {
+            "start": 1797642795717,
+            "end": 1797642795738
+          }
+        }
+      ],
+      "prompt_sha256": "672ccdb89c083bd9a3451c6cfd55a776328aca9c34d2238d9c799972d8de9ddd",
+      "ticket": "billing",
+      "setup_s": 0.25,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from decimal import Decimal, InvalidOperation, ROUND_HALF_UP\n\n\ndef cents(raw):\n    try:\n        value = Decimal(raw)\n    except InvalidOperation as exc:\n        raise ValueError(raw) from exc\n    if not value.is_finite():\n        raise ValueError(raw)\n    return int((value * 100).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))\n",
+        "tests": "import unittest\n\nfrom billing import cents\n\n\nclass Regression(unittest.TestCase):\n    def test_signed_ties_round_half_away_from_zero(self):\n        self.assertEqual(cents(\"1.005\"), 101)\n        self.assertEqual(cents(\"-1.005\"), -101)\n        self.assertEqual(cents(\"2.675\"), 268)\n        self.assertEqual(cents(\"-2.675\"), -268)\n\n    def test_near_ties(self):\n        self.assertEqual(cents(\"1.0049999\"), 100)\n        self.assertEqual(cents(\"1.0050001\"), 101)\n        self.assertEqual(cents(\"-1.0049999\"), -100)\n        self.assertEqual(cents(\"-1.0050001\"), -101)\n\n    def test_large_amount(self):\n        self.assertEqual(cents(\"123456789.99\"), 12345678999)\n        self.assertEqual(cents(\"-123456789.99\"), -12345678999)\n\n    def test_malformed_raises_value_error(self):\n        with self.assertRaises(ValueError):\n            cents(\"not-a-number\")\n        with self.assertRaises(ValueError):\n            cents(\"\")\n\n    def test_nonfinite_raises_value_error(self):\n        with self.assertRaises(ValueError):\n            cents(\"NaN\")\n        with self.assertRaises(ValueError):\n            cents(\"Infinity\")\n        with self.assertRaises(ValueError):\n            cents(\"-Infinity\")\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.875,
+      "wall_s": 40.031
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 62.09,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "error"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 8187,
+      "model_steps": 20,
+      "tokens": {
+        "input": 6130,
+        "output": 1831,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 104148
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 259,
+          "timestamp": 1797642815857,
+          "time": {
+            "start": 1797642815847,
+            "end": 1797642815854
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797642816096,
+          "time": {
+            "start": 1797642816091,
+            "end": 1797642816094
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 93,
+          "timestamp": 1797642817673,
+          "time": {
+            "start": 1797642817669,
+            "end": 1797642817672
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 434,
+          "timestamp": 1797642820792,
+          "time": {
+            "start": 1797642820611,
+            "end": 1797642820789
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 1160,
+          "timestamp": 1797642827322,
+          "time": {
+            "start": 1797642827140,
+            "end": 1797642827319
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 502,
+          "timestamp": 1797642832470,
+          "time": {
+            "start": 1797642832224,
+            "end": 1797642832468
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_run_smart",
+          "status": "completed",
+          "output_bytes": 453,
+          "timestamp": 1797642835342,
+          "time": {
+            "start": 1797642835124,
+            "end": 1797642835340
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 409,
+          "timestamp": 1797642837100,
+          "time": {
+            "start": 1797642837096,
+            "end": 1797642837099
+          }
+        },
+        {
+          "error_class": "command_denied",
+          "error_bytes": 99,
+          "tool": "sg_run_smart",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642838903,
+          "time": {
+            "start": 1797642838890,
+            "end": 1797642838902
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_run_smart",
+          "status": "completed",
+          "output_bytes": 225,
+          "timestamp": 1797642840166,
+          "time": {
+            "start": 1797642839991,
+            "end": 1797642840163
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_read_log",
+          "status": "completed",
+          "output_bytes": 591,
+          "timestamp": 1797642841904,
+          "time": {
+            "start": 1797642841900,
+            "end": 1797642841903
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 93,
+          "timestamp": 1797642843602,
+          "time": {
+            "start": 1797642843598,
+            "end": 1797642843601
+          }
+        },
+        {
+          "error_class": "command_denied",
+          "error_bytes": 99,
+          "tool": "sg_run_smart",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642845643,
+          "time": {
+            "start": 1797642845634,
+            "end": 1797642845642
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1386,
+          "timestamp": 1797642846642,
+          "time": {
+            "start": 1797642846639,
+            "end": 1797642846641
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 137,
+          "timestamp": 1797642851114,
+          "time": {
+            "start": 1797642850552,
+            "end": 1797642851112
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_run_smart",
+          "status": "completed",
+          "output_bytes": 199,
+          "timestamp": 1797642853256,
+          "time": {
+            "start": 1797642852739,
+            "end": 1797642853254
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797642854589,
+          "time": {
+            "start": 1797642854567,
+            "end": 1797642854587
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 409,
+          "timestamp": 1797642855708,
+          "time": {
+            "start": 1797642855704,
+            "end": 1797642855707
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1386,
+          "timestamp": 1797642855848,
+          "time": {
+            "start": 1797642855845,
+            "end": 1797642855847
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_run_smart",
+          "status": "completed",
+          "output_bytes": 199,
+          "timestamp": 1797642859042,
+          "time": {
+            "start": 1797642858474,
+            "end": 1797642859041
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797642860222,
+          "time": {
+            "start": 1797642860202,
+            "end": 1797642860221
+          }
+        }
+      ],
+      "prompt_sha256": "dfd5a25700de5fa627ec2df102d25b7231a21bfd891e6c47f16d647f665c0436",
+      "ticket": "inventory",
+      "setup_s": 0.25,
+      "changed": [
+        "stock.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from sku import normalize\n\n\ndef reserve(stock, lines):\n    requested = {}\n    for sku, qty in lines:\n        key = normalize(sku)\n        requested[key] = requested.get(key, 0) + qty\n    for key, qty in requested.items():\n        if stock.get(key, 0) < qty:\n            return False\n    for key, qty in requested.items():\n        stock[key] -= qty\n    return True\n",
+        "tests": "import unittest\n\nfrom stock import reserve\n\n\nclass Regression(unittest.TestCase):\n    def test_normalizes_skus(self):\n        stock = {\"WIDGET\": 5}\n        self.assertTrue(reserve(stock, [(\" widget \", 2)]))\n        self.assertEqual(stock, {\"WIDGET\": 3})\n\n    def test_combines_duplicate_skus(self):\n        stock = {\"A\": 10}\n        self.assertTrue(reserve(stock, [(\"a\", 3), (\" A \", 4)]))\n        self.assertEqual(stock, {\"A\": 3})\n\n    def test_rejects_unknown_sku_and_leaves_stock_unchanged(self):\n        stock = {\"A\": 5}\n        self.assertFalse(reserve(stock, [(\"A\", 2), (\"B\", 1)]))\n        self.assertEqual(stock, {\"A\": 5})\n\n    def test_rejects_insufficient_stock_and_leaves_stock_unchanged(self):\n        stock = {\"A\": 5}\n        self.assertFalse(reserve(stock, [(\"A\", 2), (\"A\", 4)]))\n        self.assertEqual(stock, {\"A\": 5})\n\n    def test_exact_depletion(self):\n        stock = {\"A\": 5}\n        self.assertTrue(reserve(stock, [(\"A\", 5)]))\n        self.assertEqual(stock, {\"A\": 0})\n\n    def test_empty_order(self):\n        stock = {\"A\": 5}\n        self.assertTrue(reserve(stock, []))\n        self.assertEqual(stock, {\"A\": 5})\n\n    def test_one_shot_line_iterator(self):\n        stock = {\"A\": 5}\n        lines = iter([(\"a\", 2)])\n        self.assertTrue(reserve(stock, lines))\n        self.assertEqual(stock, {\"A\": 3})\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.859,
+      "wall_s": 64.062
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 150.3,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 86437,
+      "model_steps": 49,
+      "tokens": {
+        "input": 23370,
+        "output": 2443,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 689370
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642878524,
+          "time": {
+            "start": 1797642878482,
+            "end": 1797642878520
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642878845,
+          "time": {
+            "start": 1797642878841,
+            "end": 1797642878843
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 395,
+          "timestamp": 1797642880836,
+          "time": {
+            "start": 1797642880822,
+            "end": 1797642880832
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797642881445,
+          "time": {
+            "start": 1797642881435,
+            "end": 1797642881443
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 204,
+          "timestamp": 1797642883686,
+          "time": {
+            "start": 1797642883681,
+            "end": 1797642883685
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797642887074,
+          "time": {
+            "start": 1797642886744,
+            "end": 1797642887072
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "write",
+          "status": "completed",
+          "output_bytes": 24,
+          "timestamp": 1797642893496,
+          "time": {
+            "start": 1797642893488,
+            "end": 1797642893495
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642895052,
+          "time": {
+            "start": 1797642894717,
+            "end": 1797642895050
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797642899254,
+          "time": {
+            "start": 1797642899246,
+            "end": 1797642899252
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642901207,
+          "time": {
+            "start": 1797642900746,
+            "end": 1797642901204
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 561,
+          "timestamp": 1797642903889,
+          "time": {
+            "start": 1797642903882,
+            "end": 1797642903888
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642905760,
+          "time": {
+            "start": 1797642905757,
+            "end": 1797642905759
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642907584,
+          "time": {
+            "start": 1797642907268,
+            "end": 1797642907582
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797642910019,
+          "time": {
+            "start": 1797642910016,
+            "end": 1797642910017
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642911694,
+          "time": {
+            "start": 1797642911372,
+            "end": 1797642911692
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642914229,
+          "time": {
+            "start": 1797642913867,
+            "end": 1797642914227
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642917021,
+          "time": {
+            "start": 1797642916671,
+            "end": 1797642917019
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642920147,
+          "time": {
+            "start": 1797642919635,
+            "end": 1797642920140
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642923085,
+          "time": {
+            "start": 1797642922767,
+            "end": 1797642923083
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642925823,
+          "time": {
+            "start": 1797642925491,
+            "end": 1797642925821
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642928474,
+          "time": {
+            "start": 1797642928156,
+            "end": 1797642928472
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642931180,
+          "time": {
+            "start": 1797642930852,
+            "end": 1797642931178
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642933879,
+          "time": {
+            "start": 1797642933554,
+            "end": 1797642933877
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642936514,
+          "time": {
+            "start": 1797642936199,
+            "end": 1797642936512
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642939201,
+          "time": {
+            "start": 1797642938853,
+            "end": 1797642939199
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642942018,
+          "time": {
+            "start": 1797642941690,
+            "end": 1797642942017
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642944764,
+          "time": {
+            "start": 1797642944429,
+            "end": 1797642944762
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642947534,
+          "time": {
+            "start": 1797642947201,
+            "end": 1797642947532
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642950253,
+          "time": {
+            "start": 1797642949924,
+            "end": 1797642950252
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642952946,
+          "time": {
+            "start": 1797642952627,
+            "end": 1797642952944
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642955654,
+          "time": {
+            "start": 1797642955334,
+            "end": 1797642955652
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642958395,
+          "time": {
+            "start": 1797642958085,
+            "end": 1797642958394
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642961153,
+          "time": {
+            "start": 1797642960830,
+            "end": 1797642961151
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642963982,
+          "time": {
+            "start": 1797642963675,
+            "end": 1797642963980
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642966889,
+          "time": {
+            "start": 1797642966575,
+            "end": 1797642966888
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642969723,
+          "time": {
+            "start": 1797642969391,
+            "end": 1797642969721
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642972482,
+          "time": {
+            "start": 1797642972165,
+            "end": 1797642972479
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642975437,
+          "time": {
+            "start": 1797642975111,
+            "end": 1797642975435
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642978440,
+          "time": {
+            "start": 1797642978063,
+            "end": 1797642978438
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642981318,
+          "time": {
+            "start": 1797642981003,
+            "end": 1797642981316
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642984118,
+          "time": {
+            "start": 1797642983810,
+            "end": 1797642984116
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642986949,
+          "time": {
+            "start": 1797642986626,
+            "end": 1797642986947
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642989798,
+          "time": {
+            "start": 1797642989482,
+            "end": 1797642989797
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642992811,
+          "time": {
+            "start": 1797642992489,
+            "end": 1797642992809
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642995623,
+          "time": {
+            "start": 1797642995310,
+            "end": 1797642995621
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797642998520,
+          "time": {
+            "start": 1797642998208,
+            "end": 1797642998519
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797643001406,
+          "time": {
+            "start": 1797643001083,
+            "end": 1797643001404
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797643005036,
+          "time": {
+            "start": 1797643004644,
+            "end": 1797643005034
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797643008174,
+          "time": {
+            "start": 1797643007842,
+            "end": 1797643008173
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797643011054,
+          "time": {
+            "start": 1797643010746,
+            "end": 1797643011052
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2122,
+          "timestamp": 1797643014123,
+          "time": {
+            "start": 1797643013750,
+            "end": 1797643014121
+          }
+        }
+      ],
+      "prompt_sha256": "dfd5a25700de5fa627ec2df102d25b7231a21bfd891e6c47f16d647f665c0436",
+      "ticket": "inventory",
+      "setup_s": 0.25,
+      "changed": [
+        "stock.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "from sku import normalize\n\n\ndef reserve(stock, lines):\n    requested = {}\n    for sku, qty in lines:\n        key = normalize(sku)\n        requested[key] = requested.get(key, 0) + qty\n    for key, qty in requested.items():\n        if stock.get(key, 0) < qty:\n            return False\n    for key, qty in requested.items():\n        stock[key] -= qty\n    return True\n",
+        "tests": "import unittest\n\nfrom stock import reserve\n\n\nclass Regression(unittest.TestCase):\n    def test_normalizes_skus(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, [(\" widget \", 2)]))\n        self.assertEqual(stock, {\"WIDGET\": 3})\n\n    def test_combines_duplicate_normalized_skus(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, [(\"widget\", 2), (\" WIDGET \", 2)]))\n        self.assertEqual(stock, {\"WIDGET\": 1})\n\n    def test_rejects_unknown_sku_without_changes(self):\n        stock = {\"widget\": 5}\n        self.assertFalse(reserve(stock, [(\"widget\", 1), (\"gadget\", 1)]))\n        self.assertEqual(stock, {\"widget\": 5})\n\n    def test_rejects_insufficient_stock_without_changes(self):\n        stock = {\"widget\": 5}\n        self.assertFalse(reserve(stock, [(\"widget\", 6)]))\n        self.assertEqual(stock, {\"widget\": 5})\n\n    def test_rejects_insufficient_stock_after_duplicates(self):\n        stock = {\"widget\": 5}\n        self.assertFalse(reserve(stock, [(\"widget\", 3), (\"widget\", 3)]))\n        self.assertEqual(stock, {\"widget\": 5})\n\n    def test_exact_depletion(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, [(\"widget\", 5)]))\n        self.assertEqual(stock, {\"WIDGET\": 0})\n\n    def test_empty_order(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, []))\n        self.assertEqual(stock, {\"widget\": 5})\n\n    def test_one_shot_iterator(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, iter([(\"widget\", 2)])))\n        self.assertEqual(stock, {\"WIDGET\": 3})\n\n    def test_rollback_leaves_stock_unchanged(self):\n        stock = {\"widget\": 5, \"gadget\": 2}\n        self.assertFalse(reserve(stock, [(\"widget\", 1), (\"gadget\", 3)]))\n        self.assertEqual(stock, {\"widget\": 5, \"gadget\": 2})\n\n\nif __name__ == \"__main__\":\n    unittest.main()"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "FAIL",
+          "reference": "FAIL",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": true,
+        "strict": false
+      },
+      "grading_s": 0.969,
+      "wall_s": 152.407
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 47.11,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 6550,
+      "model_steps": 10,
+      "tokens": {
+        "input": 6924,
+        "output": 1389,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 59660
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643031283,
+          "time": {
+            "start": 1797643031245,
+            "end": 1797643031281
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643031614,
+          "time": {
+            "start": 1797643031610,
+            "end": 1797643031612
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 367,
+          "timestamp": 1797643033745,
+          "time": {
+            "start": 1797643033732,
+            "end": 1797643033742
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797643034149,
+          "time": {
+            "start": 1797643034141,
+            "end": 1797643034148
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797643036719,
+          "time": {
+            "start": 1797643036327,
+            "end": 1797643036717
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "write",
+          "status": "completed",
+          "output_bytes": 24,
+          "timestamp": 1797643046466,
+          "time": {
+            "start": 1797643046454,
+            "end": 1797643046463
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 4803,
+          "timestamp": 1797643048167,
+          "time": {
+            "start": 1797643047757,
+            "end": 1797643048164
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "write",
+          "status": "completed",
+          "output_bytes": 24,
+          "timestamp": 1797643053256,
+          "time": {
+            "start": 1797643053249,
+            "end": 1797643053254
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 842,
+          "timestamp": 1797643054925,
+          "time": {
+            "start": 1797643054554,
+            "end": 1797643054922
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643058601,
+          "time": {
+            "start": 1797643058591,
+            "end": 1797643058600
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 117,
+          "timestamp": 1797643060126,
+          "time": {
+            "start": 1797643059785,
+            "end": 1797643060124
+          }
+        }
+      ],
+      "prompt_sha256": "01e256e7c0f090098916dd7dbab3382d3502e1068ebcf3ebad1e4ca4dde915cf",
+      "ticket": "intervals",
+      "setup_s": 0.282,
+      "changed": [
+        "ranges.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "def merge(ranges):\n    items = []\n    for a, b in ranges:\n        if a > b:\n            raise ValueError(f\"reversed interval: ({a}, {b})\")\n        if a < b:\n            items.append((a, b))\n    items.sort()\n    out = []\n    for a, b in items:\n        if out and a < out[-1][1]:\n            out[-1] = (out[-1][0], max(out[-1][1], b))\n        else:\n            out.append((a, b))\n    return out",
+        "tests": "import unittest\n\nfrom ranges import merge\n\n\nclass Regression(unittest.TestCase):\n    def test_unsorted_input_is_merged_and_sorted(self):\n        self.assertEqual(merge([(5, 7), (1, 3), (2, 6)]), [(1, 7)])\n\n    def test_touching_intervals_stay_separate(self):\n        self.assertEqual(merge([(1, 2), (2, 3)]), [(1, 2), (2, 3)])\n\n    def test_nested_intervals_are_preserved(self):\n        self.assertEqual(merge([(1, 10), (2, 3), (4, 5)]), [(1, 10)])\n\n    def test_reversed_interval_raises_value_error(self):\n        with self.assertRaises(ValueError):\n            merge([(3, 1)])\n\n    def test_zero_width_intervals_are_discarded(self):\n        self.assertEqual(merge([(2, 2), (1, 3), (4, 4)]), [(1, 3)])\n\n    def test_all_zero_width_returns_empty(self):\n        self.assertEqual(merge([(1, 1), (5, 5)]), [])\n\n    def test_empty_input_returns_empty(self):\n        self.assertEqual(merge([]), [])\n\n    def test_input_iterable_is_not_mutated(self):\n        data = [(5, 7), (1, 3), (2, 6)]\n        snapshot = list(data)\n        merge(data)\n        self.assertEqual(data, snapshot)\n\n    def test_one_shot_iterable_is_consumed_once(self):\n        def gen():\n            yield (3, 5)\n            yield (4, 6)\n\n        self.assertEqual(merge(gen()), [(3, 6)])\n\n    def test_duplicate_intervals_merge(self):\n        self.assertEqual(merge([(1, 4), (1, 4)]), [(1, 4)])\n\n    def test_disjoint_intervals_are_sorted(self):\n        self.assertEqual(merge([(8, 9), (0, 1), (4, 5)]), [(0, 1), (4, 5), (8, 9)])\n\n    def test_reversed_interval_among_valid_ones_raises(self):\n        with self.assertRaises(ValueError):\n            merge([(1, 2), (9, 4), (5, 6)])\n\n\nif __name__ == \"__main__\":\n    unittest.main()"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 1.016,
+      "wall_s": 49.375
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 53.08,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 4677,
+      "model_steps": 9,
+      "tokens": {
+        "input": 5389,
+        "output": 1847,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 40595
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 344,
+          "timestamp": 1797643082894,
+          "time": {
+            "start": 1797643082885,
+            "end": 1797643082891
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797643083168,
+          "time": {
+            "start": 1797643083159,
+            "end": 1797643083166
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 519,
+          "timestamp": 1797643087821,
+          "time": {
+            "start": 1797643087605,
+            "end": 1797643087818
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 1144,
+          "timestamp": 1797643096910,
+          "time": {
+            "start": 1797643096711,
+            "end": 1797643096907
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 717,
+          "timestamp": 1797643102683,
+          "time": {
+            "start": 1797643102412,
+            "end": 1797643102681
+          }
+        },
+        {
+          "error_class": "hash_conflict",
+          "error_bytes": 780,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643107667,
+          "time": {
+            "start": 1797643107661,
+            "end": 1797643107665
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1686,
+          "timestamp": 1797643110008,
+          "time": {
+            "start": 1797643110004,
+            "end": 1797643110007
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 79,
+          "timestamp": 1797643114896,
+          "time": {
+            "start": 1797643114302,
+            "end": 1797643114894
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797643116387,
+          "time": {
+            "start": 1797643116362,
+            "end": 1797643116385
+          }
+        }
+      ],
+      "prompt_sha256": "01e256e7c0f090098916dd7dbab3382d3502e1068ebcf3ebad1e4ca4dde915cf",
+      "ticket": "intervals",
+      "setup_s": 0.297,
+      "changed": [
+        "ranges.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "def merge(ranges):\n    items = []\n    for pair in ranges:\n        a, b = pair\n        if a > b:\n            raise ValueError(f\"reversed interval: {pair}\")\n        if a == b:\n            continue\n        items.append((a, b))\n    items.sort()\n    out = []\n    for a, b in items:\n        if out and a < out[-1][1]:\n            out[-1] = (out[-1][0], max(out[-1][1], b))\n        else:\n            out.append((a, b))\n    return out\n",
+        "tests": "import unittest\n\nfrom ranges import merge\n\n\nclass Regression(unittest.TestCase):\n    def test_unsorted_input_is_sorted_and_merged(self):\n        self.assertEqual(\n            merge([(5, 7), (1, 3), (2, 6), (9, 10)]),\n            [(1, 7), (9, 10)],\n        )\n\n    def test_overlapping_intervals_are_merged(self):\n        self.assertEqual(merge([(1, 10), (2, 5)]), [(1, 10)])\n        self.assertEqual(merge([(1, 5), (3, 8), (7, 9)]), [(1, 9)])\n\n    def test_touching_intervals_stay_separate(self):\n        self.assertEqual(merge([(1, 3), (3, 5)]), [(1, 3), (3, 5)])\n        self.assertEqual(merge([(3, 5), (1, 3)]), [(1, 3), (3, 5)])\n\n    def test_nested_intervals_are_preserved(self):\n        self.assertEqual(merge([(1, 10), (3, 5)]), [(1, 10)])\n        self.assertEqual(merge([(3, 5), (1, 10)]), [(1, 10)])\n\n    def test_reversed_intervals_raise_value_error(self):\n        with self.assertRaises(ValueError):\n            merge([(5, 1)])\n        with self.assertRaises(ValueError):\n            merge([(1, 3), (5, 2)])\n\n    def test_zero_width_intervals_are_discarded(self):\n        self.assertEqual(merge([(2, 2), (1, 3)]), [(1, 3)])\n        self.assertEqual(merge([(2, 2)]), [])\n\n    def test_input_is_not_mutated(self):\n        data = [(5, 7), (1, 3), (2, 6)]\n        snapshot = list(data)\n        merge(data)\n        self.assertEqual(data, snapshot)\n\n    def test_empty_input(self):\n        self.assertEqual(merge([]), [])\n\n    def test_one_shot_iterable_is_consumed_once(self):\n        data = iter([(2, 4), (1, 3)])\n        self.assertEqual(merge(data), [(1, 4)])\n        self.assertEqual(list(data), [])\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.985,
+      "wall_s": 55.344
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 78.12,
+      "tools": [
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "error"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 8857,
+      "model_steps": 15,
+      "tokens": {
+        "input": 5851,
+        "output": 3238,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 93487
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 657,
+          "timestamp": 1797643142639,
+          "time": {
+            "start": 1797643142429,
+            "end": 1797643142636
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1054,
+          "timestamp": 1797643144789,
+          "time": {
+            "start": 1797643144784,
+            "end": 1797643144787
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 631,
+          "timestamp": 1797643147774,
+          "time": {
+            "start": 1797643147765,
+            "end": 1797643147771
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1054,
+          "timestamp": 1797643149878,
+          "time": {
+            "start": 1797643149873,
+            "end": 1797643149876
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 631,
+          "timestamp": 1797643150194,
+          "time": {
+            "start": 1797643150190,
+            "end": 1797643150193
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 1140,
+          "timestamp": 1797643160863,
+          "time": {
+            "start": 1797643160628,
+            "end": 1797643160860
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_read_log",
+          "status": "completed",
+          "output_bytes": 1090,
+          "timestamp": 1797643164582,
+          "time": {
+            "start": 1797643164577,
+            "end": 1797643164580
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 1140,
+          "timestamp": 1797643177940,
+          "time": {
+            "start": 1797643177707,
+            "end": 1797643177938
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 950,
+          "timestamp": 1797643183404,
+          "time": {
+            "start": 1797643183087,
+            "end": 1797643183402
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 121,
+          "timestamp": 1797643189136,
+          "time": {
+            "start": 1797643188246,
+            "end": 1797643189134
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 105,
+          "tool": "sg_finish_task",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643190551,
+          "time": {
+            "start": 1797643190542,
+            "end": 1797643190549
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_run_smart",
+          "status": "completed",
+          "output_bytes": 199,
+          "timestamp": 1797643193095,
+          "time": {
+            "start": 1797643192176,
+            "end": 1797643193093
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797643194320,
+          "time": {
+            "start": 1797643194295,
+            "end": 1797643194318
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_read_log",
+          "status": "completed",
+          "output_bytes": 21,
+          "timestamp": 1797643195608,
+          "time": {
+            "start": 1797643195604,
+            "end": 1797643195606
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_read_log",
+          "status": "completed",
+          "output_bytes": 105,
+          "timestamp": 1797643196671,
+          "time": {
+            "start": 1797643196668,
+            "end": 1797643196670
+          }
+        }
+      ],
+      "prompt_sha256": "ef19e0d4b063b1e35a44f96f637a6d58318141b43ffd383edbc97718ef47afd3",
+      "ticket": "webhooks",
+      "setup_s": 0.328,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "import sqlite3\n\n\ndef setup(db):\n    db.execute('CREATE TABLE IF NOT EXISTS inbox (tenant TEXT NOT NULL, event TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (tenant, event))')\n\n\ndef receive(db, tenant, event, body):\n    try:\n        db.execute('INSERT INTO inbox VALUES (?, ?, ?)', (tenant, event, body))\n        return True\n    except sqlite3.IntegrityError as e:\n        if 'UNIQUE constraint failed' in str(e):\n            return False\n        raise\n",
+        "tests": "import unittest\nimport sqlite3\nimport tempfile\nimport os\nimport sys\n\nsys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\nimport inbox\n\n\nclass Regression(unittest.TestCase):\n    def setUp(self):\n        self.db_file = tempfile.NamedTemporaryFile(delete=False, suffix='.db')\n        self.db_file.close()\n        self.conn = sqlite3.connect(self.db_file.name)\n        inbox.setup(self.conn)\n        self.conn.commit()\n\n    def tearDown(self):\n        self.conn.close()\n        try:\n            os.unlink(self.db_file.name)\n        except PermissionError:\n            pass\n\n    def test_first_insert_returns_true(self):\n        result = inbox.receive(self.conn, 'tenant1', 'event1', 'payload1')\n        self.assertTrue(result)\n\n    def test_duplicate_returns_false(self):\n        inbox.receive(self.conn, 'tenant1', 'event1', 'payload1')\n        result = inbox.receive(self.conn, 'tenant1', 'event1', 'payload1')\n        self.assertFalse(result)\n\n    def test_replay_with_changed_payload_returns_false(self):\n        inbox.receive(self.conn, 'tenant1', 'event1', 'payload1')\n        result = inbox.receive(self.conn, 'tenant1', 'event1', 'payload2')\n        self.assertFalse(result)\n\n    def test_independent_tenants_both_succeed(self):\n        result1 = inbox.receive(self.conn, 'tenant1', 'event1', 'payload1')\n        result2 = inbox.receive(self.conn, 'tenant2', 'event1', 'payload1')\n        self.assertTrue(result1)\n        self.assertTrue(result2)\n\n    def test_independent_events_both_succeed(self):\n        result1 = inbox.receive(self.conn, 'tenant1', 'event1', 'payload1')\n        result2 = inbox.receive(self.conn, 'tenant1', 'event2', 'payload1')\n        self.assertTrue(result1)\n        self.assertTrue(result2)\n\n    def test_persistence_across_connections(self):\n        inbox.receive(self.conn, 'tenant1', 'event1', 'payload1')\n        self.conn.commit()\n        \n        conn2 = sqlite3.connect(self.db_file.name)\n        result = inbox.receive(conn2, 'tenant1', 'event1', 'payload1')\n        self.assertFalse(result)\n        conn2.close()\n\n    def test_different_constraint_violation_raises(self):\n        with self.assertRaises(sqlite3.IntegrityError):\n            inbox.receive(self.conn, None, 'event1', 'payload1')\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 1.047,
+      "wall_s": 80.359
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 48.56,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5980,
+      "model_steps": 15,
+      "tokens": {
+        "input": 6590,
+        "output": 1862,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 96315
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643215811,
+          "time": {
+            "start": 1797643215777,
+            "end": 1797643215809
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643216141,
+          "time": {
+            "start": 1797643216138,
+            "end": 1797643216140
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 491,
+          "timestamp": 1797643218082,
+          "time": {
+            "start": 1797643218069,
+            "end": 1797643218078
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797643218506,
+          "time": {
+            "start": 1797643218499,
+            "end": 1797643218504
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797643220683,
+          "time": {
+            "start": 1797643220359,
+            "end": 1797643220681
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "write",
+          "status": "completed",
+          "output_bytes": 24,
+          "timestamp": 1797643226425,
+          "time": {
+            "start": 1797643226417,
+            "end": 1797643226424
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 2612,
+          "timestamp": 1797643227921,
+          "time": {
+            "start": 1797643227570,
+            "end": 1797643227919
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643231669,
+          "time": {
+            "start": 1797643231659,
+            "end": 1797643231667
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 696,
+          "timestamp": 1797643233108,
+          "time": {
+            "start": 1797643232788,
+            "end": 1797643233106
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643235844,
+          "time": {
+            "start": 1797643235837,
+            "end": 1797643235843
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 696,
+          "timestamp": 1797643237219,
+          "time": {
+            "start": 1797643236887,
+            "end": 1797643237216
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643240040,
+          "time": {
+            "start": 1797643240032,
+            "end": 1797643240038
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643241540,
+          "time": {
+            "start": 1797643241533,
+            "end": 1797643241539
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 873,
+          "timestamp": 1797643242912,
+          "time": {
+            "start": 1797643242598,
+            "end": 1797643242910
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643247209,
+          "time": {
+            "start": 1797643247202,
+            "end": 1797643247208
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 111,
+          "timestamp": 1797643248568,
+          "time": {
+            "start": 1797643248237,
+            "end": 1797643248566
+          }
+        }
+      ],
+      "prompt_sha256": "ef19e0d4b063b1e35a44f96f637a6d58318141b43ffd383edbc97718ef47afd3",
+      "ticket": "webhooks",
+      "setup_s": 0.235,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "import sqlite3\n\n\ndef setup(db):\n    db.execute('CREATE TABLE IF NOT EXISTS inbox (tenant TEXT NOT NULL, event TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (tenant, event))')\n\n\ndef receive(db, tenant, event, body):\n    sql = 'INSERT INTO inbox VALUES (?, ?, ?)'\n    try:\n        db.execute(sql, (tenant, event, body))\n    except sqlite3.IntegrityError:\n        return False\n    return True\n",
+        "tests": "import sqlite3\nimport unittest\n\nimport inbox\n\n\nclass Regression(unittest.TestCase):\n    def setUp(self):\n        self.db = sqlite3.connect(':memory:')\n        inbox.setup(self.db)\n\n    def test_first_delivery_returns_true(self):\n        self.assertTrue(inbox.receive(self.db, 't1', 'evt1', 'payload'))\n\n    def test_duplicate_returns_false(self):\n        inbox.receive(self.db, 't1', 'evt1', 'payload')\n        self.assertFalse(inbox.receive(self.db, 't1', 'evt1', 'payload'))\n\n    def test_replay_with_changed_payload_returns_false(self):\n        inbox.receive(self.db, 't1', 'evt1', 'original')\n        self.assertFalse(inbox.receive(self.db, 't1', 'evt1', 'changed'))\n\n    def test_independent_tenants_are_not_duplicates(self):\n        self.assertTrue(inbox.receive(self.db, 't1', 'evt1', 'payload'))\n        self.assertTrue(inbox.receive(self.db, 't2', 'evt1', 'payload'))\n\n    def test_persists_across_connections(self):\n        import tempfile\n        import os\n        fd, path = tempfile.mkstemp(suffix='.db')\n        os.close(fd)\n        try:\n            db1 = sqlite3.connect(path)\n            inbox.setup(db1)\n            self.assertTrue(inbox.receive(db1, 't1', 'evt1', 'payload'))\n            db1.commit()\n            db1.close()\n            db2 = sqlite3.connect(path)\n            self.assertFalse(inbox.receive(db2, 't1', 'evt1', 'payload'))\n            db2.close()\n        finally:\n            os.unlink(path)\n\n    def test_caller_transaction_not_committed(self):\n        self.assertTrue(inbox.receive(self.db, 't1', 'evt1', 'payload'))\n        self.db.rollback()\n        self.assertTrue(inbox.receive(self.db, 't1', 'evt1', 'payload'))\n\n    def test_unrelated_database_errors_propagate(self):\n        self.db.execute('DROP TABLE inbox')\n        with self.assertRaises(sqlite3.Error):\n            inbox.receive(self.db, 't1', 'evt1', 'payload')\n\n\nif __name__ == '__main__':\n    unittest.main()"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "FAIL",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "ERROR"
+        },
+        "mutations": [
+          "PASS",
+          "ERROR"
+        ],
+        "killed": 0,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": false,
+        "strict": false
+      },
+      "grading_s": 0.891,
+      "wall_s": 50.438
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 36.05,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1829,
+      "model_steps": 8,
+      "tokens": {
+        "input": 5568,
+        "output": 1396,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 41988
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643266078,
+          "time": {
+            "start": 1797643266047,
+            "end": 1797643266075
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 445,
+          "timestamp": 1797643267763,
+          "time": {
+            "start": 1797643267750,
+            "end": 1797643267760
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797643268163,
+          "time": {
+            "start": 1797643268156,
+            "end": 1797643268162
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797643270383,
+          "time": {
+            "start": 1797643270052,
+            "end": 1797643270381
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643280293,
+          "time": {
+            "start": 1797643280280,
+            "end": 1797643280291
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 871,
+          "timestamp": 1797643281638,
+          "time": {
+            "start": 1797643281339,
+            "end": 1797643281636
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643284846,
+          "time": {
+            "start": 1797643284839,
+            "end": 1797643284844
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 114,
+          "timestamp": 1797643286203,
+          "time": {
+            "start": 1797643285880,
+            "end": 1797643286201
+          }
+        }
+      ],
+      "prompt_sha256": "c7faa80609067f9202a9e36544374f779089b53e0ccc5f00c471b38b63f084bd",
+      "ticket": "pagination",
+      "setup_s": 0.235,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "from operator import itemgetter\n\nkey = itemgetter('created', 'id')\n\n\ndef page(rows, cursor, limit):\n    ordered = sorted(rows, key=key)\n    if cursor is not None:\n        ordered = [row for row in ordered if key(row) > cursor]\n    return ordered[:limit]\n",
+        "tests": "import unittest\n\nfrom orders import page\n\n\nclass Regression(unittest.TestCase):\n    def test_sorts_ascending_by_created_then_id(self):\n        rows = [\n            {'created': 2, 'id': 'b'},\n            {'created': 1, 'id': 'z'},\n            {'created': 1, 'id': 'a'},\n        ]\n        self.assertEqual(\n            page(rows, None, 10),\n            [\n                {'created': 1, 'id': 'a'},\n                {'created': 1, 'id': 'z'},\n                {'created': 2, 'id': 'b'},\n            ],\n        )\n\n    def test_equal_timestamps_not_dropped_at_cursor(self):\n        rows = [\n            {'created': 10, 'id': 'a'},\n            {'created': 10, 'id': 'b'},\n            {'created': 10, 'id': 'c'},\n        ]\n        self.assertEqual(\n            page(rows, (10, 'a'), 10),\n            [\n                {'created': 10, 'id': 'b'},\n                {'created': 10, 'id': 'c'},\n            ],\n        )\n\n    def test_cursor_absent_from_rows(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 3, 'id': 'c'},\n        ]\n        self.assertEqual(\n            page(rows, (2, 'x'), 10),\n            [{'created': 3, 'id': 'c'}],\n        )\n\n    def test_cursor_before_all_rows_returns_all(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n        ]\n        self.assertEqual(\n            page(rows, (0, 'a'), 10),\n            rows,\n        )\n\n    def test_cursor_after_all_rows_returns_empty(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n        ]\n        self.assertEqual(page(rows, (5, 'z'), 10), [])\n\n    def test_respects_limit(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n            {'created': 3, 'id': 'c'},\n        ]\n        self.assertEqual(\n            page(rows, None, 2),\n            [\n                {'created': 1, 'id': 'a'},\n                {'created': 2, 'id': 'b'},\n            ],\n        )\n\n    def test_limit_applies_after_cursor(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n            {'created': 3, 'id': 'c'},\n            {'created': 4, 'id': 'd'},\n        ]\n        self.assertEqual(\n            page(rows, (1, 'a'), 2),\n            [\n                {'created': 2, 'id': 'b'},\n                {'created': 3, 'id': 'c'},\n            ],\n        )\n\n    def test_does_not_mutate_input(self):\n        rows = [\n            {'created': 2, 'id': 'b'},\n            {'created': 1, 'id': 'a'},\n        ]\n        snapshot = [dict(row) for row in rows]\n        page(rows, None, 10)\n        self.assertEqual(rows, snapshot)\n\n    def test_empty_rows(self):\n        self.assertEqual(page([], None, 5), [])\n        self.assertEqual(page([], (1, 'a'), 5), [])\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.719,
+      "wall_s": 37.781
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 43.56,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1966,
+      "model_steps": 7,
+      "tokens": {
+        "input": 3837,
+        "output": 2065,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 28532
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 415,
+          "timestamp": 1797643304915,
+          "time": {
+            "start": 1797643304905,
+            "end": 1797643304912
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797643305167,
+          "time": {
+            "start": 1797643305161,
+            "end": 1797643305165
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 590,
+          "timestamp": 1797643308894,
+          "time": {
+            "start": 1797643308720,
+            "end": 1797643308892
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 450,
+          "timestamp": 1797643323055,
+          "time": {
+            "start": 1797643322872,
+            "end": 1797643323053
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 123,
+          "timestamp": 1797643327464,
+          "time": {
+            "start": 1797643326640,
+            "end": 1797643327462
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_run_smart",
+          "status": "completed",
+          "output_bytes": 200,
+          "timestamp": 1797643330030,
+          "time": {
+            "start": 1797643329204,
+            "end": 1797643330028
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797643331627,
+          "time": {
+            "start": 1797643331604,
+            "end": 1797643331624
+          }
+        }
+      ],
+      "prompt_sha256": "c7faa80609067f9202a9e36544374f779089b53e0ccc5f00c471b38b63f084bd",
+      "ticket": "pagination",
+      "setup_s": 0.25,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from operator import itemgetter\n\nkey = itemgetter('created', 'id')\n\n\ndef page(rows, cursor, limit):\n    ordered = sorted(rows, key=key)\n    if cursor is not None:\n        ordered = [row for row in ordered if key(row) > cursor]\n    return ordered[:limit]\n",
+        "tests": "import unittest\n\nfrom orders import page\n\n\nclass Regression(unittest.TestCase):\n    def test_sorts_ascending_by_created_then_id(self):\n        rows = [\n            {'created': 2, 'id': 'b'},\n            {'created': 1, 'id': 'c'},\n            {'created': 1, 'id': 'a'},\n        ]\n        result = page(rows, None, 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(1, 'a'), (1, 'c'), (2, 'b')],\n        )\n\n    def test_equal_timestamps_sorted_by_id(self):\n        rows = [\n            {'created': 5, 'id': 'z'},\n            {'created': 5, 'id': 'a'},\n            {'created': 5, 'id': 'm'},\n        ]\n        result = page(rows, None, 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(5, 'a'), (5, 'm'), (5, 'z')],\n        )\n\n    def test_cursor_filters_strictly_after(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n            {'created': 3, 'id': 'c'},\n        ]\n        result = page(rows, (2, 'b'), 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(3, 'c')],\n        )\n\n    def test_cursor_with_equal_timestamp_uses_id(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n            {'created': 2, 'id': 'c'},\n            {'created': 3, 'id': 'd'},\n        ]\n        result = page(rows, (2, 'b'), 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(2, 'c'), (3, 'd')],\n        )\n\n    def test_cursor_absent_from_rows(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 3, 'id': 'c'},\n        ]\n        result = page(rows, (2, 'x'), 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(3, 'c')],\n        )\n\n    def test_cursor_absent_before_all_rows(self):\n        rows = [\n            {'created': 5, 'id': 'a'},\n            {'created': 6, 'id': 'b'},\n        ]\n        result = page(rows, (1, 'x'), 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(5, 'a'), (6, 'b')],\n        )\n\n    def test_cursor_absent_after_all_rows(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n        ]\n        result = page(rows, (10, 'x'), 10)\n        self.assertEqual(result, [])\n\n    def test_respects_limit(self):\n        rows = [\n            {'created': i, 'id': str(i)} for i in range(10)\n        ]\n        result = page(rows, None, 3)\n        self.assertEqual(len(result), 3)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(0, '0'), (1, '1'), (2, '2')],\n        )\n\n    def test_limit_with_cursor(self):\n        rows = [\n            {'created': i, 'id': str(i)} for i in range(10)\n        ]\n        result = page(rows, (4, '4'), 3)\n        self.assertEqual(len(result), 3)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(5, '5'), (6, '6'), (7, '7')],\n        )\n\n    def test_does_not_mutate_input(self):\n        rows = [\n            {'created': 2, 'id': 'b'},\n            {'created': 1, 'id': 'a'},\n        ]\n        original = [dict(r) for r in rows]\n        page(rows, None, 10)\n        self.assertEqual(rows, original)\n\n    def test_does_not_mutate_input_with_cursor(self):\n        rows = [\n            {'created': 3, 'id': 'c'},\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n        ]\n        original = [dict(r) for r in rows]\n        page(rows, (1, 'a'), 10)\n        self.assertEqual(rows, original)\n\n    def test_empty_rows(self):\n        result = page([], None, 10)\n        self.assertEqual(result, [])\n\n    def test_empty_rows_with_cursor(self):\n        result = page([], (1, 'a'), 10)\n        self.assertEqual(result, [])\n\n    def test_none_cursor_returns_all_sorted(self):\n        rows = [\n            {'created': 3, 'id': 'c'},\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n        ]\n        result = page(rows, None, 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(1, 'a'), (2, 'b'), (3, 'c')],\n        )\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.781,
+      "wall_s": 45.453
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 34.05,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2095,
+      "model_steps": 6,
+      "tokens": {
+        "input": 4054,
+        "output": 1044,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 19883
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 267,
+          "timestamp": 1797643350987,
+          "time": {
+            "start": 1797643350977,
+            "end": 1797643350984
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797643351248,
+          "time": {
+            "start": 1797643351243,
+            "end": 1797643351247
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 442,
+          "timestamp": 1797643354796,
+          "time": {
+            "start": 1797643354619,
+            "end": 1797643354794
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 1122,
+          "timestamp": 1797643361314,
+          "time": {
+            "start": 1797643361138,
+            "end": 1797643361312
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797643365860,
+          "time": {
+            "start": 1797643365257,
+            "end": 1797643365858
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797643367766,
+          "time": {
+            "start": 1797643367745,
+            "end": 1797643367763
+          }
+        }
+      ],
+      "prompt_sha256": "371f7dc0eb31a970087e072354d59fa926fa9fc68627d5745ea18a93c39caf21",
+      "ticket": "signed_query",
+      "setup_s": 0.234,
+      "changed": [
+        "gateway.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from urllib.parse import quote\n\n\ndef canonical(pairs):\n    encoded = [(quote(str(k), safe=\"\"), quote(str(v), safe=\"\")) for k, v in pairs]\n    encoded.sort(key=lambda kv: (kv[0], kv[1]))\n    return \"&\".join(f\"{k}={v}\" for k, v in encoded)\n",
+        "tests": "import unittest\nfrom gateway import canonical\n\n\nclass Regression(unittest.TestCase):\n    def test_slash_encoded(self):\n        self.assertEqual(canonical([(\"path\", \"/a/b\")]), \"path=%2Fa%2Fb\")\n\n    def test_space_uses_percent20(self):\n        self.assertEqual(canonical([(\"q\", \"hello world\")]), \"q=hello%20world\")\n\n    def test_repeated_keys_preserved(self):\n        self.assertEqual(canonical([(\"k\", \"1\"), (\"k\", \"2\"), (\"k\", \"3\")]), \"k=1&k=2&k=3\")\n\n    def test_empty_value_preserved(self):\n        self.assertEqual(canonical([(\"a\", \"\"), (\"b\", \"2\")]), \"a=&b=2\")\n\n    def test_sorted_by_encoded_name_then_value(self):\n        pairs = [(\"b\", \"2\"), (\"a\", \"1\"), (\"b\", \"1\")]\n        self.assertEqual(canonical(pairs), \"a=1&b=1&b=2\")\n\n    def test_one_shot_iterable(self):\n        def gen():\n            yield (\"x\", \"1\")\n            yield (\"y\", \"2\")\n        self.assertEqual(canonical(gen()), \"x=1&y=2\")\n\n    def test_input_list_not_modified(self):\n        pairs = [(\"b\", \"2\"), (\"a\", \"1\")]\n        original = list(pairs)\n        canonical(pairs)\n        self.assertEqual(pairs, original)\n\n    def test_utf8_name_and_value(self):\n        self.assertEqual(canonical([(\"\u043a\u043b\u044e\u0447\", \"\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435\")]), \"%D0%BA%D0%BB%D1%8E%D1%87=%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5\")\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "PASS"
+        ],
+        "killed": 1,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": true,
+        "strict": false
+      },
+      "grading_s": 0.766,
+      "wall_s": 35.875
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 32.53,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2974,
+      "model_steps": 9,
+      "tokens": {
+        "input": 5894,
+        "output": 964,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 46523
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643385087,
+          "time": {
+            "start": 1797643385055,
+            "end": 1797643385084
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 172,
+          "timestamp": 1797643386778,
+          "time": {
+            "start": 1797643386772,
+            "end": 1797643386777
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 278,
+          "timestamp": 1797643388215,
+          "time": {
+            "start": 1797643388205,
+            "end": 1797643388212
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797643388612,
+          "time": {
+            "start": 1797643388602,
+            "end": 1797643388609
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 250,
+          "timestamp": 1797643388943,
+          "time": {
+            "start": 1797643388937,
+            "end": 1797643388941
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797643391190,
+          "time": {
+            "start": 1797643390859,
+            "end": 1797643391188
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643395823,
+          "time": {
+            "start": 1797643395813,
+            "end": 1797643395822
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 1764,
+          "timestamp": 1797643397212,
+          "time": {
+            "start": 1797643396888,
+            "end": 1797643397210
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643400585,
+          "time": {
+            "start": 1797643400577,
+            "end": 1797643400583
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 111,
+          "timestamp": 1797643401978,
+          "time": {
+            "start": 1797643401646,
+            "end": 1797643401977
+          }
+        }
+      ],
+      "prompt_sha256": "371f7dc0eb31a970087e072354d59fa926fa9fc68627d5745ea18a93c39caf21",
+      "ticket": "signed_query",
+      "setup_s": 0.235,
+      "changed": [
+        "gateway.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "from urllib.parse import quote\n\n\ndef canonical(pairs):\n    encoded = [(quote(str(name), safe=\"\"), quote(str(value), safe=\"\")) for name, value in pairs]\n    encoded.sort()\n    return \"&\".join(f\"{name}={value}\" for name, value in encoded)\n",
+        "tests": "import unittest\n\nfrom gateway import canonical\n\n\nclass Regression(unittest.TestCase):\n    def test_percent_encodes_slash(self):\n        self.assertEqual(canonical([(\"path\", \"a/b\")]), \"path=a%2Fb\")\n\n    def test_percent_encodes_space(self):\n        self.assertEqual(canonical([(\"q\", \"hello world\")]), \"q=hello%20world\")\n\n    def test_preserves_duplicate_keys(self):\n        self.assertEqual(\n            canonical([(\"k\", \"1\"), (\"k\", \"2\")]),\n            \"k=1&k=2\",\n        )\n\n    def test_preserves_empty_value(self):\n        self.assertEqual(canonical([(\"k\", \"\")]), \"k=\")\n\n    def test_sorts_by_encoded_name_then_value(self):\n        self.assertEqual(\n            canonical([(\"b\", \"2\"), (\"a\", \"1\"), (\"a\", \"0\")]),\n            \"a=0&a=1&b=2\",\n        )\n\n    def test_accepts_one_shot_iterable(self):\n        def gen():\n            yield (\"k\", \"v\")\n\n        self.assertEqual(canonical(gen()), \"k=v\")\n\n    def test_does_not_modify_input_list(self):\n        pairs = [(\"b\", \"2\"), (\"a\", \"1\")]\n        canonical(pairs)\n        self.assertEqual(pairs, [(\"b\", \"2\"), (\"a\", \"1\")])\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "PASS"
+        ],
+        "killed": 1,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": true,
+        "strict": false
+      },
+      "grading_s": 0.781,
+      "wall_s": 34.297
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 35.55,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1899,
+      "model_steps": 9,
+      "tokens": {
+        "input": 5661,
+        "output": 1273,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 47576
+      },
+      "measurements": [
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643420172,
+          "time": {
+            "start": 1797643420138,
+            "end": 1797643420170
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643420470,
+          "time": {
+            "start": 1797643420466,
+            "end": 1797643420468
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 359,
+          "timestamp": 1797643422385,
+          "time": {
+            "start": 1797643422373,
+            "end": 1797643422383
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 244,
+          "timestamp": 1797643422726,
+          "time": {
+            "start": 1797643422719,
+            "end": 1797643422725
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797643424888,
+          "time": {
+            "start": 1797643424551,
+            "end": 1797643424885
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643427258,
+          "time": {
+            "start": 1797643427248,
+            "end": 1797643427257
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643433086,
+          "time": {
+            "start": 1797643433078,
+            "end": 1797643433084
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 1001,
+          "timestamp": 1797643434446,
+          "time": {
+            "start": 1797643434145,
+            "end": 1797643434444
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643437584,
+          "time": {
+            "start": 1797643437577,
+            "end": 1797643437582
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 114,
+          "timestamp": 1797643438931,
+          "time": {
+            "start": 1797643438615,
+            "end": 1797643438929
+          }
+        }
+      ],
+      "prompt_sha256": "022a98aa81d6cc481f9cf66b321f27589faf666f27084e51ff807e4fd9a6a3f6",
+      "ticket": "retry_after",
+      "setup_s": 0.266,
+      "changed": [
+        "scheduler.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "def retry_after(value, default, limit):\n    raw = (value or \"\").strip(\" \\t\")\n    if raw.isascii() and raw.isdecimal():\n        if len(raw) > len(str(limit)):\n            return limit\n        seconds = int(raw)\n        if seconds < limit:\n            return seconds\n        return limit\n    return default\n",
+        "tests": "import unittest\n\nfrom scheduler import retry_after\n\n\nclass Regression(unittest.TestCase):\n    def test_zero_is_honored(self):\n        self.assertEqual(retry_after(\"0\", 5, 30), 0)\n\n    def test_zero_with_surrounding_whitespace(self):\n        self.assertEqual(retry_after(\"  0\\t\", 5, 30), 0)\n\n    def test_valid_seconds(self):\n        self.assertEqual(retry_after(\"7\", 5, 30), 7)\n\n    def test_missing_value_uses_default(self):\n        self.assertEqual(retry_after(None, 5, 30), 5)\n        self.assertEqual(retry_after(\"\", 5, 30), 5)\n\n    def test_signed_value_uses_default(self):\n        self.assertEqual(retry_after(\"-1\", 5, 30), 5)\n        self.assertEqual(retry_after(\"+1\", 5, 30), 5)\n\n    def test_malformed_value_uses_default(self):\n        self.assertEqual(retry_after(\"abc\", 5, 30), 5)\n        self.assertEqual(retry_after(\"1.5\", 5, 30), 5)\n        self.assertEqual(retry_after(\"1e3\", 5, 30), 5)\n        self.assertEqual(retry_after(\"\u0661\u0662\", 5, 30), 5)\n\n    def test_value_capped_at_limit(self):\n        self.assertEqual(retry_after(\"100\", 5, 30), 30)\n\n    def test_huge_integer_without_conversion_error(self):\n        self.assertEqual(retry_after(\"9\" * 5000, 5, 30), 30)\n\n    def test_default_and_limit_are_nonnegative(self):\n        self.assertEqual(retry_after(None, 0, 0), 0)\n        self.assertEqual(retry_after(\"bad\", 0, 0), 0)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "FAIL",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": false,
+        "strict": false
+      },
+      "grading_s": 0.734,
+      "wall_s": 37.297
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 34.56,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1970,
+      "model_steps": 5,
+      "tokens": {
+        "input": 4029,
+        "output": 1327,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 15642
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 239,
+          "timestamp": 1797643457662,
+          "time": {
+            "start": 1797643457654,
+            "end": 1797643457660
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797643457895,
+          "time": {
+            "start": 1797643457891,
+            "end": 1797643457894
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 414,
+          "timestamp": 1797643461176,
+          "time": {
+            "start": 1797643460989,
+            "end": 1797643461174
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 1116,
+          "timestamp": 1797643470084,
+          "time": {
+            "start": 1797643469889,
+            "end": 1797643470082
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 77,
+          "timestamp": 1797643475014,
+          "time": {
+            "start": 1797643474440,
+            "end": 1797643475012
+          }
+        }
+      ],
+      "prompt_sha256": "022a98aa81d6cc481f9cf66b321f27589faf666f27084e51ff807e4fd9a6a3f6",
+      "ticket": "retry_after",
+      "setup_s": 0.25,
+      "changed": [
+        "scheduler.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "def retry_after(value, default, limit):\n    raw = (value or \"\").strip(\" \\t\")\n    if raw.isascii() and raw.isdecimal():\n        try:\n            result = int(raw)\n        except (ValueError, OverflowError):\n            return default\n        if result == 0:\n            return 0\n        return min(result, limit)\n    return default\n",
+        "tests": "import unittest\nfrom scheduler import retry_after\n\n\nclass Regression(unittest.TestCase):\n    def test_zero_returns_zero(self):\n        self.assertEqual(retry_after(\"0\", 5, 10), 0)\n\n    def test_zero_with_spaces(self):\n        self.assertEqual(retry_after(\"  0  \", 5, 10), 0)\n\n    def test_zero_with_tabs(self):\n        self.assertEqual(retry_after(\"\\t0\\t\", 5, 10), 0)\n\n    def test_valid_seconds(self):\n        self.assertEqual(retry_after(\"5\", 0, 10), 5)\n\n    def test_valid_seconds_with_spaces(self):\n        self.assertEqual(retry_after(\"  7  \", 0, 10), 7)\n\n    def test_valid_seconds_with_tabs(self):\n        self.assertEqual(retry_after(\"\\t3\\t\", 0, 10), 3)\n\n    def test_none_returns_default(self):\n        self.assertEqual(retry_after(None, 5, 10), 5)\n\n    def test_empty_string_returns_default(self):\n        self.assertEqual(retry_after(\"\", 5, 10), 5)\n\n    def test_whitespace_only_returns_default(self):\n        self.assertEqual(retry_after(\"   \", 5, 10), 5)\n\n    def test_negative_returns_default(self):\n        self.assertEqual(retry_after(\"-5\", 5, 10), 5)\n\n    def test_signed_positive_returns_default(self):\n        self.assertEqual(retry_after(\"+5\", 5, 10), 5)\n\n    def test_malformed_returns_default(self):\n        self.assertEqual(retry_after(\"abc\", 5, 10), 5)\n\n    def test_float_returns_default(self):\n        self.assertEqual(retry_after(\"5.5\", 5, 10), 5)\n\n    def test_caps_at_limit(self):\n        self.assertEqual(retry_after(\"100\", 0, 10), 10)\n\n    def test_caps_at_limit_with_spaces(self):\n        self.assertEqual(retry_after(\"  100  \", 0, 10), 10)\n\n    def test_huge_integer_no_conversion_error(self):\n        huge = \"9\" * 100\n        result = retry_after(huge, 5, 10)\n        self.assertEqual(result, 10)\n\n    def test_huge_integer_with_spaces_no_conversion_error(self):\n        huge = \"  \" + \"9\" * 100 + \"  \"\n        result = retry_after(huge, 5, 10)\n        self.assertEqual(result, 10)\n\n    def test_exactly_at_limit(self):\n        self.assertEqual(retry_after(\"10\", 0, 10), 10)\n\n    def test_below_limit(self):\n        self.assertEqual(retry_after(\"5\", 0, 10), 5)\n\n    def test_default_is_nonnegative(self):\n        self.assertEqual(retry_after(\"invalid\", 0, 10), 0)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "FAIL",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": false,
+        "strict": false
+      },
+      "grading_s": 0.797,
+      "wall_s": 36.437
+    }
+  ],
+  "stop": "complete",
+  "total_s": 868.5,
+  "summary": {
+    "plain": {
+      "attempts": 8,
+      "functional": 5,
+      "strict": 3,
+      "accepted": 0,
+      "killed": 14,
+      "mutants": 19,
+      "original_red": 6,
+      "timeouts": 1,
+      "steps": 119,
+      "calls": 129,
+      "errors": 14,
+      "tool_bytes": 119947,
+      "client_s": 435.24,
+      "setup_s": 1.97,
+      "grade_s": 6.72,
+      "wall_s": 450.39,
+      "median_s": 44.4,
+      "p95_s": 152.407,
+      "tokens": {
+        "input": 66740,
+        "output": 12356,
+        "cache_read": 1088549,
+        "cache_write": 0,
+        "reasoning": 0
+      },
+      "uncached_io_per_strict": 26365.3
+    },
+    "mcp": {
+      "attempts": 8,
+      "functional": 7,
+      "strict": 6,
+      "accepted": 8,
+      "killed": 18,
+      "mutants": 19,
+      "original_red": 8,
+      "timeouts": 0,
+      "steps": 74,
+      "calls": 76,
+      "errors": 4,
+      "tool_bytes": 35656,
+      "client_s": 384.08,
+      "setup_s": 2.16,
+      "grade_s": 7.05,
+      "wall_s": 400.37,
+      "median_s": 44.13,
+      "p95_s": 80.359,
+      "tokens": {
+        "input": 37824,
+        "output": 13909,
+        "cache_read": 344433,
+        "cache_write": 0,
+        "reasoning": 0
+      },
+      "uncached_io_per_strict": 8622.2
+    },
+    "strict": {
+      "plain_only": 0,
+      "mcp_only": 3,
+      "ties": 5,
+      "sign_p": 0.25
+    },
+    "functional": {
+      "plain_only": 0,
+      "mcp_only": 2,
+      "ties": 6,
+      "sign_p": 0.5
+    }
+  },
+  "client": "1.19.6"
+}

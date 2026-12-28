@@ -1,0 +1,227 @@
+{
+  "result": {
+    "case": "ribbon_sink",
+    "kind": "state",
+    "arm": "mcp",
+    "prompt_sha256": "1bcde8b688757edc84c8bd0be12a7c64df4e9593f4c713557ed4329771ef967e",
+    "source_sha256": "b01763451d9d02661a8b7ad14cbfb866cc585ce275c5d0b19ab26ed9d29b05af",
+    "status": "PASS",
+    "calls": [
+      {
+        "name": "read_file",
+        "bytes": 1787
+      },
+      {
+        "name": "read_file",
+        "bytes": 444
+      },
+      {
+        "name": "read_file",
+        "bytes": 474
+      },
+      {
+        "name": "edit_file",
+        "bytes": 13
+      },
+      {
+        "name": "read_file",
+        "bytes": 656
+      }
+    ],
+    "usage": [
+      {
+        "prompt_tokens": 1942,
+        "completion_tokens": 76,
+        "total_tokens": 2018,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 3005,
+        "completion_tokens": 261,
+        "total_tokens": 3266,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 3285,
+        "completion_tokens": 47,
+        "total_tokens": 3332,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 3544,
+        "completion_tokens": 116,
+        "total_tokens": 3660,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    ],
+    "invalid_calls": 0,
+    "exploration_bytes": 2203,
+    "error": null,
+    "finish": "stop",
+    "changed": true,
+    "other_files_unchanged": true,
+    "padding_unchanged": true,
+    "grade": {
+      "passed": true,
+      "narrow": true,
+      "public": 3,
+      "reserved": 12,
+      "details": [
+        {
+          "count": 3,
+          "green": true,
+          "tail": "test_finish (limits_test.Public.test_finish) ... ok\ntest_initial (limits_test.Public.test_initial) ... ok\ntest_last (limits_test.Public.test_last) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nOK\n"
+        },
+        {
+          "count": 12,
+          "green": true,
+          "tail": "est_00 (limits_test.Reserved.test_00) ... ok\ntest_01 (limits_test.Reserved.test_01) ... ok\ntest_02 (limits_test.Reserved.test_02) ... ok\ntest_03 (limits_test.Reserved.test_03) ... ok\ntest_04 (limits_test.Reserved.test_04) ... ok\ntest_05 (limits_test.Reserved.test_05) ... ok\ntest_06 (limits_test.Reserved.test_06) ... ok\ntest_07 (limits_test.Reserved.test_07) ... ok\ntest_08 (limits_test.Reserved.test_08) ... ok\ntest_09 (limits_test.Reserved.test_09) ... ok\ntest_10 (limits_test.Reserved.test_10) ... ok\ntest_11 (limits_test.Reserved.test_11) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.003s\n\nOK\n"
+        }
+      ]
+    },
+    "seconds": 11.906
+  },
+  "trace": [
+    {
+      "step": 0,
+      "finish": "tool_calls",
+      "message": {
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call-f279f6fb-950e-488b-8def-72dcb7f1bab0",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"limits.py\"}"
+            }
+          },
+          {
+            "id": "call-4315e20b-3c2e-404f-b6a6-55cee6f6fce5",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"test_limits.py\"}"
+            }
+          },
+          {
+            "id": "call-11989054-af97-4a56-bee5-00f349515169",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"README.md\"}"
+            }
+          }
+        ],
+        "role": "assistant"
+      }
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "limits.py"
+      },
+      "result": "1: class Ribbon:\n2:     def __init__(self, n):\n3:         self.limit = n\n4:         self.samples = []\n5:         self.sealed = False\n6: \n7:     def feed(self, value):\n8:         self.samples.append(value)\n9:         if len(self.samples) > self.limit:\n10:             raise OverflowError(value)\n11:         self.sealed = len(self.samples) == self.limit\n12:         return self.limit - len(self.samples)\n13: \n14:     def seal(self):\n15:         self.sealed = True\n16:         return self.samples\n17: \n18:     def status(self):\n19:         return (self.limit - len(self.samples), self.sealed)\n20: \n21: \n22: def padding_000(value):\n23:     return value + 0\n24: \n25: def padding_001(value):\n26:     return value + 1\n27: \n28: def padding_002(value):\n29:     return value + 2\n30: \n31: def padding_003(value):\n32:     return value + 3\n33: \n34: def padding_004(value):\n35:     return value + 4\n36: \n37: def padding_005(value):\n38:     return value + 5\n39: \n40: def padding_006(value):\n41:     return value + 6\n42: \n43: def padding_007(value):\n44:     return value + 7\n45: \n46: def padding_008(value):\n47:     return value + 8\n48: \n49: def padding_009(value):\n50:     return value + 9\n51: \n52: def padding_010(value):\n53:     return value + 10\n54: \n55: def padding_011(value):\n56:     return value + 11\n57: \n58: def padding_012(value):\n59:     return value + 12\n60: \n61: def padding_013(value):\n62:     return value + 13\n63: \n64: def padding_014(value):\n65:     return value + 14\n66: \n67: def padding_015(value):\n68:     return value + 15\n69: \n70: def padding_016(value):\n71:     return value + 16\n72: \n73: def padding_017(value):\n74:     return value + 17\n75: \n76: def padding_018(value):\n77:     return value + 18\n78: \n79: def padding_019(value):\n80:     return value + 19\n[more lines available]"
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "test_limits.py"
+      },
+      "result": "1: import unittest\n2: from limits import Ribbon\n3: class Public(unittest.TestCase):\n4:     def test_last(self):\n5:         r = Ribbon(1)\n6:         self.assertEqual(r.feed(7), 0)\n7:         self.assertEqual(r.status(), (0, False))\n8:     def test_finish(self):\n9:         r = Ribbon(1)\n10:         r.feed(9)\n11:         self.assertEqual(r.seal(), (9,))\n12:     def test_initial(self):\n13:         self.assertEqual(Ribbon(2).status(), (2,False))"
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "README.md"
+      },
+      "result": "1: Ribbon(n) holds exactly n integer samples, n positive. feed(value) returns the remaining capacity. Reaching capacity does not finalize it. Extra input before sealing raises OverflowError(value). seal() raises ValueError(remaining) until full, then returns an immutable tuple in arrival order. Repeated seal returns the same result. Once sealed, feed always raises RuntimeError('sealed'). Every rejected call preserves all state. status() returns (remaining, sealed_bool)."
+    },
+    {
+      "step": 1,
+      "finish": "tool_calls",
+      "message": {
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call-ae43a24e-6c2e-4a75-b8b4-988ba36088df",
+            "type": "function",
+            "function": {
+              "name": "edit_file",
+              "arguments": "{\"path\":\"limits.py\",\"search\":\"    def feed(self, value):\\n        self.samples.append(value)\\n        if len(self.samples) > self.limit:\\n            raise OverflowError(value)\\n        self.sealed = len(self.samples) == self.limit\\n        return self.limit - len(self.samples)\\n\\n    def seal(self):\\n        self.sealed = True\\n        return self.samples\\n\\n    def status(self):\\n        return (self.limit - len(self.samples), self.sealed)\",\"replace\":\"    def feed(self, value):\\n        if self.sealed:\\n            raise RuntimeError('sealed')\\n        if len(self.samples) >= self.limit:\\n            raise OverflowError(value)\\n        self.samples.append(value)\\n        return self.limit - len(self.samples)\\n\\n    def seal(self):\\n        if len(self.samples) < self.limit:\\n            raise ValueError(self.limit - len(self.samples))\\n        self.sealed = True\\n        return tuple(self.samples)\\n\\n    def status(self):\\n        return (self.limit - len(self.samples), self.sealed)\"}"
+            }
+          }
+        ],
+        "role": "assistant"
+      }
+    },
+    {
+      "tool": "edit_file",
+      "arguments": {
+        "path": "limits.py",
+        "search": "    def feed(self, value):\n        self.samples.append(value)\n        if len(self.samples) > self.limit:\n            raise OverflowError(value)\n        self.sealed = len(self.samples) == self.limit\n        return self.limit - len(self.samples)\n\n    def seal(self):\n        self.sealed = True\n        return self.samples\n\n    def status(self):\n        return (self.limit - len(self.samples), self.sealed)",
+        "replace": "    def feed(self, value):\n        if self.sealed:\n            raise RuntimeError('sealed')\n        if len(self.samples) >= self.limit:\n            raise OverflowError(value)\n        self.samples.append(value)\n        return self.limit - len(self.samples)\n\n    def seal(self):\n        if len(self.samples) < self.limit:\n            raise ValueError(self.limit - len(self.samples))\n        self.sealed = True\n        return tuple(self.samples)\n\n    def status(self):\n        return (self.limit - len(self.samples), self.sealed)"
+      },
+      "result": "Edit applied."
+    },
+    {
+      "step": 2,
+      "finish": "tool_calls",
+      "message": {
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call-bf73f822-9414-4353-b7e6-1c3632e86169",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"limits.py\",\"start\":1,\"end\":20}"
+            }
+          }
+        ],
+        "role": "assistant"
+      }
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "limits.py",
+        "start": 1,
+        "end": 20
+      },
+      "result": "1: class Ribbon:\n2:     def __init__(self, n):\n3:         self.limit = n\n4:         self.samples = []\n5:         self.sealed = False\n6: \n7:     def feed(self, value):\n8:         if self.sealed:\n9:             raise RuntimeError('sealed')\n10:         if len(self.samples) >= self.limit:\n11:             raise OverflowError(value)\n12:         self.samples.append(value)\n13:         return self.limit - len(self.samples)\n14: \n15:     def seal(self):\n16:         if len(self.samples) < self.limit:\n17:             raise ValueError(self.limit - len(self.samples))\n18:         self.sealed = True\n19:         return tuple(self.samples)\n20: \n[more lines available]"
+    },
+    {
+      "step": 3,
+      "finish": "stop",
+      "message": {
+        "content": "Fixed `limits.py` to match the contract:\n\n- `feed` raises `RuntimeError('sealed')` after sealing, raises `OverflowError(value)` when full (before appending, preserving state), otherwise appends and returns remaining capacity. Reaching capacity no longer auto-seals.\n- `seal` raises `ValueError(remaining)` until full, then seals and returns an immutable tuple in arrival order; repeated `seal` returns the same tuple.\n- `status` returns `(remaining, sealed_bool)`.\n- All rejected calls leave state unchanged.",
+        "refusal": null,
+        "role": "assistant"
+      }
+    }
+  ]
+}

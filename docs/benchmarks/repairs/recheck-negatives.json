@@ -1,0 +1,9 @@
+{
+  "binary_sha256": "2668ce185defc696be05af99f27e879eaf2e514419e7f8e2a22c229e601fbe24",
+  "rejected": {
+    "skip": "UNVERIFIED",
+    "crash": "UNVERIFIED",
+    "changed_ids": "UNVERIFIED",
+    "unstable": "UNVERIFIED"
+  }
+}

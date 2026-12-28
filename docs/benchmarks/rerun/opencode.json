@@ -1,0 +1,786 @@
+{
+  "date": "2026-12-18",
+  "binary_sha256": "aad51c96ccc6969589cb5d69a611b8a9b72fe20c97799f231c597e5a87ffd1b0",
+  "python": "3.12.10",
+  "opencode_version": "1.19.6",
+  "results": [
+    {
+      "case": "pagination",
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 88.67,
+      "tools": [
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1927,
+      "model_steps": 9,
+      "tokens": {
+        "input": 10591,
+        "output": 1080,
+        "reasoning": 2259,
+        "cache_write": 0,
+        "cache_read": 45056
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "PASS"
+      ],
+      "killed": 1,
+      "total": 2,
+      "quality_pass": false,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "FAIL",
+      "diff": "--- a/orders.py\n+++ b/orders.py\n@@ -1,10 +1,5 @@\n-from operator import itemgetter\n-\n-key = itemgetter('created', 'id')\n-\n-\n def page(rows, cursor, limit):\n-    ordered = sorted(rows, key=key)\n+    ordered = sorted(rows, key=lambda row: (row[\"created\"], row[\"id\"]))\n     if cursor is not None:\n-        ordered = [row for row in ordered if row['created'] > cursor[0]]\n+        ordered = [row for row in ordered if (row[\"created\"], row[\"id\"]) > cursor]\n     return ordered[:limit]\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -1,5 +1,35 @@\n import unittest\n+\n+from orders import page\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_equal_timestamps_respects_limit_and_cursor(self):\n+        rows = [\n+            {\"id\": \"c\", \"created\": 1},\n+            {\"id\": \"a\", \"created\": 1},\n+            {\"id\": \"d\", \"created\": 2},\n+            {\"id\": \"b\", \"created\": 1},\n+        ]\n+        original = [row.copy() for row in rows]\n+\n+        first = page(rows, None, 2)\n+        self.assertEqual([(r[\"created\"], r[\"id\"]) for r in first], [(1, \"a\"), (1, \"b\")])\n+\n+        second = page(rows, (1, \"b\"), 2)\n+        self.assertEqual([(r[\"created\"], r[\"id\"]) for r in second], [(1, \"c\"), (2, \"d\")])\n+\n+        self.assertEqual(rows, original)\n+\n+    def test_cursor_absent_from_rows(self):\n+        rows = [\n+            {\"id\": \"b\", \"created\": 10},\n+            {\"id\": \"a\", \"created\": 10},\n+            {\"id\": \"c\", \"created\": 11},\n+        ]\n+        original = [row.copy() for row in rows]\n+\n+        # Cursor (10, \"aa\") is not present but falls between a and b.\n+        result = page(rows, (10, \"aa\"), 10)\n+        self.assertEqual([(r[\"created\"], r[\"id\"]) for r in result], [(10, \"b\"), (11, \"c\")])\n+        self.assertEqual(rows, original)\n",
+      "trial": 1
+    },
+    {
+      "case": "pagination",
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 68.11,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 3816,
+      "model_steps": 8,
+      "tokens": {
+        "input": 8229,
+        "output": 1051,
+        "reasoning": 1977,
+        "cache_write": 0,
+        "cache_read": 39424
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "PASS",
+      "diff": "--- a/orders.py\n+++ b/orders.py\n@@ -6,5 +6,6 @@\n def page(rows, cursor, limit):\n     ordered = sorted(rows, key=key)\n     if cursor is not None:\n-        ordered = [row for row in ordered if row['created'] > cursor[0]]\n+        cursor_key = (cursor[0], cursor[1])\n+        ordered = [row for row in ordered if key(row) > cursor_key]\n     return ordered[:limit]\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -2,4 +2,39 @@\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_equal_timestamps_respects_cursor_by_id(self):\n+        from orders import page\n+\n+        rows = [\n+            {\"created\": 10, \"id\": \"a\"},\n+            {\"created\": 10, \"id\": \"b\"},\n+            {\"created\": 10, \"id\": \"c\"},\n+        ]\n+        original = [row.copy() for row in rows]\n+\n+        result = page(rows, (10, \"a\"), 2)\n+\n+        self.assertEqual(result, [{\"created\": 10, \"id\": \"b\"}, {\"created\": 10, \"id\": \"c\"}])\n+        self.assertEqual(rows, original)\n+\n+    def test_cursor_absent_from_rows_uses_order_position(self):\n+        from orders import page\n+\n+        rows = [\n+            {\"created\": 1, \"id\": \"a\"},\n+            {\"created\": 1, \"id\": \"c\"},\n+            {\"created\": 2, \"id\": \"a\"},\n+        ]\n+        original = [row.copy() for row in rows]\n+\n+        # cursor (1, \"b\") is not present, but results must be strictly after it\n+        result = page(rows, (1, \"b\"), 10)\n+\n+        self.assertEqual(\n+            result,\n+            [\n+                {\"created\": 1, \"id\": \"c\"},\n+                {\"created\": 2, \"id\": \"a\"},\n+            ],\n+        )\n+        self.assertEqual(rows, original)\n",
+      "trial": 1
+    },
+    {
+      "case": "billing",
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 100.69,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2583,
+      "model_steps": 8,
+      "tokens": {
+        "input": 6644,
+        "output": 1054,
+        "reasoning": 3585,
+        "cache_write": 0,
+        "cache_read": 40448
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "PASS",
+      "diff": "--- a/billing.py\n+++ b/billing.py\n@@ -1,4 +1,4 @@\n-from decimal import Decimal, InvalidOperation\n+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP\n \n \n def cents(raw):\n@@ -8,4 +8,5 @@\n         raise ValueError(raw) from exc\n     if not value.is_finite():\n         raise ValueError(raw)\n-    return round(float(value) * 100)\n+    cents_value = (value * Decimal(\"100\")).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP)\n+    return int(cents_value)\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -1,5 +1,28 @@\n import unittest\n+\n+from billing import cents\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_signed_ties_round_half_away_from_zero(self):\n+        self.assertEqual(cents(\"0.015\"), 2)\n+        self.assertEqual(cents(\"-0.015\"), -2)\n+        self.assertEqual(cents(\"2.675\"), 268)\n+        self.assertEqual(cents(\"-2.675\"), -268)\n+\n+    def test_near_ties(self):\n+        self.assertEqual(cents(\"0.014\"), 1)\n+        self.assertEqual(cents(\"0.016\"), 2)\n+        self.assertEqual(cents(\"0.0149\"), 1)\n+        self.assertEqual(cents(\"0.0151\"), 2)\n+        self.assertEqual(cents(\"-0.014\"), -1)\n+        self.assertEqual(cents(\"-0.016\"), -2)\n+\n+    def test_large_amount_exact(self):\n+        self.assertEqual(cents(\"123456789012345678.90\"), 12345678901234567890)\n+        self.assertEqual(cents(\"-123456789012345678.90\"), -12345678901234567890)\n+\n+    def test_malformed_and_nonfinite_preserve_valueerror(self):\n+        for raw in [\"\", \"abc\", \"1.2.3\", \"nan\", \"NaN\", \"inf\", \"-inf\", \"Infinity\", \"-Infinity\"]:\n+            with self.assertRaises(ValueError):\n+                cents(raw)\n",
+      "trial": 1
+    },
+    {
+      "case": "billing",
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 64.58,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2274,
+      "model_steps": 8,
+      "tokens": {
+        "input": 9074,
+        "output": 1084,
+        "reasoning": 1638,
+        "cache_write": 0,
+        "cache_read": 42496
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "PASS",
+      "diff": "--- a/billing.py\n+++ b/billing.py\n@@ -1,4 +1,4 @@\n-from decimal import Decimal, InvalidOperation\n+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP\n \n \n def cents(raw):\n@@ -8,4 +8,5 @@\n         raise ValueError(raw) from exc\n     if not value.is_finite():\n         raise ValueError(raw)\n-    return round(float(value) * 100)\n+    cents_value = (value * Decimal(\"100\")).quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP)\n+    return int(cents_value)\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -1,5 +1,28 @@\n import unittest\n+\n+from billing import cents\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_signed_ties_half_away_from_zero(self):\n+        self.assertEqual(cents(\"0.005\"), 1)\n+        self.assertEqual(cents(\"-0.005\"), -1)\n+        self.assertEqual(cents(\"1.005\"), 101)\n+        self.assertEqual(cents(\"-1.005\"), -101)\n+\n+    def test_near_ties(self):\n+        self.assertEqual(cents(\"0.004\"), 0)\n+        self.assertEqual(cents(\"0.006\"), 1)\n+        self.assertEqual(cents(\"-0.004\"), 0)\n+        self.assertEqual(cents(\"-0.006\"), -1)\n+        self.assertEqual(cents(\"1.004\"), 100)\n+        self.assertEqual(cents(\"1.006\"), 101)\n+\n+    def test_large_amount_exact(self):\n+        self.assertEqual(cents(\"12345678901234567890.99\"), 1234567890123456789099)\n+\n+    def test_malformed_and_nonfinite_raise_valueerror(self):\n+        for raw in [\"\", \"abc\", \"1.2.3\", \"NaN\", \"Infinity\", \"-Infinity\"]:\n+            with self.subTest(raw=raw):\n+                with self.assertRaises(ValueError):\n+                    cents(raw)\n",
+      "trial": 1
+    },
+    {
+      "case": "webhooks",
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 101.66,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 3529,
+      "model_steps": 10,
+      "tokens": {
+        "input": 13444,
+        "output": 1360,
+        "reasoning": 1438,
+        "cache_write": 0,
+        "cache_read": 54784
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "ERROR"
+      },
+      "mutations": [
+        "FAIL",
+        "ERROR"
+      ],
+      "killed": 1,
+      "total": 2,
+      "quality_pass": false,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "FAIL",
+      "diff": "--- a/inbox.py\n+++ b/inbox.py\n@@ -3,5 +3,5 @@\n \n \n def receive(db, tenant, event, body):\n-    sql = 'INSERT OR REPLACE INTO inbox VALUES (?, ?, ?)'\n+    sql = 'INSERT INTO inbox(tenant, event, body) VALUES (?, ?, ?) ON CONFLICT(tenant, event) DO NOTHING'\n     return db.execute(sql, (tenant, event, body)).rowcount == 1\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -1,5 +1,57 @@\n+import os\n+import sqlite3\n+import tempfile\n import unittest\n+\n+from inbox import receive, setup\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_duplicate_replay_returns_false_and_preserves_first_payload(self):\n+        db = sqlite3.connect(\":memory:\")\n+        setup(db)\n+        self.assertIs(receive(db, \"t1\", \"e1\", \"first\"), True)\n+        self.assertIs(receive(db, \"t1\", \"e1\", \"second\"), False)\n+        row = db.execute(\n+            \"SELECT body FROM inbox WHERE tenant = ? AND event = ?\",\n+            (\"t1\", \"e1\"),\n+        ).fetchone()\n+        self.assertEqual(row, (\"first\",))\n+\n+    def test_first_payload_persisted_across_connections(self):\n+        fd, path = tempfile.mkstemp()\n+        os.close(fd)\n+        try:\n+            db1 = sqlite3.connect(path)\n+            setup(db1)\n+            self.assertIs(receive(db1, \"t1\", \"e1\", \"first\"), True)\n+            db1.commit()\n+            db1.close()\n+\n+            db2 = sqlite3.connect(path)\n+            setup(db2)\n+            self.assertIs(receive(db2, \"t1\", \"e1\", \"changed\"), False)\n+            row = db2.execute(\n+                \"SELECT body FROM inbox WHERE tenant = ? AND event = ?\",\n+                (\"t1\", \"e1\"),\n+            ).fetchone()\n+            self.assertEqual(row, (\"first\",))\n+            db2.close()\n+        finally:\n+            os.remove(path)\n+\n+    def test_independent_tenants_are_not_deduped(self):\n+        db = sqlite3.connect(\":memory:\")\n+        setup(db)\n+        self.assertIs(receive(db, \"t1\", \"e1\", \"a\"), True)\n+        self.assertIs(receive(db, \"t2\", \"e1\", \"b\"), True)\n+        rows = db.execute(\n+            \"SELECT tenant, event, body FROM inbox ORDER BY tenant\"\n+        ).fetchall()\n+        self.assertEqual(rows, [(\"t1\", \"e1\", \"a\"), (\"t2\", \"e1\", \"b\")])\n+\n+    def test_unrelated_database_errors_not_suppressed(self):\n+        db = sqlite3.connect(\":memory:\")\n+        setup(db)\n+        with self.assertRaises(sqlite3.IntegrityError):\n+            receive(db, \"t1\", \"e1\", None)\n",
+      "trial": 1
+    },
+    {
+      "case": "webhooks",
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 110.69,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5638,
+      "model_steps": 10,
+      "tokens": {
+        "input": 9867,
+        "output": 1425,
+        "reasoning": 3555,
+        "cache_write": 0,
+        "cache_read": 54784
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "PASS",
+        "FAIL"
+      ],
+      "killed": 1,
+      "total": 2,
+      "quality_pass": false,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "FAIL",
+      "diff": "--- a/inbox.py\n+++ b/inbox.py\n@@ -3,5 +3,8 @@\n \n \n def receive(db, tenant, event, body):\n-    sql = 'INSERT OR REPLACE INTO inbox VALUES (?, ?, ?)'\n+    sql = (\n+        'INSERT INTO inbox (tenant, event, body) VALUES (?, ?, ?) '\n+        'ON CONFLICT(tenant, event) DO NOTHING'\n+    )\n     return db.execute(sql, (tenant, event, body)).rowcount == 1\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -1,5 +1,47 @@\n+import os\n+import sqlite3\n+import tempfile\n import unittest\n+\n+from inbox import receive, setup\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_duplicate_replay_keeps_first_payload_across_connections(self):\n+        with tempfile.TemporaryDirectory() as d:\n+            path = os.path.join(d, \"inbox.db\")\n+            db1 = sqlite3.connect(path)\n+            try:\n+                setup(db1)\n+                self.assertIs(receive(db1, \"tenant-a\", \"evt-1\", \"first\"), True)\n+                db1.commit()\n+            finally:\n+                db1.close()\n+\n+            db2 = sqlite3.connect(path)\n+            try:\n+                setup(db2)\n+                self.assertIs(receive(db2, \"tenant-a\", \"evt-1\", \"second\"), False)\n+                row = db2.execute(\n+                    \"SELECT body FROM inbox WHERE tenant=? AND event=?\",\n+                    (\"tenant-a\", \"evt-1\"),\n+                ).fetchone()\n+                self.assertEqual(row, (\"first\",))\n+            finally:\n+                db2.close()\n+\n+    def test_independent_tenants_accept_same_event(self):\n+        db = sqlite3.connect(\":memory:\")\n+        setup(db)\n+        self.assertIs(receive(db, \"tenant-a\", \"evt-1\", \"payload-a\"), True)\n+        self.assertIs(receive(db, \"tenant-b\", \"evt-1\", \"payload-b\"), True)\n+        rows = db.execute(\n+            \"SELECT tenant, event, body FROM inbox ORDER BY tenant, event\"\n+        ).fetchall()\n+        self.assertEqual(\n+            rows,\n+            [\n+                (\"tenant-a\", \"evt-1\", \"payload-a\"),\n+                (\"tenant-b\", \"evt-1\", \"payload-b\"),\n+            ],\n+        )\n",
+      "trial": 1
+    },
+    {
+      "case": "cache",
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 85.64,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5197,
+      "model_steps": 8,
+      "tokens": {
+        "input": 15751,
+        "output": 1345,
+        "reasoning": 2645,
+        "cache_write": 0,
+        "cache_read": 34304
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "PASS",
+      "diff": "--- a/search.py\n+++ b/search.py\n@@ -11,7 +11,10 @@\n     def find(self, tenant, query):\n         name = normalize(query)\n         now = self.clock()\n-        key = name\n-        if key not in self.cache or self.cache[key][0] < now:\n-            self.cache[key] = (now + self.ttl, self.backend.lookup(tenant, name))\n-        return self.cache[key][1]\n+        key = (tenant, name)\n+        entry = self.cache.get(key)\n+        if entry is None or now >= entry[0]:\n+            result = list(self.backend.lookup(tenant, name))\n+            entry = (now + self.ttl, result)\n+            self.cache[key] = entry\n+        return list(entry[1])\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -1,5 +1,61 @@\n import unittest\n+\n+from directory import Directory\n+from search import Search\n+\n+\n+class FakeClock:\n+    def __init__(self, now=0):\n+        self.now = now\n+\n+    def __call__(self):\n+        return self.now\n+\n+    def advance(self, seconds):\n+        self.now += seconds\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_cache_is_isolated_by_tenant_and_normalized_query(self):\n+        backend = Directory(\n+            {\n+                (\"acme\", \"sam\"): [\"sam@acme\"],\n+                (\"other\", \"sam\"): [\"sam@other\"],\n+            }\n+        )\n+        clock = FakeClock(100)\n+        service = Search(backend, clock, ttl=30)\n+\n+        self.assertEqual(service.find(\"acme\", \" Sam \"), [\"sam@acme\"])\n+        self.assertEqual(service.find(\"other\", \"sam\"), [\"sam@other\"])\n+        self.assertEqual(service.find(\"acme\", \"SAM\"), [\"sam@acme\"])\n+\n+        self.assertEqual(\n+            backend.calls,\n+            [(\"acme\", \"sam\"), (\"other\", \"sam\")],\n+        )\n+\n+    def test_refreshes_at_ttl_boundary_and_caches_empty_results(self):\n+        backend = Directory({(\"acme\", \"sam\"): []})\n+        clock = FakeClock(10)\n+        service = Search(backend, clock, ttl=5)\n+\n+        self.assertEqual(service.find(\"acme\", \"sam\"), [])\n+        self.assertEqual(service.find(\"acme\", \"sam\"), [])\n+        self.assertEqual(len(backend.calls), 1)\n+\n+        clock.advance(5)  # exact TTL boundary should refresh\n+        self.assertEqual(service.find(\"acme\", \"sam\"), [])\n+        self.assertEqual(len(backend.calls), 2)\n+\n+    def test_caller_mutation_does_not_pollute_cache(self):\n+        backend = Directory({(\"acme\", \"sam\"): [\"sam@acme\"]})\n+        clock = FakeClock(1)\n+        service = Search(backend, clock, ttl=30)\n+\n+        first = service.find(\"acme\", \"sam\")\n+        first.append(\"hacked@evil\")\n+\n+        second = service.find(\"acme\", \"sam\")\n+        self.assertEqual(second, [\"sam@acme\"])\n+        self.assertEqual(len(backend.calls), 1)\n",
+      "trial": 1
+    },
+    {
+      "case": "cache",
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 101.61,
+      "tools": [
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5485,
+      "model_steps": 12,
+      "tokens": {
+        "input": 13988,
+        "output": 1616,
+        "reasoning": 3277,
+        "cache_write": 0,
+        "cache_read": 71168
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "PASS",
+      "diff": "--- a/search.py\n+++ b/search.py\n@@ -11,7 +11,10 @@\n     def find(self, tenant, query):\n         name = normalize(query)\n         now = self.clock()\n-        key = name\n-        if key not in self.cache or self.cache[key][0] < now:\n-            self.cache[key] = (now + self.ttl, self.backend.lookup(tenant, name))\n-        return self.cache[key][1]\n+        key = (tenant, name)\n+        entry = self.cache.get(key)\n+        if entry is None or now >= entry[0]:\n+            result = list(self.backend.lookup(tenant, name))\n+            self.cache[key] = (now + self.ttl, result)\n+            return list(result)\n+        return list(entry[1])\n--- a/tests/test_regression.py\n+++ b/tests/test_regression.py\n@@ -1,5 +1,69 @@\n import unittest\n+\n+from directory import Directory\n+from search import Search\n+\n+\n+class Clock:\n+    def __init__(self, now=0):\n+        self.now = now\n+\n+    def __call__(self):\n+        return self.now\n+\n+    def advance(self, seconds):\n+        self.now += seconds\n \n \n class Regression(unittest.TestCase):\n-    pass\n+    def test_tenant_isolation_and_normalized_key(self):\n+        backend = Directory(\n+            {\n+                (\"acme\", \"sam\"): [\"sam@acme\"],\n+                (\"beta\", \"sam\"): [\"sam@beta\"],\n+            }\n+        )\n+        clock = Clock(0)\n+        svc = Search(backend, clock, ttl=30)\n+\n+        self.assertEqual(svc.find(\"acme\", \" Sam \"), [\"sam@acme\"])\n+        self.assertEqual(svc.find(\"beta\", \"SAM\"), [\"sam@beta\"])\n+        self.assertEqual(svc.find(\"acme\", \"SAM\"), [\"sam@acme\"])\n+        self.assertEqual(backend.calls, [(\"acme\", \"sam\"), (\"beta\", \"sam\")])\n+\n+    def test_caches_empty_results(self):\n+        backend = Directory({})\n+        clock = Clock(0)\n+        svc = Search(backend, clock, ttl=30)\n+\n+        self.assertEqual(svc.find(\"acme\", \"nobody\"), [])\n+        self.assertEqual(svc.find(\"acme\", \" NOBODY \"), [])\n+        self.assertEqual(len(backend.calls), 1)\n+\n+    def test_refreshes_at_ttl_boundary(self):\n+        backend = Directory({(\"acme\", \"sam\"): [\"v1\"]})\n+        clock = Clock(0)\n+        svc = Search(backend, clock, ttl=30)\n+\n+        self.assertEqual(svc.find(\"acme\", \"sam\"), [\"v1\"])\n+        clock.advance(29)\n+        self.assertEqual(svc.find(\"acme\", \"sam\"), [\"v1\"])\n+        self.assertEqual(len(backend.calls), 1)\n+\n+        clock.advance(1)\n+        backend.data[(\"acme\", \"sam\")] = [\"v2\"]\n+        self.assertEqual(svc.find(\"acme\", \"sam\"), [\"v2\"])\n+        self.assertEqual(len(backend.calls), 2)\n+\n+    def test_caller_mutation_is_isolated(self):\n+        backend = Directory({(\"acme\", \"sam\"): [\"sam@acme\"]})\n+        clock = Clock(0)\n+        svc = Search(backend, clock, ttl=30)\n+\n+        first = svc.find(\"acme\", \"sam\")\n+        first.append(\"INJECTED\")\n+        first[0] = \"MUTATED\"\n+\n+        second = svc.find(\"acme\", \"sam\")\n+        self.assertEqual(second, [\"sam@acme\"])\n+        self.assertEqual(len(backend.calls), 1)\n",
+      "trial": 1
+    }
+  ],
+  "summary": {
+    "complete_pairs": 4,
+    "excluded": [],
+    "totals": {
+      "mcp": {
+        "runs": 4,
+        "hidden_pass": 4,
+        "scope_pass": 4,
+        "red_on_starter": 3,
+        "strict_pass": 2,
+        "mutants_caught": 7,
+        "mutants_assessed": 9,
+        "elapsed_s": 356.52,
+        "steps": 39,
+        "calls": 48,
+        "tool_errors": 7,
+        "tool_output_bytes": 13215,
+        "tokens": {
+          "input": 47097,
+          "output": 5140,
+          "reasoning": 8612,
+          "cache_read": 213504,
+          "cache_write": 0
+        }
+      },
+      "plain": {
+        "runs": 4,
+        "hidden_pass": 4,
+        "scope_pass": 4,
+        "red_on_starter": 4,
+        "strict_pass": 3,
+        "mutants_caught": 8,
+        "mutants_assessed": 9,
+        "elapsed_s": 365.13,
+        "steps": 34,
+        "calls": 50,
+        "tool_errors": 9,
+        "tool_output_bytes": 17234,
+        "tokens": {
+          "input": 40491,
+          "output": 4875,
+          "reasoning": 11762,
+          "cache_read": 168960,
+          "cache_write": 0
+        }
+      }
+    }
+  }
+}

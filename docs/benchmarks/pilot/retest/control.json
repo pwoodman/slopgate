@@ -1,0 +1,152 @@
+{
+  "binary_sha256": "374dfa19d734265afe057284115ea92dc10593ca23cd0b50dc099e14cf733444",
+  "model": "opencode/iceman-free",
+  "endpoint": null,
+  "client": null,
+  "runner_sha256": "ec719112fbe40861847848c37b867651c58f909d240f6c7289bf751f059bb2aa",
+  "live": false,
+  "holdout": false,
+  "mcp_only": false,
+  "exposed": [
+    "inspect",
+    "begin_task",
+    "patch_exact",
+    "verify_slop"
+  ],
+  "plan": [
+    [
+      "HumanEval/23",
+      "plain"
+    ],
+    [
+      "HumanEval/23",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "mcp"
+    ],
+    [
+      "HumanEval/76",
+      "plain"
+    ],
+    [
+      "HumanEval/76",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "mcp"
+    ],
+    [
+      "HumanEval/14",
+      "plain"
+    ],
+    [
+      "HumanEval/14",
+      "mcp"
+    ],
+    [
+      "HumanEval/122",
+      "plain"
+    ],
+    [
+      "HumanEval/122",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "mcp"
+    ],
+    [
+      "HumanEval/146",
+      "plain"
+    ],
+    [
+      "HumanEval/146",
+      "mcp"
+    ],
+    [
+      "HumanEval/128",
+      "plain"
+    ],
+    [
+      "HumanEval/128",
+      "mcp"
+    ]
+  ],
+  "controls": 12,
+  "rows": [],
+  "stop": "offline",
+  "summary": {
+    "attempted": 0,
+    "failed_to_complete": 0,
+    "seconds_all_attempts": 0,
+    "completed_pairs": 0,
+    "mcp_only": 0,
+    "plain_only": 0,
+    "paired_delta_pp": null,
+    "exact_two_sided_p": null,
+    "arms": {
+      "mcp": {
+        "passed": 0,
+        "seconds": 0,
+        "mcp_used": 0,
+        "steps": 0,
+        "input": null,
+        "output": null,
+        "cache_read": null,
+        "cache_write": null,
+        "reasoning": null
+      },
+      "plain": {
+        "passed": 0,
+        "seconds": 0,
+        "mcp_used": 0,
+        "steps": 0,
+        "input": null,
+        "output": null,
+        "cache_read": null,
+        "cache_write": null,
+        "reasoning": null
+      }
+    }
+  },
+  "elapsed_s": 2.34
+}

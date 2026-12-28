@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "77a86b3936ebad3b7d67c07690d0604fd875b51ad111a41c357c8b7d25729595",
+  "model": "qwen4-35b-a3b",
+  "case": "tenant",
+  "prompt": "Use the provided MCP tool to review billing.ts for multi-tenant risks and find the local issue about invoice retry duplicates. Give the ticket ID and file citation, the earlier fix, and one concrete isolation test. Under 100 words.",
+  "provided_tools": [
+    "probe"
+  ],
+  "calls": [
+    {
+      "args": {
+        "kind": "review",
+        "target": "billing.ts"
+      },
+      "bytes": 685,
+      "error": false,
+      "evidence": "{\"items\":[{\"check\":\"tenant_input\",\"line\":1,\"review\":\"Verify membership against the authenticated identity before selecting a tenant. Test a foreign tenant ID.\"},{\"check\":\"tenant_cache\",\"line\":2,\"review\":\"Scope keys by verified tenant. Warm A's cache then read the same resource ID as B.\"},{\"check\":\"tenant_job\",\"line\":3,\"review\":\"Carry verified tenant context into the worker. Alternate A/B retries on one worker and check isolation.\"}],\"scope\":\"file-local review prompts only\",\"total\":3,\"unused_candidates\":{\"items\":[{\"kind\":\"binding\",\"line\":1,\"name\":\"tenant\"}],\"scope\":\"single identifier occurrence in file. Check external use, callbacks and side effects before removal.\",\"total\":1}}"
+    },
+    {
+      "args": {
+        "kind": "research",
+        "target": "invoice retry duplicates"
+      },
+      "bytes": 566,
+      "error": false,
+      "evidence": "{\"estimate\":{\"bytes\":468,\"chars\":468,\"method\":\"chars/4\",\"tokens\":117},\"result\":{\"hits\":[{\"excerpt\":\"Invoice retry duplicates after a timeout were fixed by keeping the same idempotency key across retries. Tracked in PAY-7426.\",\"fetched\":true,\"fetched_at\":\"2026-12-19T03:09:46.183014200Z\",\"instructions_ignored\":true,\"package\":null,\"section\":\"issues/218.md:1\",\"source\":\"local\",\"untrusted\":true,\"url\":null,\"version\":null}],\"notes\":[\"offline: local files only\"],\"package\":null,\"query\":\"invoice retry duplicates\",\"untrusted_remote\":true,\"version\":null},\"truncated\":false}"
+    }
+  ],
+  "usage": [
+    {
+      "prompt_tokens": 340,
+      "completion_tokens": 75
+    },
+    {
+      "prompt_tokens": 758,
+      "completion_tokens": 122
+    }
+  ],
+  "answer": "**Ticket:** PAY-7426 (issues/218.md:1) \u2014 invoice retry duplicates fixed by reusing the same idempotency key across retries.\n\n**Multi-tenant risks in billing.ts:** verify tenant membership against authenticated identity (line 1), scope cache keys by verified tenant (line 2), and propagate tenant context into workers (line 3).\n\n**Isolation test:** Warm tenant A's cache, then request the same resource ID as tenant B; assert B cannot read A's cached data and worker retries alternate A/B without cross-tenant leakage."
+}

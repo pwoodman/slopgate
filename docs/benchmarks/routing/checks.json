@@ -1,0 +1,21 @@
+{
+  "binary_sha256": "a10836ff7fe189d32e771c22da45b3d33275214ad1d45235805452622d15c89b",
+  "prior_sha256": "4655b18ddf727cfc72f464b9660c3e8b5951ad2a12c49da68b2d3a06fb08855e",
+  "controls": {
+    "webhooks": {
+      "prior_accepted": false,
+      "reason": "broad_sqlite_conflict",
+      "reference_accepted": true
+    },
+    "signed_query": {
+      "prior_accepted": false,
+      "reason": "order_before_encoding",
+      "reference_accepted": true
+    },
+    "retry_after": {
+      "prior_accepted": false,
+      "reason": "fallback_limit",
+      "reference_accepted": true
+    }
+  }
+}

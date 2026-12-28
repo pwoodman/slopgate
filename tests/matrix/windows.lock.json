@@ -1,0 +1,67 @@
+[
+  {
+    "name": "lessmsi.zip",
+    "url": "https://github.com/activescott/lessmsi/releases/download/v2.12.13/lessmsi-v2.12.13.zip",
+    "sha256": "848c109420b594bce66a902c78c357dce62b5d6a3e4bc3d66d81e2bbdbd87725"
+  },
+  {
+    "name": "7zip.msi",
+    "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.msi",
+    "sha256": "6dc822569e777d9a3ecd5ffcbc22b55600af87e6c5d9810a64e8566cf5a4af9f"
+  },
+  {
+    "name": "innounp.zip",
+    "url": "https://raw.githubusercontent.com/jrathlev/InnoUnpacker-Windows-GUI/refs/heads/master/innounp-2/bin/innounp-2.zip",
+    "sha256": "d987918fa192bd05c775492be3f49b73cba526d74102c6bf7d81839c6ca445fa"
+  },
+  {
+    "name": "sbcl.msi",
+    "url": "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.11/sbcl-2.6.11-x86-64-windows-binary.msi",
+    "sha256": "6e95e95b6b86f479d91d72b58cd4d693d9cce734320f1875f8c88703364bc4e4"
+  },
+  {
+    "name": "r.exe",
+    "url": "https://cloud.r-project.org/bin/windows/base/old/4.6.2/R-4.6.2-win.exe",
+    "sha256": "b0b0053baa1963b6d8a28c9642d50107ef9ce2f41c8b9a90e952846c8918b38a"
+  },
+  {
+    "name": "mariadb.zip",
+    "url": "https://archive.mariadb.org/mariadb-13.1.2/winx64-packages/mariadb-13.1.2-winx64.zip",
+    "sha256": "199c17101936a5802731b3268e36a57c479c0c6eef0c85494a53c8668047ff90"
+  },
+  {
+    "name": "postgresql.zip",
+    "url": "https://get.enterprisedb.com/postgresql/postgresql-19.0-4-windows-x64-binaries.zip",
+    "sha256": "f46b3a4e94a932a3627e0ebc88935a13ed61cee9f6c476b6860635a76eb37e80"
+  },
+  {
+    "name": "erlang.exe",
+    "url": "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_win64_29.2.exe",
+    "sha256": "2574683369508d2b8fa2218ae7cd884b4214c115d9ab0b23f5758eeb41009da7"
+  },
+  {
+    "name": "elixir.zip",
+    "url": "https://builds.hex.pm/builds/elixir/v1.20.5.zip",
+    "sha256": "d059cfde1f16618d4c651f02dc5c5387f0b8c66e088489849660688ff315e98e"
+  },
+  {
+    "name": "ghc.tar.xz",
+    "url": "https://downloads.haskell.org/~ghc/9.6.7/ghc-9.6.7-x86_64-unknown-mingw32.tar.xz",
+    "sha256": "cf0e736ce4c875de0296426ee575eca177acf6b9b5c1dd4881b9fc79681e1d5f"
+  },
+  {
+    "name": "mysql.zip",
+    "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.11-winx64.zip",
+    "sha256": "a492371d687d2bab088b0062581144a0044b8964baefdf4faa579292b423d25c"
+  },
+  {
+    "name": "helm.zip",
+    "url": "https://get.helm.sh/helm-v3.19.0-windows-amd64.zip",
+    "sha256": "6488630c2e5d5945ed990fa02fd9e99f9c6792cdbcd79eb264b6cfb90179d2d1"
+  },
+  {
+    "name": "terraform.zip",
+    "url": "https://releases.hashicorp.com/terraform/1.13.3/terraform_1.13.3_windows_amd64.zip",
+    "sha256": "e75a97238f2dc43ab90fca1af554c18f995b16a4b06a4ec27bcdbab52c1d2dc8"
+  }
+]

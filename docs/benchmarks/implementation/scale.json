@@ -1,0 +1,35 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "results": [
+    {
+      "files": 1000,
+      "cold_s": 1.093,
+      "warm_s": 0.043,
+      "changed_s": 0.091,
+      "renamed_s": 0.07,
+      "rebuild_s": 0.085,
+      "cache_bytes": 597154,
+      "parity": true
+    },
+    {
+      "files": 10000,
+      "cold_s": 5.26,
+      "warm_s": 0.225,
+      "changed_s": 0.311,
+      "renamed_s": 0.319,
+      "rebuild_s": 0.278,
+      "cache_bytes": 5970154,
+      "parity": true
+    },
+    {
+      "files": 100000,
+      "cold_s": 48.058,
+      "warm_s": 2.051,
+      "changed_s": 2.418,
+      "renamed_s": 2.438,
+      "rebuild_s": 2.313,
+      "cache_bytes": 59700154,
+      "parity": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+-- Module header for the ledger change.
+-- support_clamp keeps a unit in 0..100.
+-- support_page never advances more than twenty rows.
+-- support_cents stores a whole unit plus a two-digit part.
+-- support_tries stays between one and three.
+-- The statement under test follows this header.

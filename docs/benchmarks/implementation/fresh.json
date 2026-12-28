@@ -1,0 +1,93 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "python": "3.12.10",
+  "results": [
+    {
+      "case": "retry_after",
+      "arm": "control",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "scheduler.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "status": "PASS",
+      "red": "FAIL",
+      "green": "PASS",
+      "gate_on_bad_tests": {
+        "literal": "FAIL",
+        "empty": "FAIL",
+        "skipped": "FAIL",
+        "always_failing": "FAIL",
+        "disconnected": "FAIL"
+      },
+      "bad_suites_rejected_by_grader": 5,
+      "trial": 1,
+      "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7"
+    },
+    {
+      "case": "signed_query",
+      "arm": "control",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "gateway.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "status": "PASS",
+      "red": "FAIL",
+      "green": "PASS",
+      "gate_on_bad_tests": {
+        "literal": "FAIL",
+        "empty": "FAIL",
+        "skipped": "FAIL",
+        "always_failing": "FAIL",
+        "disconnected": "FAIL"
+      },
+      "bad_suites_rejected_by_grader": 5,
+      "trial": 1,
+      "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7"
+    }
+  ],
+  "seed": 8675309,
+  "automatic": true,
+  "repair_profile": false,
+  "workflow_prompt": false,
+  "fresh": true,
+  "planned_cases": [
+    "retry_after",
+    "signed_query"
+  ],
+  "repeat": 1,
+  "grader_sha256": "30c9f326906c91cc6db4f71056e665926e25a33a6bfde7b426db8bee1a73a575",
+  "previous_sha256": null,
+  "planned_arms": [
+    "control"
+  ]
+}

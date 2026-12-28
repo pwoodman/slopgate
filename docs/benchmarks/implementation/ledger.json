@@ -1,0 +1,307 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "fixture_sha256": "48dd585c5c66624bf086184fc317a3a73d887e1738f58dfb81b43ec0af063d0a",
+  "coverage": {
+    "argv": {
+      "PASS": 6,
+      "UNVERIFIED": 2
+    },
+    "browser": {
+      "PASS": 3
+    },
+    "configuration": {
+      "PASS": 3
+    },
+    "contract": {
+      "PASS": 7
+    },
+    "documentation": {
+      "PASS": 2
+    },
+    "grammar": {
+      "PASS": 40
+    },
+    "infrastructure": {
+      "PASS": 3
+    },
+    "integration": {
+      "PASS": 1
+    },
+    "language": {
+      "PASS": 25,
+      "UNVERIFIED": 5
+    },
+    "protocol": {
+      "PASS": 6
+    },
+    "regex": {
+      "PASS": 10
+    },
+    "runner": {
+      "PASS": 6
+    },
+    "shell": {
+      "PASS": 6,
+      "UNVERIFIED": 2
+    },
+    "sql": {
+      "PASS": 6,
+      "UNVERIFIED": 4
+    },
+    "sql_syntax": {
+      "PASS": 10
+    },
+    "syntax_variant": {
+      "UNVERIFIED": 2
+    },
+    "terminal": {
+      "PASS": 1
+    },
+    "transaction": {
+      "PASS": 6
+    }
+  },
+  "checks": {
+    "PASS": 141,
+    "UNVERIFIED": 15
+  },
+  "unverified": [
+    [
+      "argv",
+      "fish"
+    ],
+    [
+      "argv",
+      "zsh"
+    ],
+    [
+      "language",
+      "matlab"
+    ],
+    [
+      "language",
+      "nix"
+    ],
+    [
+      "language",
+      "objective-c"
+    ],
+    [
+      "language",
+      "swift"
+    ],
+    [
+      "language",
+      "vba"
+    ],
+    [
+      "shell",
+      "fish"
+    ],
+    [
+      "shell",
+      "zsh"
+    ],
+    [
+      "sql",
+      "bigquery"
+    ],
+    [
+      "sql",
+      "oracle"
+    ],
+    [
+      "sql",
+      "snowflake"
+    ],
+    [
+      "sql",
+      "sqlserver"
+    ],
+    [
+      "syntax_variant",
+      "groovy_compact"
+    ],
+    [
+      "syntax_variant",
+      "vba_compact"
+    ]
+  ],
+  "client_totals": {
+    "batched": {
+      "seconds": 7.7974,
+      "discovery_response": 58776,
+      "tool_calls": 36,
+      "tool_text": 12543,
+      "tool_response": 53214,
+      "request_bytes": 24690
+    },
+    "batched_text": {
+      "seconds": 7.7003,
+      "discovery_response": 58776,
+      "tool_calls": 36,
+      "tool_text": 12543,
+      "tool_response": 20004,
+      "request_bytes": 24690
+    },
+    "previous": {
+      "seconds": 6.9198,
+      "discovery_response": 65640,
+      "tool_calls": 84,
+      "tool_text": 17403,
+      "tool_response": 68430,
+      "request_bytes": 32130
+    },
+    "repair": {
+      "seconds": 13.7233,
+      "discovery_response": 29952,
+      "tool_calls": 36,
+      "tool_text": 12543,
+      "tool_response": 54150,
+      "request_bytes": 24390
+    },
+    "repair_text": {
+      "seconds": 13.9322,
+      "discovery_response": 29952,
+      "tool_calls": 36,
+      "tool_text": 12543,
+      "tool_response": 20004,
+      "request_bytes": 24390
+    },
+    "separate": {
+      "seconds": 7.4337,
+      "discovery_response": 86868,
+      "tool_calls": 84,
+      "tool_text": 15915,
+      "tool_response": 66126,
+      "request_bytes": 32130
+    }
+  },
+  "local_token_fields": {
+    "cl100k_base": {
+      "batched_text": {
+        "definitions": 4056,
+        "arguments": 1702,
+        "rendered": 1322,
+        "structured": 0
+      },
+      "previous": {
+        "definitions": 4432,
+        "arguments": 1710,
+        "rendered": 1902,
+        "structured": 3758
+      },
+      "repair_text": {
+        "definitions": 2004,
+        "arguments": 1698,
+        "rendered": 1324,
+        "structured": 0
+      },
+      "batched": {
+        "definitions": 4056,
+        "arguments": 1702,
+        "rendered": 1330,
+        "structured": 3713
+      },
+      "separate": {
+        "definitions": 6004,
+        "arguments": 1710,
+        "rendered": 1720,
+        "structured": 3607
+      },
+      "repair": {
+        "definitions": 2004,
+        "arguments": 1698,
+        "rendered": 1323,
+        "structured": 3792
+      }
+    },
+    "o200k_base": {
+      "batched_text": {
+        "definitions": 4372,
+        "arguments": 1760,
+        "rendered": 1342,
+        "structured": 0
+      },
+      "previous": {
+        "definitions": 4720,
+        "arguments": 1768,
+        "rendered": 1905,
+        "structured": 3788
+      },
+      "repair_text": {
+        "definitions": 2176,
+        "arguments": 1747,
+        "rendered": 1348,
+        "structured": 0
+      },
+      "batched": {
+        "definitions": 4372,
+        "arguments": 1760,
+        "rendered": 1354,
+        "structured": 3782
+      },
+      "separate": {
+        "definitions": 6428,
+        "arguments": 1768,
+        "rendered": 1751,
+        "structured": 3670
+      },
+      "repair": {
+        "definitions": 2176,
+        "arguments": 1747,
+        "rendered": 1347,
+        "structured": 3868
+      }
+    }
+  },
+  "source_parity": {
+    "files": 214,
+    "hunks": 435,
+    "multi": 105,
+    "syntax": {
+      "PASS": 193,
+      "UNVERIFIED": 23
+    }
+  },
+  "source_control": {
+    "PASS": 214,
+    "UNVERIFIED": 2
+  },
+  "holdout": 84,
+  "replay_accepted": 33,
+  "replay_unscored": 5,
+  "artifacts": {
+    "automatic.json": "5f73e4a4648012947b6b798a515e7f74a1222a44c4b8a18f0d9b763b5d153c50",
+    "automation.json": "ee282d7fb412bd46c62ba22126584b8b1b8d5d31248e39cc4c714c029c05f86b",
+    "client-initial.json": "36ae46348a060a303dac3dc8c2a7d1d6ff504cf779547ddff26af09e949aab59",
+    "client.json": "748cf0f10d3072b48ce5a95c97e7c8280d713feef1b34c0efd8fd18bd7dbf01f",
+    "compilers.json": "41d8df0de04faa79182130ecfd5711d79de8543de1380fec6484eae9d8e2af43",
+    "controls.json": "a93f896a4e71423eb71033e4a278fc56d51e488a81f19ef1b7e9b7a449dfd66f",
+    "corpus.json": "89a8f4ea70c6d7594b68701d6f1663741a1530888438f41b39e9d4503ba15cbb",
+    "diagnostics.json": "2510d0e84dcf4c4efe1edf9852f8d7fe32e8bd37b3624c8601a65ddadf956453",
+    "events.json": "4e9ccb84061cee0c93a968dfa00e258c2537f87eb64476cd75d297d58d758c0d",
+    "fresh.json": "9750d8ec9d35b6d192841eb5c218925de1b372b20ef171e29a2e9ed378237078",
+    "grouped.json": "5ac9f432fde7bed0f1008da0ebe6cbe6058b86c97af9b10e00bd04ccf5595d93",
+    "install.json": "00245c352aff7d206db5087e03268087b5f219a0d7072b2760c35413fd834eb2",
+    "latency.json": "429ae6d5be7caf350e3cb8f230d905288756c8ee21bff9b94f621feae3053638",
+    "native.json": "7e35180deef580e3a85152c936131628833c0701a269d04d147353eb95d2f2d5",
+    "navigation.json": "3ff57509a77ff2a38d4b9db5f53ef984e5a2b4cea88e2bef68fd04661d9b5c91",
+    "negatives.json": "4f5d51353ab1ed4ac87330e4a54c88765185c16430e401598a6368eca23dfbe2",
+    "paired.json": "00ac9b428e88f3fbf9cc5916d1439b37291d2ff6e257de82567d1f8d4d3dcb64",
+    "profile.json": "b629de00df304aca9db312f02fa9c7caf88eecbc9bce039aefe91d39a416251c",
+    "quick.json": "91b9875358e0b2d47f43ed69d1b75e6478981515a8bd65c1d4bc1c218e340c57",
+    "replay.json": "b8d3c7c904e343531a2d4b0c87751bcf132cb5be47f49999db588d4f1009d435",
+    "rust.json": "8eb15136a689be95f3ace83ccd1b2b66e37cca10ffceb7e37065b1e9326844bb",
+    "scale.json": "94f4e9930766e776f29f191d7ae8fba2d1cb18c452bfa228af4fb3bb152e738a",
+    "self-test.json": "db5b9a81ef6ab6e8b6cdbccbe7dd7f3ff6004de99d7fd9ce3c54316350d60fcb",
+    "services.json": "e9565f216833c659a0b8b3bb1ae582973e51a0a37f75339089de739ccb339f20",
+    "small-calls.json": "cf6ab8fa45383ad94896e3ce14ba5fe28f4b62b291d156f56fbcf4896eda7fde",
+    "source-before.json": "239a14e523bf64e5d100f25fe18764274657feb3258facf917333205d5f41180",
+    "source-parity.json": "7d7ec599f2bcdcbba53d84869f44912d5db62f5bad5a54db8a17f899c8764d06",
+    "token-fields.json": "82457bf8849279583844f7237b563bc111192c3edec822162ebe56d482f2e460",
+    "tree.json": "278be792dbc06b73f8fcab75bb85e2c3ddaf375d0912dd7b2002d9a8e4bb12e6",
+    "validation.json": "22800b1858c97813e765c5934c3de146e3bea04efb1aa2d370e0665e7832f40b",
+    "workflow.json": "050b811f95ac0c347287e0a8af6422862c151310884b3cc603f773706dc0d72b"
+  }
+}

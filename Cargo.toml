@@ -1,0 +1,107 @@
+[package]
+name = "slopgate"
+version = "1.4.0-rc.2"
+edition = "2021"
+rust-version = "1.100"
+description = "SlopGate MCP: evidence-backed change verification for coding agents"
+license = "MIT OR Apache-2.0"
+publish = false
+default-run = "slopgate"
+
+[[bin]]
+name = "slopgate"
+path = "src/main.rs"
+
+[dependencies]
+getrandom = "0.3"
+httparse = "1"
+similar = "2.7"
+serde_yaml_ng = "0.10"
+clap = { version = "4.5.23", features = ["derive"] }
+csv = { version = "1.3", default-features = false }
+ignore = { version = "0.4", default-features = false }
+jsonc-parser = { version = "0.26", features = ["serde"] }
+memchr = "2.7"
+notify = { version = "8", default-features = false, features = ["macos_fsevent"] }
+regex = "1.11.1"
+ruff_python_parser = { version = "=0.0.25", features = ["stacker"] }
+roxmltree = "0.20.0"
+scraper = { version = "0.23", default-features = false }
+semver = "1"
+serde = { version = "1.0.217", features = ["derive"] }
+serde_json = "1.0.134"
+sha2 = "0.10.8"
+shlex = "1"
+sqlparser = { version = "0.55", default-features = false, features = ["std"] }
+tempfile = { version = "3", default-features = false }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "std"] }
+tree-sitter = "0.26"
+tree-sitter-asm = "0.24"
+tree-sitter-bash = "0.25"
+tree-sitter-c = "0.24"
+tree-sitter-c-sharp = "0.23"
+tree-sitter-commonlisp = "0.4"
+tree-sitter-cpp = "0.23"
+tree-sitter-css = "0.25"
+tree-sitter-dart = "0.3"
+tree-sitter-elixir = "0.3"
+tree-sitter-fish = "3"
+tree-sitter-gdscript = "6"
+tree-sitter-go = "0.25"
+tree-sitter-groovy = "0.1"
+tree-sitter-haskell = "0.23"
+tree-sitter-hcl = "1"
+tree-sitter-html = "0.23"
+tree-sitter-java = "0.23"
+tree-sitter-javascript = "0.25"
+tree-sitter-json = "0.24"
+tree-sitter-kotlin-ng = "1"
+tree-sitter-lua = "0.2"
+tree-sitter-matlab = "1"
+tree-sitter-nix = "0.3"
+tree-sitter-objc = "3"
+tree-sitter-perl = "1"
+tree-sitter-php = "0.24"
+tree-sitter-powershell = "0.26"
+tree-sitter-python = "0.25"
+tree-sitter-r = "1"
+tree-sitter-ruby = "0.23"
+tree-sitter-rust = "0.24"
+tree-sitter-scala = "0.24"
+tree-sitter-swift = "0.7"
+tree-sitter-toml-ng = "0.7"
+tree-sitter-typescript = "0.23"
+tree-sitter-vb-dotnet = "0.1"
+tree-sitter-yaml = "0.7"
+tree-sitter-zig = "1"
+ureq = { version = "2.12.1", default-features = false, features = ["tls", "gzip"] }
+url = "2.5.4"
+wicked-estate-tree-sitter-vba = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59.0", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_IO",
+  "Win32_System_JobObjects",
+  "Win32_System_Pipes",
+  "Win32_System_Threading",
+  "Win32_System_Environment",
+  "Win32_Security",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2.169"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = "z"
+panic = "unwind"
+
+[profile.release.package.slopgate]
+opt-level = 2
+
+[profile.dev]
+opt-level = 0

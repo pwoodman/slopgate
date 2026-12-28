@@ -1,0 +1,7 @@
+target/
+dist/
+fixtures/
+examples/defective/
+.slopgate/cache/
+.slopgate/logs/
+.slopgate/evidence/

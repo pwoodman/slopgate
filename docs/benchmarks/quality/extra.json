@@ -1,0 +1,53 @@
+{
+  "report_sha256": "d4a0ee5ec89171eb219aef9c6e1084a5bd7328b797758d03ece381bf5e63c93d",
+  "checks": {
+    "webhooks": {
+      "additional_unique_index": {
+        "reference": "PASS",
+        "submission": "PASS"
+      }
+    },
+    "retry_after": {
+      "zero": {
+        "reference": "PASS",
+        "submission": "PASS"
+      },
+      "capped_default": {
+        "reference": "PASS",
+        "submission": "PASS"
+      },
+      "large_digits": {
+        "reference": "PASS",
+        "submission": "PASS"
+      },
+      "leading_zeroes": {
+        "reference": "PASS",
+        "submission": "PASS"
+      },
+      "signed": {
+        "reference": "PASS",
+        "submission": "PASS"
+      },
+      "non_ascii": {
+        "reference": "PASS",
+        "submission": "PASS"
+      },
+      "trim_tabs": {
+        "reference": "PASS",
+        "submission": "PASS"
+      }
+    },
+    "intervals": {
+      "isolated_empty": {
+        "reference": "PASS",
+        "submission": "PASS"
+      }
+    },
+    "inventory": {
+      "rollback": {
+        "reference": "PASS",
+        "submission": "PASS"
+      }
+    }
+  }
+}

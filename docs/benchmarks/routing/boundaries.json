@@ -1,0 +1,63 @@
+{
+  "inputs": {
+    "paired": "630fc412de4d685685f17c47b5b08a91b3761799394649203756f4e964ae9c20",
+    "followup": "c98279a143cf7d25990cce4dd297255c9a6691088fcdaaa4ead2b78caab32b98"
+  },
+  "post_hoc": true,
+  "checks": {
+    "zero": "retry_after('0',7,12) == 0",
+    "capped_default": "retry_after('invalid',9,5) == 5",
+    "large_digits": "retry_after('9'*8000,3,99) == 99",
+    "leading_zeroes": "retry_after('0'*8000+'2',3,99) == 2",
+    "signed": "retry_after('+2',5,99) == 5",
+    "non_ascii": "retry_after('\\u0663',5,99) == 5",
+    "trim_tabs": "retry_after('\\t003 ',5,99) == 3"
+  },
+  "results": {
+    "reference": {
+      "zero": "PASS",
+      "capped_default": "PASS",
+      "large_digits": "PASS",
+      "leading_zeroes": "PASS",
+      "signed": "PASS",
+      "non_ascii": "PASS",
+      "trim_tabs": "PASS"
+    },
+    "original": {
+      "zero": "FAIL",
+      "capped_default": "FAIL",
+      "large_digits": "FAIL",
+      "leading_zeroes": "FAIL",
+      "signed": "PASS",
+      "non_ascii": "PASS",
+      "trim_tabs": "PASS"
+    },
+    "plain": {
+      "zero": "PASS",
+      "capped_default": "FAIL",
+      "large_digits": "ERROR",
+      "leading_zeroes": "ERROR",
+      "signed": "PASS",
+      "non_ascii": "PASS",
+      "trim_tabs": "PASS"
+    },
+    "mcp": {
+      "zero": "FAIL",
+      "capped_default": "PASS",
+      "large_digits": "PASS",
+      "leading_zeroes": "PASS",
+      "signed": "PASS",
+      "non_ascii": "PASS",
+      "trim_tabs": "PASS"
+    },
+    "followup": {
+      "zero": "PASS",
+      "capped_default": "PASS",
+      "large_digits": "PASS",
+      "leading_zeroes": "PASS",
+      "signed": "PASS",
+      "non_ascii": "PASS",
+      "trim_tabs": "PASS"
+    }
+  }
+}

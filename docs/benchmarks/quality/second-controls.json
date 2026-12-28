@@ -1,0 +1,47 @@
+{
+  "binary_sha256": "cb0de695e4ea152567fdfff793673bbbdb769ba65ec0f61ba43f0ca0bad61df1",
+  "prior_sha256": "4655b18ddf727cfc72f464b9660c3e8b5951ad2a12c49da68b2d3a06fb08855e",
+  "controls": {
+    "webhooks": {
+      "prior_accepted": false,
+      "reason": "broad_sqlite_conflict",
+      "reference_accepted": true
+    },
+    "signed_query": {
+      "prior_accepted": false,
+      "reason": "order_before_encoding",
+      "reference_accepted": true
+    },
+    "retry_after": {
+      "prior_accepted": false,
+      "reason": "fallback_limit",
+      "reference_accepted": true
+    },
+    "intervals": {
+      "prior_accepted": false,
+      "reason": "skipped_equal_pair",
+      "corrected_accepted": true,
+      "corrected_grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "paired_sha256": "630fc412de4d685685f17c47b5b08a91b3761799394649203756f4e964ae9c20"
+    }
+  }
+}

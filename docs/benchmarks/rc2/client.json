@@ -1,0 +1,13 @@
+{
+  "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+  "exits": {
+    "node": 0,
+    "scoped": 0,
+    "rc2": 0,
+    "generalization": 0,
+    "recovery": 0,
+    "bridge": 0,
+    "suggestions": 0
+  },
+  "node_passed": 87
+}

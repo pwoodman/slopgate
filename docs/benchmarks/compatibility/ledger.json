@@ -1,0 +1,24 @@
+{
+  "binary_sha256": "8ab7b254a1a0fd1e8477478fb1deab11be824d5d4825e38a221b6b522e016a86",
+  "launcher_sha256": {
+    "loop.mjs": "61f3df859be7398c9ee4cd73a77178d62b5f214af1f09ac7c602f94bca111ff0",
+    "OpenCode.cmd": "52ed11991f104390df15b7c27fedac3e44695587baa9813d23ab57ff628ea3c2",
+    "opencode.py": "492b912197c5e1553690fb91c17ce125fd7503a24c61d950d264468803385a9d",
+    "repair-base.mjs": "4c5e0a33fd299e8ddcdf32dae0fc5fb492365e4cc5cf1218a6f62727f94cb634",
+    "repair-recovery.mjs": "43bba0100db7ffe634cb908c8b844bbfbb4a65cb927c34050d1e83b6124c2294",
+    "repair.mjs": "c34ce1e4713c885e3eba8ec9a1f70d5794598acd42b3020e7950261e736013fd",
+    "slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a"
+  },
+  "artifacts": {
+    "assistance.json": "b9e32873d8f308b4cff8555e1c465ba91e31e08385fb5a3ca7cb7ed0e1dc9e56",
+    "automatic.json": "10e1b293a66963c98a4660911836cd8ae79c3f97563a2d341ce9bdec87c218a5",
+    "clients.json": "23cf07f68eecc44147fa7a0a5d18d2097c32736f15e02ef9bb0ff86fdc3ab2d8",
+    "completion.json": "62452ba07a8a74d6f03c44d852ecde33d6dfa6e2325237f02d811d04443627ad",
+    "paired-gate.json": "352a658f443777b55c968f93fc46d7acc816597a5307acd9563836891c66af43",
+    "qwen-small.json": "29fd73aa6dd3e82e814e88485b51ca756ee3771bb3836d83a8f3c04a829d5530",
+    "qwen4.json": "e3efc33893f5362bdf0593070ec6e08c67a26a887b8e136a5ee0f395a3cffee2",
+    "replay.json": "89287703844f670d1d01231ded17277f77f2353507155e1a74f8d345fb3422a5",
+    "rust.json": "1566552fac42a5331427e078325cc3ceb08fe0947e519d9719a96feb7e97eb48",
+    "validation.json": "68cd409b2e2e7c733306627af99177d6dd383a116fab3908694a3d701e868bd4"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "previous": {
+    "sha256": "b7c2e9e39a339ce050b7722339eaa9dfec28ceee38fc50b695c922d9113da91b",
+    "rendered_bytes": 409,
+    "raw_bytes": 354,
+    "errors": 6,
+    "groups": 0
+  },
+  "current": {
+    "sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+    "rendered_bytes": 243,
+    "raw_bytes": 354,
+    "errors": 6,
+    "groups": 2
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "binary_sha256": "69958b6a4d3d0f8f71437493cc1fce286934b617bd5d4e207648fb9878b74d10",
+  "inputs": {
+    "tests/live/route_trial.py": "dd5f9f5e75818cdfa5ca3a5c15993d5c0a5af4d281e7ab4ed49da2af95608134",
+    "tests/live/repair_benchmark.py": "778ea466e4c8293e6d8ec37d0dc1776876e356477752fb15cc62bfac944b643f",
+    "tests/live/bench.py": "5172975b8ca2f1ef69ae9410d41ff299e7cc969f0477e9d76dbcd595945b1208",
+    "install/opencode.py": "492b912197c5e1553690fb91c17ce125fd7503a24c61d950d264468803385a9d",
+    "install/slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a",
+    "install/repair.mjs": "c34ce1e4713c885e3eba8ec9a1f70d5794598acd42b3020e7950261e736013fd",
+    "tests/live/cases.py": "4995606322a2e493726f37ef2a0c72ddb30df72ddef182e99ed6bebfe6840b73",
+    "tests/live/fresh.py": "89ac4ad141e1754c6e0bde340f27890885f56843721d7db40fa2c049cb13f4cc",
+    "tests/live/hard_cases.py": "091aee6256874c44af7639812e41c70a017f5d958ed9fcba6eeb6bec4028488b",
+    "install/repair-base.mjs": "4c5e0a33fd299e8ddcdf32dae0fc5fb492365e4cc5cf1218a6f62727f94cb634",
+    "install/loop.mjs": "61f3df859be7398c9ee4cd73a77178d62b5f214af1f09ac7c602f94bca111ff0",
+    "tests/live/route_followup.py": "80840b83a1c0fea89300bf112642c2e51a36a59bf6ca96395322f7f9c520a7f6",
+    "install/repair-recovery.mjs": "43bba0100db7ffe634cb908c8b844bbfbb4a65cb927c34050d1e83b6124c2294"
+  },
+  "client": "1.19.6",
+  "post_hoc": true,
+  "row": {
+    "model": "local/qwen4-35b-a3b",
+    "arm": "mcp",
+    "problem": "timeout",
+    "exit": 1,
+    "elapsed_s": 150.3,
+    "tools": [
+      [
+        "slopgate_begin_task",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "bash",
+        "error"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_patch_exact",
+        "completed"
+      ],
+      [
+        "slopgate_patch_exact",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_read_log",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "error"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_patch_exact",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_run_smart",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ]
+    ],
+    "tool_output_bytes": 69422,
+    "model_steps": 38,
+    "tokens": {
+      "input": 27518,
+      "output": 3313,
+      "reasoning": 0,
+      "cache_write": 0,
+      "cache_read": 619913
+    },
+    "measurements": [
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_begin_task",
+        "status": "completed",
+        "output_bytes": 434,
+        "timestamp": 1797646287880,
+        "time": {
+          "start": 1797646287675,
+          "end": 1797646287877
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 754,
+        "timestamp": 1797646289859,
+        "time": {
+          "start": 1797646289854,
+          "end": 1797646289857
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 497,
+        "timestamp": 1797646290192,
+        "time": {
+          "start": 1797646290188,
+          "end": 1797646290191
+        }
+      },
+      {
+        "error_class": "permission",
+        "error_bytes": 361,
+        "tool": "bash",
+        "status": "error",
+        "output_bytes": 0,
+        "timestamp": 1797646292914,
+        "time": {
+          "start": 1797646292882,
+          "end": 1797646292912
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 228,
+        "timestamp": 1797646294960,
+        "time": {
+          "start": 1797646294772,
+          "end": 1797646294958
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_patch_exact",
+        "status": "completed",
+        "output_bytes": 1099,
+        "timestamp": 1797646302494,
+        "time": {
+          "start": 1797646302297,
+          "end": 1797646302492
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_patch_exact",
+        "status": "completed",
+        "output_bytes": 1330,
+        "timestamp": 1797646308096,
+        "time": {
+          "start": 1797646307838,
+          "end": 1797646308094
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646310820,
+        "time": {
+          "start": 1797646310815,
+          "end": 1797646310818
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 1281,
+        "timestamp": 1797646313591,
+        "time": {
+          "start": 1797646313362,
+          "end": 1797646313588
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_read_log",
+        "status": "completed",
+        "output_bytes": 2029,
+        "timestamp": 1797646316584,
+        "time": {
+          "start": 1797646316579,
+          "end": 1797646316582
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 497,
+        "timestamp": 1797646319043,
+        "time": {
+          "start": 1797646319038,
+          "end": 1797646319042
+        }
+      },
+      {
+        "error_class": "command_denied",
+        "error_bytes": 99,
+        "tool": "slopgate_run_smart",
+        "status": "error",
+        "output_bytes": 0,
+        "timestamp": 1797646321438,
+        "time": {
+          "start": 1797646321427,
+          "end": 1797646321437
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646322873,
+        "time": {
+          "start": 1797646322674,
+          "end": 1797646322871
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646326240,
+        "time": {
+          "start": 1797646326236,
+          "end": 1797646326239
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646329165,
+        "time": {
+          "start": 1797646328964,
+          "end": 1797646329163
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 4104,
+        "timestamp": 1797646332492,
+        "time": {
+          "start": 1797646332488,
+          "end": 1797646332491
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646336600,
+        "time": {
+          "start": 1797646336397,
+          "end": 1797646336598
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_patch_exact",
+        "status": "completed",
+        "output_bytes": 1360,
+        "timestamp": 1797646342769,
+        "time": {
+          "start": 1797646342538,
+          "end": 1797646342767
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646345706,
+        "time": {
+          "start": 1797646345701,
+          "end": 1797646345704
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646348514,
+        "time": {
+          "start": 1797646348325,
+          "end": 1797646348512
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646351988,
+        "time": {
+          "start": 1797646351984,
+          "end": 1797646351987
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646354982,
+        "time": {
+          "start": 1797646354782,
+          "end": 1797646354979
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646358563,
+        "time": {
+          "start": 1797646358558,
+          "end": 1797646358561
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646361532,
+        "time": {
+          "start": 1797646361343,
+          "end": 1797646361531
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646365196,
+        "time": {
+          "start": 1797646365191,
+          "end": 1797646365194
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646368233,
+        "time": {
+          "start": 1797646368042,
+          "end": 1797646368231
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646371881,
+        "time": {
+          "start": 1797646371878,
+          "end": 1797646371880
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646374858,
+        "time": {
+          "start": 1797646374659,
+          "end": 1797646374856
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646378574,
+        "time": {
+          "start": 1797646378565,
+          "end": 1797646378568
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646381565,
+        "time": {
+          "start": 1797646381363,
+          "end": 1797646381563
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646385416,
+        "time": {
+          "start": 1797646385413,
+          "end": 1797646385416
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646388442,
+        "time": {
+          "start": 1797646388228,
+          "end": 1797646388441
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646392267,
+        "time": {
+          "start": 1797646392263,
+          "end": 1797646392266
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646395408,
+        "time": {
+          "start": 1797646395204,
+          "end": 1797646395406
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646399352,
+        "time": {
+          "start": 1797646399348,
+          "end": 1797646399351
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646402512,
+        "time": {
+          "start": 1797646402287,
+          "end": 1797646402510
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646406574,
+        "time": {
+          "start": 1797646406570,
+          "end": 1797646406573
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_run_smart",
+        "status": "completed",
+        "output_bytes": 3385,
+        "timestamp": 1797646409659,
+        "time": {
+          "start": 1797646409469,
+          "end": 1797646409657
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 908,
+        "timestamp": 1797646413701,
+        "time": {
+          "start": 1797646413696,
+          "end": 1797646413699
+        }
+      }
+    ],
+    "prompt_sha256": "dfd5a25700de5fa627ec2df102d25b7231a21bfd891e6c47f16d647f665c0436",
+    "ticket": "inventory",
+    "setup_s": 0.281,
+    "profile": "repair",
+    "used": true,
+    "changed": [
+      "stock.py",
+      "tests/test_regression.py"
+    ],
+    "accepted": false,
+    "saved": {
+      "code": "from sku import normalize\n\n\ndef reserve(stock, lines):\n    requested = {}\n    for sku, qty in lines:\n        key = normalize(sku)\n        requested[key] = requested.get(key, 0) + qty\n    for key, qty in requested.items():\n        if stock.get(key, 0) < qty:\n            return False\n    for key, qty in requested.items():\n        stock[key] -= qty\n    return True\n",
+      "tests": "import unittest\n\nfrom stock import reserve\n\n\nclass Regression(unittest.TestCase):\n    def test_normalizes_skus(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, [(\" widget \", 2)]))\n        self.assertEqual(stock, {\"WIDGET\": 3})\n\n    def test_combines_duplicate_skus(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, [(\"widget\", 2), (\" widget \", 3)]))\n        self.assertEqual(stock, {\"WIDGET\": 0})\n\n    def test_unknown_sku_rejected_and_stock_unchanged(self):\n        stock = {\"widget\": 5}\n        self.assertFalse(reserve(stock, [(\"widget\", 2), (\"gadget\", 1)]))\n        self.assertEqual(stock, {\"widget\": 5})\n\n    def test_insufficient_stock_rejected_and_stock_unchanged(self):\n        stock = {\"widget\": 5}\n        self.assertFalse(reserve(stock, [(\"widget\", 6)]))\n        self.assertEqual(stock, {\"widget\": 5})\n\n    def test_rollback_after_partial_deduction(self):\n        stock = {\"widget\": 5, \"bolt\": 1}\n        self.assertFalse(reserve(stock, [(\"widget\", 2), (\"bolt\", 5)]))\n        self.assertEqual(stock, {\"widget\": 5, \"bolt\": 1})\n\n    def test_exact_depletion(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, [(\"widget\", 5)]))\n        self.assertEqual(stock, {\"WIDGET\": 0})\n\n    def test_empty_order(self):\n        stock = {\"widget\": 5}\n        self.assertTrue(reserve(stock, []))\n        self.assertEqual(stock, {\"widget\": 5})\n\n    def test_one_shot_iterator(self):\n        stock = {\"widget\": 5}\n        lines = iter([(\"widget\", 2), (\"widget\", 1)])\n        self.assertTrue(reserve(stock, lines))\n        self.assertEqual(stock, {\"WIDGET\": 2})\n"
+    },
+    "grade": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "FAIL",
+        "reference": "FAIL",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": false,
+      "scope_pass": true,
+      "functional": true,
+      "strict": false
+    },
+    "grading_s": 0.922,
+    "wall_s": 152.313
+  }
+}

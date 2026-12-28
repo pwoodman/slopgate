@@ -1,0 +1,1498 @@
+{
+  "reference_assisted": true,
+  "model_calls": 0,
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "previous_sha256": "aad51c96ccc6969589cb5d69a611b8a9b72fe20c97799f231c597e5a87ffd1b0",
+  "planned": 24,
+  "results": [
+    {
+      "case": "pagination",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6711,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 1023,
+      "tool_response": 1644,
+      "request_bytes": 1775,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 628,
+          "received": 902,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 734,
+          "received": 484,
+          "text": 282
+        },
+        {
+          "name": "patch_exact",
+          "sent": 413,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 375,
+          "rendered": 336,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 387,
+          "rendered": 340,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "pagination",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6124,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1351,
+      "tool_response": 5500,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1451,
+          "text": 529
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1092,
+          "text": 373
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1108,
+          "arguments": 377,
+          "rendered": 463,
+          "structured": 925
+        },
+        "o200k_base": {
+          "definitions": 1180,
+          "arguments": 389,
+          "rendered": 460,
+          "structured": 928
+        }
+      }
+    },
+    {
+      "case": "pagination",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.4572,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1023,
+      "tool_response": 1644,
+      "request_bytes": 1750,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 615,
+          "received": 902,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 735,
+          "received": 484,
+          "text": 282
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 374,
+          "rendered": 332,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 384,
+          "rendered": 337,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "pagination",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6126,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 1023,
+      "tool_response": 4389,
+      "request_bytes": 1775,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 628,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 734,
+          "received": 1077,
+          "text": 282
+        },
+        {
+          "name": "patch_exact",
+          "sent": 413,
+          "received": 1314,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 375,
+          "rendered": 336,
+          "structured": 935
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 387,
+          "rendered": 341,
+          "structured": 948
+        }
+      }
+    },
+    {
+      "case": "pagination",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.5903,
+      "discovery_response": 7239,
+      "tool_calls": 7,
+      "tool_text": 1304,
+      "tool_response": 5465,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7239,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1686,
+          "text": 635
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 574,
+          "text": 111
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 698,
+          "text": 170
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 544,
+          "text": 96
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 931,
+          "text": 180
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1501,
+          "arguments": 377,
+          "rendered": 429,
+          "structured": 907
+        },
+        "o200k_base": {
+          "definitions": 1607,
+          "arguments": 389,
+          "rendered": 435,
+          "structured": 919
+        }
+      }
+    },
+    {
+      "case": "pagination",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.3832,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1023,
+      "tool_response": 4467,
+      "request_bytes": 1750,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 615,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 735,
+          "received": 1116,
+          "text": 282
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 1353,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 374,
+          "rendered": 332,
+          "structured": 948
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 384,
+          "rendered": 338,
+          "structured": 965
+        }
+      }
+    },
+    {
+      "case": "billing",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6477,
+      "discovery_response": 7239,
+      "tool_calls": 7,
+      "tool_text": 1199,
+      "tool_response": 5255,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7239,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1496,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 574,
+          "text": 111
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 674,
+          "text": 158
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 546,
+          "text": 97
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 933,
+          "text": 180
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1501,
+          "arguments": 355,
+          "rendered": 398,
+          "structured": 863
+        },
+        "o200k_base": {
+          "definitions": 1607,
+          "arguments": 371,
+          "rendered": 407,
+          "structured": 881
+        }
+      }
+    },
+    {
+      "case": "billing",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.5868,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1340,
+      "tool_response": 5482,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1477,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1044,
+          "text": 349
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 551,
+          "text": 102
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 727,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1108,
+          "arguments": 355,
+          "rendered": 439,
+          "structured": 902
+        },
+        "o200k_base": {
+          "definitions": 1180,
+          "arguments": 371,
+          "rendered": 443,
+          "structured": 912
+        }
+      }
+    },
+    {
+      "case": "billing",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6092,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 917,
+      "tool_response": 4178,
+      "request_bytes": 1790,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 602,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 732,
+          "received": 1053,
+          "text": 270
+        },
+        {
+          "name": "patch_exact",
+          "sent": 456,
+          "received": 1317,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 353,
+          "rendered": 294,
+          "structured": 883
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 369,
+          "rendered": 302,
+          "structured": 903
+        }
+      }
+    },
+    {
+      "case": "billing",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6134,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 917,
+      "tool_response": 1538,
+      "request_bytes": 1790,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 602,
+          "received": 808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 732,
+          "received": 472,
+          "text": 270
+        },
+        {
+          "name": "patch_exact",
+          "sent": 456,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 353,
+          "rendered": 291,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 369,
+          "rendered": 297,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "billing",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.0693,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 917,
+      "tool_response": 1538,
+      "request_bytes": 1764,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 588,
+          "received": 808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 733,
+          "received": 472,
+          "text": 270
+        },
+        {
+          "name": "patch_exact",
+          "sent": 443,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 352,
+          "rendered": 293,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 366,
+          "rendered": 300,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "billing",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.0212,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 917,
+      "tool_response": 4256,
+      "request_bytes": 1764,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 588,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 733,
+          "received": 1092,
+          "text": 270
+        },
+        {
+          "name": "patch_exact",
+          "sent": 443,
+          "received": 1356,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 352,
+          "rendered": 295,
+          "structured": 905
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 366,
+          "rendered": 302,
+          "structured": 927
+        }
+      }
+    },
+    {
+      "case": "webhooks",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6164,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1534,
+      "tool_response": 5864,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1795,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1114,
+          "text": 384
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 547,
+          "text": 100
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1108,
+          "arguments": 431,
+          "rendered": 491,
+          "structured": 949
+        },
+        "o200k_base": {
+          "definitions": 1180,
+          "arguments": 448,
+          "rendered": 493,
+          "structured": 958
+        }
+      }
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.2965,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1096,
+      "tool_response": 1714,
+      "request_bytes": 2128,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 651,
+          "received": 966,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1005,
+          "received": 490,
+          "text": 288
+        },
+        {
+          "name": "patch_exact",
+          "sent": 472,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 428,
+          "rendered": 343,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 442,
+          "rendered": 350,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "webhooks",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6991,
+      "discovery_response": 7239,
+      "tool_calls": 7,
+      "tool_text": 1376,
+      "tool_response": 5603,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7239,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1814,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 574,
+          "text": 111
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 710,
+          "text": 176
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 542,
+          "text": 95
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 931,
+          "text": 180
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1501,
+          "arguments": 431,
+          "rendered": 437,
+          "structured": 907
+        },
+        "o200k_base": {
+          "definitions": 1607,
+          "arguments": 448,
+          "rendered": 446,
+          "structured": 924
+        }
+      }
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6818,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 1096,
+      "tool_response": 1714,
+      "request_bytes": 2152,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 663,
+          "received": 966,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1004,
+          "received": 490,
+          "text": 288
+        },
+        {
+          "name": "patch_exact",
+          "sent": 485,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 429,
+          "rendered": 341,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 446,
+          "rendered": 348,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.639,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 1096,
+      "tool_response": 4528,
+      "request_bytes": 2152,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 663,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1004,
+          "received": 1089,
+          "text": 288
+        },
+        {
+          "name": "patch_exact",
+          "sent": 485,
+          "received": 1313,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 429,
+          "rendered": 348,
+          "structured": 945
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 446,
+          "rendered": 355,
+          "structured": 965
+        }
+      }
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.3586,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1096,
+      "tool_response": 4606,
+      "request_bytes": 2128,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 651,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1005,
+          "received": 1128,
+          "text": 288
+        },
+        {
+          "name": "patch_exact",
+          "sent": 472,
+          "received": 1352,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 428,
+          "rendered": 341,
+          "structured": 961
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 442,
+          "rendered": 348,
+          "structured": 980
+        }
+      }
+    },
+    {
+      "case": "cache",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.0283,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1145,
+      "tool_response": 1772,
+      "request_bytes": 2488,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 695,
+          "received": 1032,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1037,
+          "received": 482,
+          "text": 280
+        },
+        {
+          "name": "patch_exact",
+          "sent": 756,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 544,
+          "rendered": 356,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 555,
+          "rendered": 361,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "cache",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6094,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 1145,
+      "tool_response": 1772,
+      "request_bytes": 2513,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 708,
+          "received": 1032,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1036,
+          "received": 482,
+          "text": 280
+        },
+        {
+          "name": "patch_exact",
+          "sent": 769,
+          "received": 258,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 545,
+          "rendered": 354,
+          "structured": 0
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 558,
+          "rendered": 357,
+          "structured": 0
+        }
+      }
+    },
+    {
+      "case": "cache",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.5848,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1576,
+      "tool_response": 5964,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1925,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1082,
+          "text": 368
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1108,
+          "arguments": 547,
+          "rendered": 509,
+          "structured": 982
+        },
+        "o200k_base": {
+          "definitions": 1180,
+          "arguments": 560,
+          "rendered": 509,
+          "structured": 990
+        }
+      }
+    },
+    {
+      "case": "cache",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.9917,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1145,
+      "tool_response": 4721,
+      "request_bytes": 2488,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 695,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1037,
+          "received": 1112,
+          "text": 280
+        },
+        {
+          "name": "patch_exact",
+          "sent": 756,
+          "received": 1353,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 2,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 501,
+          "arguments": 544,
+          "rendered": 355,
+          "structured": 978
+        },
+        "o200k_base": {
+          "definitions": 544,
+          "arguments": 555,
+          "rendered": 359,
+          "structured": 996
+        }
+      }
+    },
+    {
+      "case": "cache",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.5989,
+      "discovery_response": 4898,
+      "tool_calls": 3,
+      "tool_text": 1145,
+      "tool_response": 4643,
+      "request_bytes": 2513,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4898,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 708,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1036,
+          "received": 1073,
+          "text": 280
+        },
+        {
+          "name": "patch_exact",
+          "sent": 769,
+          "received": 1314,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1014,
+          "arguments": 545,
+          "rendered": 352,
+          "structured": 950
+        },
+        "o200k_base": {
+          "definitions": 1093,
+          "arguments": 558,
+          "rendered": 356,
+          "structured": 966
+        }
+      }
+    },
+    {
+      "case": "cache",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6022,
+      "discovery_response": 7239,
+      "tool_calls": 7,
+      "tool_text": 1426,
+      "tool_response": 5719,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7239,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1944,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 574,
+          "text": 111
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 694,
+          "text": 168
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 544,
+          "text": 96
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 931,
+          "text": 180
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0,
+      "tokens": {
+        "cl100k_base": {
+          "definitions": 1501,
+          "arguments": 547,
+          "rendered": 456,
+          "structured": 930
+        },
+        "o200k_base": {
+          "definitions": 1607,
+          "arguments": 560,
+          "rendered": 463,
+          "structured": 946
+        }
+      }
+    }
+  ],
+  "tokenizer": "tiktoken 0.12.0"
+}

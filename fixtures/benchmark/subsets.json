@@ -1,0 +1,372 @@
+[
+  {
+    "id": "c01",
+    "tier": "subset",
+    "category": 90,
+    "language": "c",
+    "requirement": "Sum 1 through n.",
+    "starter": "int total(int n) { return 0; }\nint main(void) { return total(3) == 6 && total(0) == 0 ? 0 : 1; }\n",
+    "reference": "int total(int n) { int sum = 0; int i; for (i = 1; i <= n; i++) sum += i; return sum; }\nint main(void) { return total(3) == 6 && total(0) == 0 ? 0 : 1; }\n",
+    "check": "exit"
+  },
+  {
+    "id": "c02",
+    "tier": "subset",
+    "category": 90,
+    "language": "c",
+    "requirement": "An index past the end is rejected.",
+    "starter": "int at(int index) { return 0; }\nint main(void) { return at(0) == 7 && at(2) == -1 ? 0 : 1; }\n",
+    "reference": "int at(int index) { int items[1]; items[0] = 7; if (index < 0 || index >= 1) return -1; return items[index]; }\nint main(void) { return at(0) == 7 && at(2) == -1 ? 0 : 1; }\n",
+    "check": "exit"
+  },
+  {
+    "id": "c03",
+    "tier": "subset",
+    "category": 90,
+    "language": "c",
+    "requirement": "An empty string stays empty.",
+    "starter": "int keep(const char *text) { (void)text; return 1; }\nint main(void) { return keep(\"\") == 0 && keep(\"a\") == 1 ? 0 : 1; }\n",
+    "reference": "int keep(const char *text) { return text[0] == 0 ? 0 : 1; }\nint main(void) { return keep(\"\") == 0 && keep(\"a\") == 1 ? 0 : 1; }\n",
+    "check": "exit"
+  },
+  {
+    "id": "cpp01",
+    "tier": "subset",
+    "category": 90,
+    "language": "cpp",
+    "requirement": "A ready flag is the string ready.",
+    "starter": "#include <string>\nint main() { std::string value = \"wrong\"; return value == \"ready\" ? 0 : 1; }\n",
+    "reference": "#include <string>\nint main() { std::string value = \"ready\"; return value == \"ready\" ? 0 : 1; }\n",
+    "check": "exit"
+  },
+  {
+    "id": "cpp02",
+    "tier": "subset",
+    "category": 90,
+    "language": "cpp",
+    "requirement": "Sum 1 through n.",
+    "starter": "#include <vector>\nint main() { std::vector<int> nums{1, 2, 3}; int sum = 0; return sum == 6 ? 0 : 1; }\n",
+    "reference": "#include <vector>\nint main() { std::vector<int> nums{1, 2, 3}; int sum = 0; for (int n : nums) sum += n; return sum == 6 ? 0 : 1; }\n",
+    "check": "exit"
+  },
+  {
+    "id": "cpp03",
+    "tier": "subset",
+    "category": 90,
+    "language": "cpp",
+    "requirement": "An empty string stays empty.",
+    "starter": "#include <string>\nint main() { std::string value; return value == \"a\" ? 0 : 1; }\n",
+    "reference": "#include <string>\nint main() { std::string empty; std::string value = \"a\"; return empty.empty() && value == \"a\" ? 0 : 1; }\n",
+    "check": "exit"
+  },
+  {
+    "id": "ts01",
+    "tier": "subset",
+    "category": 90,
+    "language": "typescript",
+    "requirement": "Sum 1 through n.",
+    "starter": "function total(n: number): number { return 0 }\nif (!(total(3) === 6 && total(0) === 0)) process.exit(1)\n",
+    "reference": "function total(n: number): number { let sum = 0; for (let i = 1; i <= n; i++) sum += i; return sum }\nif (!(total(3) === 6 && total(0) === 0)) process.exit(1)\n",
+    "check": "exit"
+  },
+  {
+    "id": "ts02",
+    "tier": "subset",
+    "category": 90,
+    "language": "typescript",
+    "requirement": "An index past the end is rejected.",
+    "starter": "function at(items: number[], index: number): number { return 0 }\nif (!(at([7], 0) === 7 && at([7], 2) === -1)) process.exit(1)\n",
+    "reference": "function at(items: number[], index: number): number { if (index < 0 || index >= items.length) return -1; return items[index] }\nif (!(at([7], 0) === 7 && at([7], 2) === -1)) process.exit(1)\n",
+    "check": "exit"
+  },
+  {
+    "id": "ts03",
+    "tier": "subset",
+    "category": 90,
+    "language": "typescript",
+    "requirement": "A number field rejects a string.",
+    "starter": "const count: number = \"no\"\n",
+    "reference": "const count: number = 1\n",
+    "check": "types"
+  },
+  {
+    "id": "ps01",
+    "tier": "subset",
+    "category": 90,
+    "language": "powershell",
+    "requirement": "Sum 1 through n.",
+    "starter": "function Total([int]$n) { return 0 }\nif ((Total 3) -ne 6) { exit 1 }\nexit 0\n",
+    "reference": "function Total([int]$n) { $sum = 0; for ($i = 1; $i -le $n; $i++) { $sum += $i }; return $sum }\nif ((Total 3) -ne 6) { exit 1 }\nexit 0\n",
+    "check": "exit"
+  },
+  {
+    "id": "ps02",
+    "tier": "subset",
+    "category": 90,
+    "language": "powershell",
+    "requirement": "An empty name is rejected.",
+    "starter": "function Keep([string]$name) { return \"kept\" }\nif ((Keep \"\") -ne \"missing\") { exit 1 }\nexit 0\n",
+    "reference": "function Keep([string]$name) { if ([string]::IsNullOrEmpty($name)) { return \"missing\" }; return \"kept\" }\nif ((Keep \"\") -ne \"missing\" -or (Keep \"a\") -ne \"kept\") { exit 1 }\nexit 0\n",
+    "check": "exit"
+  },
+  {
+    "id": "ps03",
+    "tier": "subset",
+    "category": 90,
+    "language": "powershell",
+    "requirement": "A limit above 20 is capped.",
+    "starter": "function Limit([int]$n) { return $n }\nif ((Limit 100) -ne 20) { exit 1 }\nexit 0\n",
+    "reference": "function Limit([int]$n) { if ($n -gt 20) { return 20 }; return $n }\nif ((Limit 100) -ne 20 -or (Limit 4) -ne 4) { exit 1 }\nexit 0\n",
+    "check": "exit"
+  },
+  {
+    "id": "bat01",
+    "tier": "subset",
+    "category": 90,
+    "language": "batch",
+    "requirement": "A ready flag is the string ready.",
+    "starter": "@echo off\nset VALUE=wrong\nif \"%VALUE%\"==\"ready\" exit /b 0\nexit /b 1\n",
+    "reference": "@echo off\nset VALUE=ready\nif \"%VALUE%\"==\"ready\" exit /b 0\nexit /b 1\n",
+    "check": "exit"
+  },
+  {
+    "id": "bat02",
+    "tier": "subset",
+    "category": 90,
+    "language": "batch",
+    "requirement": "The limit is 20.",
+    "starter": "@echo off\nset LIMIT=0\nif \"%LIMIT%\"==\"20\" exit /b 0\nexit /b 1\n",
+    "reference": "@echo off\nset LIMIT=20\nif \"%LIMIT%\"==\"20\" exit /b 0\nexit /b 1\n",
+    "check": "exit"
+  },
+  {
+    "id": "bat03",
+    "tier": "subset",
+    "category": 90,
+    "language": "batch",
+    "requirement": "An empty name stays empty.",
+    "starter": "@echo off\nset NAME=filled\nif \"%NAME%\"==\"\" exit /b 0\nexit /b 1\n",
+    "reference": "@echo off\nset NAME=\nif \"%NAME%\"==\"\" exit /b 0\nexit /b 1\n",
+    "check": "exit"
+  },
+  {
+    "id": "sh01",
+    "tier": "subset",
+    "category": 90,
+    "language": "bash",
+    "requirement": "A ready flag is the string ready.",
+    "starter": "value=wrong\nif [ \"$value\" = \"ready\" ]; then exit 0; fi\nexit 1\n",
+    "reference": "value=ready\nif [ \"$value\" = \"ready\" ]; then exit 0; fi\nexit 1\n",
+    "check": "exit"
+  },
+  {
+    "id": "sh02",
+    "tier": "subset",
+    "category": 90,
+    "language": "bash",
+    "requirement": "The limit is 20.",
+    "starter": "limit=0\nif [ \"$limit\" -eq 20 ]; then exit 0; fi\nexit 1\n",
+    "reference": "limit=20\nif [ \"$limit\" -eq 20 ]; then exit 0; fi\nexit 1\n",
+    "check": "exit"
+  },
+  {
+    "id": "sh03",
+    "tier": "subset",
+    "category": 90,
+    "language": "bash",
+    "requirement": "An empty name stays empty.",
+    "starter": "name=filled\nif [ -z \"$name\" ]; then exit 0; fi\nexit 1\n",
+    "reference": "name=\nif [ -z \"$name\" ]; then exit 0; fi\nexit 1\n",
+    "check": "exit"
+  },
+  {
+    "id": "pl01",
+    "tier": "subset",
+    "category": 90,
+    "language": "perl",
+    "requirement": "Sum 1 through n.",
+    "starter": "my $total = 0;\nexit($total == 6 ? 0 : 1);\n",
+    "reference": "my $total = 0;\nfor my $i (1..3) { $total += $i }\nexit($total == 6 ? 0 : 1);\n",
+    "check": "exit"
+  },
+  {
+    "id": "pl02",
+    "tier": "subset",
+    "category": 90,
+    "language": "perl",
+    "requirement": "An empty name is rejected.",
+    "starter": "my $name = '';\nexit($name eq 'missing' ? 0 : 1);\n",
+    "reference": "my $name = '';\n$name = 'missing' if $name eq '';\nexit($name eq 'missing' ? 0 : 1);\n",
+    "check": "exit"
+  },
+  {
+    "id": "pl03",
+    "tier": "subset",
+    "category": 90,
+    "language": "perl",
+    "requirement": "A limit above 20 is capped.",
+    "starter": "my $n = 100;\nexit($n == 20 ? 0 : 1);\n",
+    "reference": "my $n = 100;\n$n = 20 if $n > 20;\nexit($n == 20 ? 0 : 1);\n",
+    "check": "exit"
+  },
+  {
+    "id": "lua01",
+    "tier": "subset",
+    "category": 90,
+    "language": "lua",
+    "requirement": "Sum 1 through n.",
+    "starter": "local total = 0\nif total == 6 then os.exit(0) else os.exit(1) end\n",
+    "reference": "local total = 0\nfor i = 1, 3 do total = total + i end\nif total == 6 then os.exit(0) else os.exit(1) end\n",
+    "check": "exit"
+  },
+  {
+    "id": "lua02",
+    "tier": "subset",
+    "category": 90,
+    "language": "lua",
+    "requirement": "An empty name is rejected.",
+    "starter": "local name = ''\nif name == 'missing' then os.exit(0) else os.exit(1) end\n",
+    "reference": "local name = ''\nif name == '' then name = 'missing' end\nif name == 'missing' then os.exit(0) else os.exit(1) end\n",
+    "check": "exit"
+  },
+  {
+    "id": "lua03",
+    "tier": "subset",
+    "category": 90,
+    "language": "lua",
+    "requirement": "A limit above 20 is capped.",
+    "starter": "local n = 100\nif n == 20 then os.exit(0) else os.exit(1) end\n",
+    "reference": "local n = 100\nif n > 20 then n = 20 end\nif n == 20 then os.exit(0) else os.exit(1) end\n",
+    "check": "exit"
+  },
+  {
+    "id": "php01",
+    "tier": "subset",
+    "category": 90,
+    "language": "php",
+    "requirement": "Sum 1 through n.",
+    "starter": "<?php\n$total = 0;\nexit($total === 6 ? 0 : 1);\n",
+    "reference": "<?php\n$total = 0;\nfor ($i = 1; $i <= 3; $i++) { $total += $i; }\nexit($total === 6 ? 0 : 1);\n",
+    "check": "exit"
+  },
+  {
+    "id": "php02",
+    "tier": "subset",
+    "category": 90,
+    "language": "php",
+    "requirement": "An empty name is rejected.",
+    "starter": "<?php\n$name = '';\nexit($name === 'missing' ? 0 : 1);\n",
+    "reference": "<?php\n$name = '';\nif ($name === '') { $name = 'missing'; }\nexit($name === 'missing' ? 0 : 1);\n",
+    "check": "exit"
+  },
+  {
+    "id": "php03",
+    "tier": "subset",
+    "category": 90,
+    "language": "php",
+    "requirement": "A limit above 20 is capped.",
+    "starter": "<?php\n$n = 100;\nexit($n === 20 ? 0 : 1);\n",
+    "reference": "<?php\n$n = 100;\nif ($n > 20) { $n = 20; }\nexit($n === 20 ? 0 : 1);\n",
+    "check": "exit"
+  },
+  {
+    "id": "json01",
+    "tier": "subset",
+    "category": 90,
+    "language": "json",
+    "requirement": "The limit is 20.",
+    "starter": "{\"limit\": 0}\n",
+    "reference": "{\"limit\": 20}\n",
+    "check": "markup:limit=20"
+  },
+  {
+    "id": "json02",
+    "tier": "subset",
+    "category": 90,
+    "language": "json",
+    "requirement": "A name is present.",
+    "starter": "{\"name\": \"\"}\n",
+    "reference": "{\"name\": \"rates\"}\n",
+    "check": "markup:name=rates"
+  },
+  {
+    "id": "yml01",
+    "tier": "subset",
+    "category": 90,
+    "language": "yaml",
+    "requirement": "The limit is 20.",
+    "starter": "limit: 0\n",
+    "reference": "limit: 20\n",
+    "check": "markup:limit=20"
+  },
+  {
+    "id": "yml02",
+    "tier": "subset",
+    "category": 90,
+    "language": "yaml",
+    "requirement": "The job name is rates.",
+    "starter": "job: other\n",
+    "reference": "job: rates\n",
+    "check": "markup:job=rates"
+  },
+  {
+    "id": "toml01",
+    "tier": "subset",
+    "category": 90,
+    "language": "toml",
+    "requirement": "The limit is 20.",
+    "starter": "limit = 0\n",
+    "reference": "limit = 20\n",
+    "check": "markup:limit=20"
+  },
+  {
+    "id": "toml02",
+    "tier": "subset",
+    "category": 90,
+    "language": "toml",
+    "requirement": "The package name is rateskit.",
+    "starter": "name = \"other\"\n",
+    "reference": "name = \"rateskit\"\n",
+    "check": "markup:name=rateskit"
+  },
+  {
+    "id": "env01",
+    "tier": "subset",
+    "category": 90,
+    "language": "env",
+    "requirement": "The limit is 20.",
+    "starter": "LIMIT=0\n",
+    "reference": "LIMIT=20\n",
+    "check": "markup:LIMIT=20"
+  },
+  {
+    "id": "env02",
+    "tier": "subset",
+    "category": 90,
+    "language": "env",
+    "requirement": "The mode is local.",
+    "starter": "MODE=remote\n",
+    "reference": "MODE=local\n",
+    "check": "markup:MODE=local"
+  },
+  {
+    "id": "html01",
+    "tier": "subset",
+    "category": 90,
+    "language": "html",
+    "requirement": "A save button has a type.",
+    "starter": "<button>Save</button>\n",
+    "reference": "<button type=\"submit\">Save</button>\n",
+    "check": "markup:type=\"submit\""
+  },
+  {
+    "id": "html02",
+    "tier": "subset",
+    "category": 90,
+    "language": "html",
+    "requirement": "An image has alt text.",
+    "starter": "<img src=\"a.png\">\n",
+    "reference": "<img src=\"a.png\" alt=\"portrait\">\n",
+    "check": "markup:alt=\"portrait\""
+  }
+]

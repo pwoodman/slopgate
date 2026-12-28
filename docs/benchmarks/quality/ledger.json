@@ -1,0 +1,37 @@
+{
+  "binary_sha256": "31414e26efe2438d4a731858b5dfeba04a79c75f30434f53dfa1852f00fbba36",
+  "builds": {
+    "first": "ebddde815da65cdad7595410a5c1bd3be9fe1ae0299a2afde990057264a3bc8f",
+    "second": "cb0de695e4ea152567fdfff793673bbbdb769ba65ec0f61ba43f0ca0bad61df1",
+    "quality": "31414e26efe2438d4a731858b5dfeba04a79c75f30434f53dfa1852f00fbba36"
+  },
+  "launcher_sha256": {
+    "loop.mjs": "61f3df859be7398c9ee4cd73a77178d62b5f214af1f09ac7c602f94bca111ff0",
+    "OpenCode.cmd": "52ed11991f104390df15b7c27fedac3e44695587baa9813d23ab57ff628ea3c2",
+    "opencode.py": "492b912197c5e1553690fb91c17ce125fd7503a24c61d950d264468803385a9d",
+    "repair-base.mjs": "4c5e0a33fd299e8ddcdf32dae0fc5fb492365e4cc5cf1218a6f62727f94cb634",
+    "repair-recovery.mjs": "43bba0100db7ffe634cb908c8b844bbfbb4a65cb927c34050d1e83b6124c2294",
+    "repair.mjs": "c34ce1e4713c885e3eba8ec9a1f70d5794598acd42b3020e7950261e736013fd",
+    "slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a"
+  },
+  "artifacts": {
+    "automatic.json": "88880eed0ea008b1d545226eae92b9564d36e0d3e0a38d7e71f2a927bc26afe0",
+    "controls.json": "b318d098ec4d191710c59a43264c9f807eceebc9aed05140b73bd98323dac036",
+    "extra.json": "5eaca36d2baa9249351f36e461b7466be0d9e0523a5868d3c56984419b2fb7c9",
+    "first-automatic.json": "41504d3b1d4697b40c3e2da2fbe462d998b7dd1bacf3ff4b8cb96dcaf6c91f0b",
+    "first-controls.json": "751c9dbb9322cac7bb100e7f9e6a4f64cd9479e9cce1dc6ede2a2f3f124cb4ef",
+    "first-extra.json": "996170a1d991786bb796a3ff77084f4f1b73b3afc3ff4b0a93dc3767bb98bc99",
+    "first-rust.json": "29786f979b33596bf3cc2d858d5a79e48ced8941f814bcc5062271a9691dcf4e",
+    "first-validation.json": "50ba4d0016a939c405b55781e03f27c3dc0d869cb33228d1bcfe25dd907119d4",
+    "first.json": "7935cffa740a02c899a170f106daff6c3f0314815ad2144a25d900be993638ef",
+    "quality.json": "d4a0ee5ec89171eb219aef9c6e1084a5bd7328b797758d03ece381bf5e63c93d",
+    "rust.json": "d19f37e29efdb108fa179e0c5d4caaa4dc9d6c4be116e78c045b06272fd669ed",
+    "second-automatic.json": "82f9a491d24b63ab4e79183cb3f3a3eef6425cd61721c78a0d86557803a9d0f2",
+    "second-controls.json": "d68297d6ed85a16beb1cb439322fa046f35c3982b5a971c343a7e63156bbec13",
+    "second-extra.json": "182eb739ff7a2912594890604fc14f87b917ba80cfc8c4380f912413ee2aaaac",
+    "second-rust.json": "6b0831dbedc2214eb439f71b4369980ae9e39a4b7b68fd028ffd6128ed85fbb1",
+    "second-validation.json": "f7392f82cbb998ade48ecd38e1fd2e9dccb80766556b056b16f9ab208d485cea",
+    "second.json": "5710ee6f3890b28786cd2455f63b25030d5d6af40b2ff7cdaf4d84240625b4c9",
+    "validation.json": "df2980381f1fdf59c5ed86c9475c11490efc0390259017622572e95ca753fe8c"
+  }
+}

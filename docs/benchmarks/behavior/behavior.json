@@ -1,0 +1,12 @@
+{
+  "binary_sha256": "c55cff7e6855de9ad114c0d2715f0aab28d6b49bb75c57f6a4c9ee02be0f8471",
+  "checks": {
+    "public": "PASS",
+    "contract": "PASS",
+    "negative": "PASS",
+    "graph": "PASS",
+    "unstable": "PASS",
+    "budget": "PASS",
+    "javascript": "PASS"
+  }
+}

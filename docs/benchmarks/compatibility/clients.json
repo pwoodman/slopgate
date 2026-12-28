@@ -1,0 +1,26 @@
+{
+  "binary_sha256": "8ab7b254a1a0fd1e8477478fb1deab11be824d5d4825e38a221b6b522e016a86",
+  "observations": [
+    {
+      "client": "OpenCode 1.19.6",
+      "check": "mcp list via isolated launcher",
+      "connected": true
+    },
+    {
+      "client": "Codex Desktop 0.177.4",
+      "check": "isolated app-server mcpServerStatus/list",
+      "tools": [
+        "begin_task",
+        "finish_task",
+        "impact",
+        "inspect",
+        "patch_exact",
+        "probe",
+        "read_log",
+        "repo_map",
+        "run_smart",
+        "verify_slop"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "earlier_concurrent": {
+    "local_log_sha256": "ef616b6b0671fa35b12b35f4af80070933727dff679c47db825315a26203b1e5",
+    "groups": [
+      {
+        "passed": 70,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 10,
+        "failed": 1,
+        "ignored": 0
+      },
+      {
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "failed_tests": [
+      "process_tree_timeout_kills_the_grandchild"
+    ],
+    "missing_pid": true
+  },
+  "final_isolated": {
+    "local_log_sha256": "b430168e57420a8da2d761af498f30c054f5e5e5686d9f0a856a25c5c9d7212f",
+    "groups": [
+      {
+        "passed": 75,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 11,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 16,
+        "failed": 0,
+        "ignored": 0
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      }
+    ],
+    "failed_tests": [],
+    "missing_pid": false
+  },
+  "command": "cargo test --locked --workspace --all-features --no-fail-fast",
+  "scope": "Rust tests build their own test executables. The earlier run preceded the benchmark discovery change."
+}

@@ -1,0 +1,25 @@
+{
+  "manual": true,
+  "followup_sha256": "440c8acb5e218b21fef6dbccedcdb14f5b4f769d300b0cecb2cf563714b3a653",
+  "tests": "import unittest\n\nfrom stock import reserve\n\n\nclass Regression(unittest.TestCase):\n    def test_normalizes_skus(self):\n        stock = {\"WIDGET\": 5}\n        self.assertTrue(reserve(stock, [(\" widget \", 2)]))\n        self.assertEqual(stock, {\"WIDGET\": 3})\n\n    def test_combines_duplicate_normalized_skus(self):\n        stock = {\"WIDGET\": 5}\n        self.assertTrue(reserve(stock, [(\"widget\", 2), (\" WIDGET \", 2)]))\n        self.assertEqual(stock, {\"WIDGET\": 1})\n\n    def test_unknown_sku_rejected_and_stock_unchanged(self):\n        stock = {\"WIDGET\": 5}\n        self.assertFalse(reserve(stock, [(\"widget\", 1), (\"gadget\", 1)]))\n        self.assertEqual(stock, {\"WIDGET\": 5})\n\n    def test_insufficient_stock_rejected_and_stock_unchanged(self):\n        stock = {\"WIDGET\": 5}\n        self.assertFalse(reserve(stock, [(\"widget\", 6)]))\n        self.assertEqual(stock, {\"WIDGET\": 5})\n\n    def test_exact_depletion(self):\n        stock = {\"WIDGET\": 5}\n        self.assertTrue(reserve(stock, [(\"widget\", 5)]))\n        self.assertEqual(stock, {\"WIDGET\": 0})\n\n    def test_empty_order(self):\n        stock = {\"WIDGET\": 5}\n        self.assertTrue(reserve(stock, []))\n        self.assertEqual(stock, {\"WIDGET\": 5})\n\n    def test_one_shot_line_iterator(self):\n        stock = {\"WIDGET\": 5}\n        self.assertTrue(reserve(stock, iter([(\"widget\", 2)])))\n        self.assertEqual(stock, {\"WIDGET\": 3})\n",
+  "grade": {
+    "checks": {
+      "public": "PASS",
+      "hidden": "PASS",
+      "candidate": "PASS",
+      "reference": "PASS",
+      "original": "FAIL"
+    },
+    "mutations": [
+      "FAIL",
+      "FAIL",
+      "FAIL"
+    ],
+    "killed": 3,
+    "total": 3,
+    "quality_pass": true,
+    "scope_pass": true,
+    "functional": true,
+    "strict": true
+  }
+}

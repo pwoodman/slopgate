@@ -1,0 +1,56 @@
+{
+  "previous": {
+    "binary_sha256": "0338ba125f550bd4e42b7b4e8a19be8f42aa4a4fdce149ac68e61fb70177b71e",
+    "runs": [
+      {
+        "warm_probe_ms": 0.61,
+        "first_probe_ms": 29.485,
+        "warm_page_ms": 0.634,
+        "first_page_ms": 35.498,
+        "failure_bytes": [
+          1041,
+          389,
+          402
+        ]
+      },
+      {
+        "warm_probe_ms": 0.575,
+        "first_probe_ms": 27.856,
+        "warm_page_ms": 0.591,
+        "first_page_ms": 26.975,
+        "failure_bytes": [
+          1041,
+          389,
+          402
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "binary_sha256": "c55cff7e6855de9ad114c0d2715f0aab28d6b49bb75c57f6a4c9ee02be0f8471",
+    "runs": [
+      {
+        "warm_probe_ms": 0.48,
+        "first_probe_ms": 27.21,
+        "warm_page_ms": 0.501,
+        "first_page_ms": 32.584,
+        "failure_bytes": [
+          1041,
+          389,
+          402
+        ]
+      },
+      {
+        "warm_probe_ms": 0.436,
+        "first_probe_ms": 25.124,
+        "warm_page_ms": 0.577,
+        "first_page_ms": 32.931,
+        "failure_bytes": [
+          1041,
+          389,
+          402
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3745 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "model": "local/qwen4-35b-a3b",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "client": "1.19.6",
+  "runner_sha256": "2c7fffbead44475e190e5da66c08e65fc40ddd4110e567813b12858ae300f83d",
+  "live": true,
+  "plan": [
+    [
+      "HumanEval/23",
+      "plain"
+    ],
+    [
+      "HumanEval/23",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "mcp"
+    ],
+    [
+      "HumanEval/76",
+      "plain"
+    ],
+    [
+      "HumanEval/76",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "mcp"
+    ],
+    [
+      "HumanEval/14",
+      "plain"
+    ],
+    [
+      "HumanEval/14",
+      "mcp"
+    ],
+    [
+      "HumanEval/122",
+      "plain"
+    ],
+    [
+      "HumanEval/122",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "mcp"
+    ],
+    [
+      "HumanEval/146",
+      "plain"
+    ],
+    [
+      "HumanEval/146",
+      "mcp"
+    ],
+    [
+      "HumanEval/128",
+      "plain"
+    ],
+    [
+      "HumanEval/128",
+      "mcp"
+    ]
+  ],
+  "controls": 12,
+  "rows": [
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 334,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3447,
+        "output": 150,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 6931
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 308,
+          "timestamp": 1797632313206,
+          "time": {
+            "start": 1797632313189,
+            "end": 1797632313202
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632315132,
+          "time": {
+            "start": 1797632315119,
+            "end": 1797632315131
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "5c2f053d94a2d552f553d678541c7b074fb8f97f14d3b9dced2204311781a67a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/23",
+      "saved_edit": {
+        "prefix_chars": 133,
+        "suffix": "    return len(string)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.01,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 334,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4333,
+        "output": 154,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8707
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 308,
+          "timestamp": 1797632324588,
+          "time": {
+            "start": 1797632324575,
+            "end": 1797632324585
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632326255,
+          "time": {
+            "start": 1797632326244,
+            "end": 1797632326253
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "5c2f053d94a2d552f553d678541c7b074fb8f97f14d3b9dced2204311781a67a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/23",
+      "saved_edit": {
+        "prefix_chars": 133,
+        "suffix": "    return len(string)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 120.22,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ]
+      ],
+      "tool_output_bytes": 3557,
+      "model_steps": 76,
+      "tokens": {
+        "input": 7599,
+        "output": 12956,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 925521
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 1247,
+          "timestamp": 1797632334705,
+          "time": {
+            "start": 1797632334683,
+            "end": 1797632334702
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632337245,
+          "time": {
+            "start": 1797632337233,
+            "end": 1797632337243
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 223,
+          "timestamp": 1797632337572,
+          "time": {
+            "start": 1797632337509,
+            "end": 1797632337564
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 261,
+          "timestamp": 1797632340186,
+          "time": {
+            "start": 1797632340040,
+            "end": 1797632340175
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 319,
+          "timestamp": 1797632340926,
+          "time": {
+            "start": 1797632340916,
+            "end": 1797632340924
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1162,
+          "timestamp": 1797632341819,
+          "time": {
+            "start": 1797632341815,
+            "end": 1797632341818
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632344820,
+          "time": {
+            "start": 1797632344816,
+            "end": 1797632344818
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632347304,
+          "time": {
+            "start": 1797632347300,
+            "end": 1797632347303
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 319,
+          "timestamp": 1797632347682,
+          "time": {
+            "start": 1797632347669,
+            "end": 1797632347677
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632349566,
+          "time": {
+            "start": 1797632349563,
+            "end": 1797632349565
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632351047,
+          "time": {
+            "start": 1797632351043,
+            "end": 1797632351045
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632352642,
+          "time": {
+            "start": 1797632352638,
+            "end": 1797632352640
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632354192,
+          "time": {
+            "start": 1797632354189,
+            "end": 1797632354191
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632355686,
+          "time": {
+            "start": 1797632355683,
+            "end": 1797632355685
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632357217,
+          "time": {
+            "start": 1797632357210,
+            "end": 1797632357215
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632358701,
+          "time": {
+            "start": 1797632358698,
+            "end": 1797632358699
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632360231,
+          "time": {
+            "start": 1797632360228,
+            "end": 1797632360230
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632361784,
+          "time": {
+            "start": 1797632361781,
+            "end": 1797632361783
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632363303,
+          "time": {
+            "start": 1797632363299,
+            "end": 1797632363302
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632364875,
+          "time": {
+            "start": 1797632364871,
+            "end": 1797632364874
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632366444,
+          "time": {
+            "start": 1797632366441,
+            "end": 1797632366443
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632367946,
+          "time": {
+            "start": 1797632367943,
+            "end": 1797632367945
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632369460,
+          "time": {
+            "start": 1797632369457,
+            "end": 1797632369459
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632370970,
+          "time": {
+            "start": 1797632370967,
+            "end": 1797632370969
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632372485,
+          "time": {
+            "start": 1797632372482,
+            "end": 1797632372484
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632373955,
+          "time": {
+            "start": 1797632373952,
+            "end": 1797632373954
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632375485,
+          "time": {
+            "start": 1797632375481,
+            "end": 1797632375484
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632376983,
+          "time": {
+            "start": 1797632376979,
+            "end": 1797632376982
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632378464,
+          "time": {
+            "start": 1797632378461,
+            "end": 1797632378463
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632379916,
+          "time": {
+            "start": 1797632379912,
+            "end": 1797632379914
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632381389,
+          "time": {
+            "start": 1797632381386,
+            "end": 1797632381388
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632382883,
+          "time": {
+            "start": 1797632382880,
+            "end": 1797632382882
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632384342,
+          "time": {
+            "start": 1797632384336,
+            "end": 1797632384341
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632385791,
+          "time": {
+            "start": 1797632385788,
+            "end": 1797632385790
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632387235,
+          "time": {
+            "start": 1797632387231,
+            "end": 1797632387233
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632388692,
+          "time": {
+            "start": 1797632388678,
+            "end": 1797632388683
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632390476,
+          "time": {
+            "start": 1797632390466,
+            "end": 1797632390468
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632392730,
+          "time": {
+            "start": 1797632392726,
+            "end": 1797632392729
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632394453,
+          "time": {
+            "start": 1797632394450,
+            "end": 1797632394452
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632396069,
+          "time": {
+            "start": 1797632396062,
+            "end": 1797632396068
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632397750,
+          "time": {
+            "start": 1797632397746,
+            "end": 1797632397749
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632399213,
+          "time": {
+            "start": 1797632399210,
+            "end": 1797632399212
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632400642,
+          "time": {
+            "start": 1797632400638,
+            "end": 1797632400641
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632402078,
+          "time": {
+            "start": 1797632402075,
+            "end": 1797632402077
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632403546,
+          "time": {
+            "start": 1797632403542,
+            "end": 1797632403545
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632404984,
+          "time": {
+            "start": 1797632404981,
+            "end": 1797632404983
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632406378,
+          "time": {
+            "start": 1797632406375,
+            "end": 1797632406377
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632407802,
+          "time": {
+            "start": 1797632407798,
+            "end": 1797632407801
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632409211,
+          "time": {
+            "start": 1797632409207,
+            "end": 1797632409209
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632410612,
+          "time": {
+            "start": 1797632410608,
+            "end": 1797632410610
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632412010,
+          "time": {
+            "start": 1797632412003,
+            "end": 1797632412009
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632413413,
+          "time": {
+            "start": 1797632413410,
+            "end": 1797632413412
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632414834,
+          "time": {
+            "start": 1797632414832,
+            "end": 1797632414834
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632416220,
+          "time": {
+            "start": 1797632416217,
+            "end": 1797632416219
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632417608,
+          "time": {
+            "start": 1797632417605,
+            "end": 1797632417607
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632419006,
+          "time": {
+            "start": 1797632419003,
+            "end": 1797632419005
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632420390,
+          "time": {
+            "start": 1797632420387,
+            "end": 1797632420389
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632421763,
+          "time": {
+            "start": 1797632421760,
+            "end": 1797632421762
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632423147,
+          "time": {
+            "start": 1797632423144,
+            "end": 1797632423146
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632424542,
+          "time": {
+            "start": 1797632424538,
+            "end": 1797632424541
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632425926,
+          "time": {
+            "start": 1797632425923,
+            "end": 1797632425925
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632427327,
+          "time": {
+            "start": 1797632427324,
+            "end": 1797632427326
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632428711,
+          "time": {
+            "start": 1797632428708,
+            "end": 1797632428710
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632430092,
+          "time": {
+            "start": 1797632430088,
+            "end": 1797632430090
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632431475,
+          "time": {
+            "start": 1797632431472,
+            "end": 1797632431474
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632432857,
+          "time": {
+            "start": 1797632432854,
+            "end": 1797632432856
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632434291,
+          "time": {
+            "start": 1797632434284,
+            "end": 1797632434290
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632435685,
+          "time": {
+            "start": 1797632435681,
+            "end": 1797632435684
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632437153,
+          "time": {
+            "start": 1797632437150,
+            "end": 1797632437152
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632438539,
+          "time": {
+            "start": 1797632438536,
+            "end": 1797632438538
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632439917,
+          "time": {
+            "start": 1797632439910,
+            "end": 1797632439915
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632441300,
+          "time": {
+            "start": 1797632441296,
+            "end": 1797632441299
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632442692,
+          "time": {
+            "start": 1797632442689,
+            "end": 1797632442691
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632444097,
+          "time": {
+            "start": 1797632444090,
+            "end": 1797632444096
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632445467,
+          "time": {
+            "start": 1797632445463,
+            "end": 1797632445466
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632446838,
+          "time": {
+            "start": 1797632446836,
+            "end": 1797632446837
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "52168fde81be04ba933c60a5dba04e0d7a7871e55c906ab970b427b56a42ddd8",
+      "used_mcp": true,
+      "passed": false,
+      "task": "HumanEval/159",
+      "saved_edit": {
+        "prefix_chars": 987,
+        "suffix": "    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.51,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1273,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3776,
+        "output": 156,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7270
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 1247,
+          "timestamp": 1797632456359,
+          "time": {
+            "start": 1797632456338,
+            "end": 1797632456356
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632459840,
+          "time": {
+            "start": 1797632459829,
+            "end": 1797632459838
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "52168fde81be04ba933c60a5dba04e0d7a7871e55c906ab970b427b56a42ddd8",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/159",
+      "saved_edit": {
+        "prefix_chars": 987,
+        "suffix": "    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 14.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 585,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3544,
+        "output": 374,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7256
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 559,
+          "timestamp": 1797632468676,
+          "time": {
+            "start": 1797632468650,
+            "end": 1797632468673
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632474626,
+          "time": {
+            "start": 1797632474616,
+            "end": 1797632474624
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "135cb5fc9c1756ccae382a98bf8bebcce4476d286d3ed808536b73b0cbae7891",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/66",
+      "saved_edit": {
+        "prefix_chars": 363,
+        "suffix": "    return sum(ord(c) for c in s if c.isupper())\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 15.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1453,
+      "model_steps": 5,
+      "tokens": {
+        "input": 4730,
+        "output": 337,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 18338
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 559,
+          "timestamp": 1797632484514,
+          "time": {
+            "start": 1797632484480,
+            "end": 1797632484500
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632487289,
+          "time": {
+            "start": 1797632487278,
+            "end": 1797632487288
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 491,
+          "timestamp": 1797632487863,
+          "time": {
+            "start": 1797632487794,
+            "end": 1797632487852
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 377,
+          "timestamp": 1797632490619,
+          "time": {
+            "start": 1797632490492,
+            "end": 1797632490611
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "135cb5fc9c1756ccae382a98bf8bebcce4476d286d3ed808536b73b0cbae7891",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/66",
+      "saved_edit": {
+        "prefix_chars": 363,
+        "suffix": "    return sum(ord(c) for c in s if c.isupper())\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 14.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3563,
+        "output": 448,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7351
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797632499474,
+          "time": {
+            "start": 1797632499438,
+            "end": 1797632499460
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632505809,
+          "time": {
+            "start": 1797632505798,
+            "end": 1797632505808
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "040e4c1c71f04a67a8b61a23a69a43828bd22c9a1d75abc0377ef9fc09abc2b0",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/76",
+      "saved_edit": {
+        "prefix_chars": 426,
+        "suffix": "    if x == 1:\n        return True\n    if n <= 1:\n        return False\n    while x % n == 0:\n        x //= n\n    return x == 1\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.51,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4447,
+        "output": 202,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8873
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797632515267,
+          "time": {
+            "start": 1797632515253,
+            "end": 1797632515264
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632518103,
+          "time": {
+            "start": 1797632518091,
+            "end": 1797632518101
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "040e4c1c71f04a67a8b61a23a69a43828bd22c9a1d75abc0377ef9fc09abc2b0",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/76",
+      "saved_edit": {
+        "prefix_chars": 426,
+        "suffix": "    if x == 1:\n        return True\n    if n <= 1:\n        return False\n    while x % n == 0:\n        x //= n\n    return x == 1\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4418,
+        "output": 236,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8859
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797632526719,
+          "time": {
+            "start": 1797632526700,
+            "end": 1797632526716
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632529654,
+          "time": {
+            "start": 1797632529642,
+            "end": 1797632529652
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "0c623b01f0e11938b37599e3a5a9e13d38d5e192a9e6a59ebd4fe6bc3c253946",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/4",
+      "saved_edit": {
+        "prefix_chars": 430,
+        "suffix": "    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3538,
+        "output": 223,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7101
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797632538075,
+          "time": {
+            "start": 1797632538032,
+            "end": 1797632538058
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632541596,
+          "time": {
+            "start": 1797632541583,
+            "end": 1797632541594
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "0c623b01f0e11938b37599e3a5a9e13d38d5e192a9e6a59ebd4fe6bc3c253946",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/4",
+      "saved_edit": {
+        "prefix_chars": 430,
+        "suffix": "    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 463,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3477,
+        "output": 162,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 6977
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 437,
+          "timestamp": 1797632550394,
+          "time": {
+            "start": 1797632550372,
+            "end": 1797632550391
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632552877,
+          "time": {
+            "start": 1797632552867,
+            "end": 1797632552876
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "b7f05bf0a6d10e8bb702baef920fb45bb68c347544c4e99502840e5fff06e93f",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/16",
+      "saved_edit": {
+        "prefix_chars": 262,
+        "suffix": "    return len(set(string.lower()))\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 463,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4359,
+        "output": 162,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8741
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 437,
+          "timestamp": 1797632562734,
+          "time": {
+            "start": 1797632562713,
+            "end": 1797632562731
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632564713,
+          "time": {
+            "start": 1797632564702,
+            "end": 1797632564711
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "b7f05bf0a6d10e8bb702baef920fb45bb68c347544c4e99502840e5fff06e93f",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/16",
+      "saved_edit": {
+        "prefix_chars": 262,
+        "suffix": "    return len(set(string.lower()))\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.05,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 408,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3466,
+        "output": 222,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7028
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 382,
+          "timestamp": 1797632572294,
+          "time": {
+            "start": 1797632572271,
+            "end": 1797632572291
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632575525,
+          "time": {
+            "start": 1797632575512,
+            "end": 1797632575523
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/14",
+      "saved_edit": {
+        "prefix_chars": 210,
+        "suffix": "    return [string[:i] for i in range(1, len(string) + 1)]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 408,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4346,
+        "output": 220,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8786
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 382,
+          "timestamp": 1797632585028,
+          "time": {
+            "start": 1797632585014,
+            "end": 1797632585025
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632587584,
+          "time": {
+            "start": 1797632587573,
+            "end": 1797632587582
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/14",
+      "saved_edit": {
+        "prefix_chars": 210,
+        "suffix": "    return [string[:i] for i in range(1, len(string) + 1)]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 608,
+      "model_steps": 4,
+      "tokens": {
+        "input": 3599,
+        "output": 277,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 10922
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 582,
+          "timestamp": 1797632595217,
+          "time": {
+            "start": 1797632595184,
+            "end": 1797632595204
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 96,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632597754,
+          "time": {
+            "start": 1797632597747,
+            "end": 1797632597753
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632599028,
+          "time": {
+            "start": 1797632599018,
+            "end": 1797632599027
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "13301e417be11e1acd641d1fc5f480ea230dbc4e5f94859a46b6ed82aa15c28a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/122",
+      "saved_edit": {
+        "prefix_chars": 382,
+        "suffix": "    return sum(x for x in arr[:k] if -99 <= x <= 99)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.01,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 608,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4448,
+        "output": 196,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8839
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 582,
+          "timestamp": 1797632608571,
+          "time": {
+            "start": 1797632608556,
+            "end": 1797632608567
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632610843,
+          "time": {
+            "start": 1797632610832,
+            "end": 1797632610842
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "13301e417be11e1acd641d1fc5f480ea230dbc4e5f94859a46b6ed82aa15c28a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/122",
+      "saved_edit": {
+        "prefix_chars": 382,
+        "suffix": "    return sum(x for x in arr[:k] if -99 <= x <= 99)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 496,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4408,
+        "output": 193,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8811
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 470,
+          "timestamp": 1797632619715,
+          "time": {
+            "start": 1797632619683,
+            "end": 1797632619700
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632621994,
+          "time": {
+            "start": 1797632621981,
+            "end": 1797632621992
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "f47aa831c6f86379c0cd9b4d808c6e57b47e6b36d00e7e833abaff0947927a03",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/62",
+      "saved_edit": {
+        "prefix_chars": 286,
+        "suffix": "    return [i * xs[i] for i in range(1, len(xs))]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 496,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3530,
+        "output": 189,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7059
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 470,
+          "timestamp": 1797632629711,
+          "time": {
+            "start": 1797632629678,
+            "end": 1797632629698
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632632268,
+          "time": {
+            "start": 1797632632257,
+            "end": 1797632632266
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "f47aa831c6f86379c0cd9b4d808c6e57b47e6b36d00e7e833abaff0947927a03",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/62",
+      "saved_edit": {
+        "prefix_chars": 286,
+        "suffix": "    return [i * xs[i] for i in range(1, len(xs))]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 21.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 606,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3540,
+        "output": 1087,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7936
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 580,
+          "timestamp": 1797632640649,
+          "time": {
+            "start": 1797632640626,
+            "end": 1797632640645
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632654111,
+          "time": {
+            "start": 1797632654101,
+            "end": 1797632654110
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "7b79fb7730181c5a6a66de3a60a31461f89512731a5ec09dc995e52c3d2c89d6",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/106",
+      "saved_edit": {
+        "prefix_chars": 400,
+        "suffix": "    import math\n    result = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            result.append(math.factorial(i))\n        else:\n            result.append(sum(range(1, i + 1)))\n    return result\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 23.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1101,
+      "model_steps": 7,
+      "tokens": {
+        "input": 5201,
+        "output": 1714,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 31671
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 580,
+          "timestamp": 1797632664099,
+          "time": {
+            "start": 1797632664084,
+            "end": 1797632664096
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 495,
+          "timestamp": 1797632665435,
+          "time": {
+            "start": 1797632665428,
+            "end": 1797632665433
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632670250,
+          "time": {
+            "start": 1797632670245,
+            "end": 1797632670248
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632674973,
+          "time": {
+            "start": 1797632674969,
+            "end": 1797632674972
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632678497,
+          "time": {
+            "start": 1797632678493,
+            "end": 1797632678496
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632680268,
+          "time": {
+            "start": 1797632680258,
+            "end": 1797632680267
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "fc66ac9c2e1f5ad5d6702fed5a230f6f9468b13d3e7571a31b5009b0b3a6914f",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/106",
+      "saved_edit": {
+        "prefix_chars": 400,
+        "suffix": "    result = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            fact = 1\n            for j in range(1, i + 1):\n                fact *= j\n            result.append(fact)\n        else:\n            result.append(i * (i + 1) // 2)\n    return result\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 561,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3537,
+        "output": 270,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7147
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 535,
+          "timestamp": 1797632687719,
+          "time": {
+            "start": 1797632687686,
+            "end": 1797632687706
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632691198,
+          "time": {
+            "start": 1797632691187,
+            "end": 1797632691196
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "2f6d83bd4ec264c159449067d63fbe5934a5d5f5412aedad998bbb402d0c6872",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/146",
+      "saved_edit": {
+        "prefix_chars": 360,
+        "suffix": "    count = 0\n    for num in nums:\n        if num > 10:\n            abs_num = abs(num)\n            first_digit = int(str(abs_num)[0])\n            last_digit = abs_num % 10\n            if first_digit % 2 == 1 and last_digit % 2 == 1:\n                count += 1\n    return count\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 120.23,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 8680,
+      "model_steps": 53,
+      "tokens": {
+        "input": 8016,
+        "output": 13036,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 638812
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 535,
+          "timestamp": 1797632700530,
+          "time": {
+            "start": 1797632700515,
+            "end": 1797632700527
+          }
+        },
+        {
+          "error_class": "missing",
+          "error_bytes": 64,
+          "tool": "sg_begin_task",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632702678,
+          "time": {
+            "start": 1797632702673,
+            "end": 1797632702677
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_begin_task",
+          "status": "completed",
+          "output_bytes": 261,
+          "timestamp": 1797632704250,
+          "time": {
+            "start": 1797632704069,
+            "end": 1797632704240
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632708775,
+          "time": {
+            "start": 1797632708771,
+            "end": 1797632708773
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632713355,
+          "time": {
+            "start": 1797632713350,
+            "end": 1797632713353
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632716448,
+          "time": {
+            "start": 1797632716444,
+            "end": 1797632716446
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632718249,
+          "time": {
+            "start": 1797632718239,
+            "end": 1797632718248
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632718581,
+          "time": {
+            "start": 1797632718552,
+            "end": 1797632718573
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 748,
+          "timestamp": 1797632719492,
+          "time": {
+            "start": 1797632719484,
+            "end": 1797632719490
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632722225,
+          "time": {
+            "start": 1797632722217,
+            "end": 1797632722223
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632722487,
+          "time": {
+            "start": 1797632722466,
+            "end": 1797632722485
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632727621,
+          "time": {
+            "start": 1797632727614,
+            "end": 1797632727620
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632727887,
+          "time": {
+            "start": 1797632727866,
+            "end": 1797632727885
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632731598,
+          "time": {
+            "start": 1797632731591,
+            "end": 1797632731597
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632731861,
+          "time": {
+            "start": 1797632731841,
+            "end": 1797632731859
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632735735,
+          "time": {
+            "start": 1797632735728,
+            "end": 1797632735734
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632736013,
+          "time": {
+            "start": 1797632735978,
+            "end": 1797632735998
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632739863,
+          "time": {
+            "start": 1797632739858,
+            "end": 1797632739862
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 1374,
+          "timestamp": 1797632740549,
+          "time": {
+            "start": 1797632740542,
+            "end": 1797632740548
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632745505,
+          "time": {
+            "start": 1797632745502,
+            "end": 1797632745504
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632746017,
+          "time": {
+            "start": 1797632745992,
+            "end": 1797632746008
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632749678,
+          "time": {
+            "start": 1797632749675,
+            "end": 1797632749678
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632750077,
+          "time": {
+            "start": 1797632750052,
+            "end": 1797632750070
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632753869,
+          "time": {
+            "start": 1797632753866,
+            "end": 1797632753868
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632754475,
+          "time": {
+            "start": 1797632754448,
+            "end": 1797632754464
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632758935,
+          "time": {
+            "start": 1797632758930,
+            "end": 1797632758934
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632759478,
+          "time": {
+            "start": 1797632759446,
+            "end": 1797632759469
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632763748,
+          "time": {
+            "start": 1797632763745,
+            "end": 1797632763747
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632764152,
+          "time": {
+            "start": 1797632764135,
+            "end": 1797632764151
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632767860,
+          "time": {
+            "start": 1797632767856,
+            "end": 1797632767859
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632768254,
+          "time": {
+            "start": 1797632768235,
+            "end": 1797632768251
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632771940,
+          "time": {
+            "start": 1797632771937,
+            "end": 1797632771939
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632772360,
+          "time": {
+            "start": 1797632772333,
+            "end": 1797632772352
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632775965,
+          "time": {
+            "start": 1797632775961,
+            "end": 1797632775964
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632776382,
+          "time": {
+            "start": 1797632776357,
+            "end": 1797632776374
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632779960,
+          "time": {
+            "start": 1797632779956,
+            "end": 1797632779959
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632780370,
+          "time": {
+            "start": 1797632780336,
+            "end": 1797632780362
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632783945,
+          "time": {
+            "start": 1797632783941,
+            "end": 1797632783943
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632784334,
+          "time": {
+            "start": 1797632784315,
+            "end": 1797632784333
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632787924,
+          "time": {
+            "start": 1797632787920,
+            "end": 1797632787923
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632788329,
+          "time": {
+            "start": 1797632788310,
+            "end": 1797632788328
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632791870,
+          "time": {
+            "start": 1797632791866,
+            "end": 1797632791869
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632792274,
+          "time": {
+            "start": 1797632792254,
+            "end": 1797632792273
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632795808,
+          "time": {
+            "start": 1797632795805,
+            "end": 1797632795807
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632796220,
+          "time": {
+            "start": 1797632796190,
+            "end": 1797632796212
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632799778,
+          "time": {
+            "start": 1797632799774,
+            "end": 1797632799777
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632800191,
+          "time": {
+            "start": 1797632800172,
+            "end": 1797632800189
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632803716,
+          "time": {
+            "start": 1797632803712,
+            "end": 1797632803715
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632804122,
+          "time": {
+            "start": 1797632804102,
+            "end": 1797632804121
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632807615,
+          "time": {
+            "start": 1797632807611,
+            "end": 1797632807614
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632808015,
+          "time": {
+            "start": 1797632807995,
+            "end": 1797632808014
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 113,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797632811511,
+          "time": {
+            "start": 1797632811508,
+            "end": 1797632811510
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_verify_slop",
+          "status": "completed",
+          "output_bytes": 256,
+          "timestamp": 1797632811904,
+          "time": {
+            "start": 1797632811886,
+            "end": 1797632811902
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "cf245a72b7e3e70cad764a2c46a63f23c5796782357e50cfe3d93d7fd22fdbe1",
+      "used_mcp": true,
+      "passed": false,
+      "task": "HumanEval/146",
+      "saved_edit": {
+        "prefix_chars": 360,
+        "suffix": "    count = 0\n    for num in nums:\n        if num > 10:\n            s = str(num)\n            if int(s[0]) % 2 == 1 and int(s[-1]) % 2 == 1:\n                count += 1\n    return count\n\n\ndef test_specialFilter_examples():\n    assert specialFilter([15, -73, 14, -15]) == 1\n    assert specialFilter([33, -2, -3, 45, 21, 109]) == 2\n\n\ndef test_specialFilter_edge_cases():\n    assert specialFilter([]) == 0\n    assert specialFilter([10, 11, 13, 15, 101, 111]) == 4\n    assert specialFilter([-11, -13, -15]) == 0\n    assert specialFilter([1, 3, 5, 7, 9]) == 0\n    assert specialFilter([100, 101, 110, 111]) == 1\n\n\nif __name__ == \"__main__\":\n    test_specialFilter_examples()\n    test_specialFilter_edge_cases()\n    print(\"All tests passed\")\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 15.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 605,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3544,
+        "output": 455,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7337
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 579,
+          "timestamp": 1797632822040,
+          "time": {
+            "start": 1797632822004,
+            "end": 1797632822025
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632828874,
+          "time": {
+            "start": 1797632828863,
+            "end": 1797632828873
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4376493e3782eeb5b5ae60bc04f47b094379f774640bff8a81b87b43295da888",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/128",
+      "saved_edit": {
+        "prefix_chars": 387,
+        "suffix": "    if not arr:\n        return None\n\n    sign_product = 1\n    magnitude_sum = 0\n\n    for num in arr:\n        if num > 0:\n            sign = 1\n        elif num < 0:\n            sign = -1\n        else:\n            sign = 0\n        sign_product *= sign\n        magnitude_sum += abs(num)\n\n    return sign_product * magnitude_sum\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 605,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4424,
+        "output": 224,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8866
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 579,
+          "timestamp": 1797632838736,
+          "time": {
+            "start": 1797632838722,
+            "end": 1797632838734
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632841903,
+          "time": {
+            "start": 1797632841891,
+            "end": 1797632841901
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "2ba697460a9d892fe27ec43f4fef0d6b8b2e98ac722252b39b31147ebdb47ba7",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/128",
+      "saved_edit": {
+        "prefix_chars": 387,
+        "suffix": "    if not arr:\n        return None\n    sign = 1\n    for x in arr:\n        if x > 0:\n            s = 1\n        elif x < 0:\n            s = -1\n        else:\n            s = 0\n        sign *= s\n    return sign * sum(abs(x) for x in arr)\n"
+      },
+      "saved_code_passed": true
+    }
+  ],
+  "stop": "complete",
+  "summary": {
+    "attempted": 24,
+    "failed_to_complete": 2,
+    "seconds_all_attempts": 511.48,
+    "completed_pairs": 10,
+    "mcp_only": 0,
+    "plain_only": 0,
+    "paired_delta_pp": 0.0,
+    "exact_two_sided_p": 1,
+    "arms": {
+      "mcp": {
+        "passed": 10,
+        "seconds": 119.71,
+        "mcp_used": 2,
+        "steps": 36,
+        "input": 45114,
+        "output": 3638,
+        "cache_read": 120491,
+        "cache_write": 0,
+        "reasoning": 0
+      },
+      "plain": {
+        "passed": 10,
+        "seconds": 128.78,
+        "mcp_used": 0,
+        "steps": 31,
+        "input": 35248,
+        "output": 3587,
+        "cache_read": 75898,
+        "cache_write": 0,
+        "reasoning": 0
+      }
+    }
+  },
+  "elapsed_s": 539.08
+}

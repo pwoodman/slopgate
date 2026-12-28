@@ -1,0 +1,150 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "model": "opencode/iceman-free",
+  "live": true,
+  "plan": [
+    [
+      "HumanEval/23",
+      "plain"
+    ],
+    [
+      "HumanEval/23",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "mcp"
+    ],
+    [
+      "HumanEval/76",
+      "plain"
+    ],
+    [
+      "HumanEval/76",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "mcp"
+    ],
+    [
+      "HumanEval/14",
+      "plain"
+    ],
+    [
+      "HumanEval/14",
+      "mcp"
+    ],
+    [
+      "HumanEval/122",
+      "plain"
+    ],
+    [
+      "HumanEval/122",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "mcp"
+    ],
+    [
+      "HumanEval/146",
+      "plain"
+    ],
+    [
+      "HumanEval/146",
+      "mcp"
+    ],
+    [
+      "HumanEval/128",
+      "plain"
+    ],
+    [
+      "HumanEval/128",
+      "mcp"
+    ]
+  ],
+  "controls": 12,
+  "rows": [
+    {
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": "provider_free_limit",
+      "exit": 1,
+      "elapsed_s": 3.08,
+      "tools": [],
+      "tool_output_bytes": 0,
+      "model_steps": 0,
+      "tokens": null,
+      "measurements": [],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "18b94c4f616dccb558eb6824a5b9a070cb075a0f411448abc24eefc0083865a9",
+      "used_mcp": false,
+      "passed": false,
+      "task": "HumanEval/23"
+    }
+  ],
+  "stop": "provider_free_limit",
+  "summary": {
+    "completed_pairs": 0,
+    "mcp_only": 0,
+    "plain_only": 0,
+    "paired_delta_pp": null,
+    "exact_two_sided_p": null,
+    "arms": {
+      "mcp": {
+        "passed": 0,
+        "seconds": 0,
+        "mcp_used": 0,
+        "steps": 0,
+        "input": null,
+        "output": null
+      },
+      "plain": {
+        "passed": 0,
+        "seconds": 0,
+        "mcp_used": 0,
+        "steps": 0,
+        "input": null,
+        "output": null
+      }
+    }
+  },
+  "elapsed_s": 5.83
+}

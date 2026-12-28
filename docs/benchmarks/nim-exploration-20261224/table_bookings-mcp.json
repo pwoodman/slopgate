@@ -1,0 +1,224 @@
+{
+  "result": {
+    "case": "table_bookings",
+    "kind": "coordinated",
+    "arm": "mcp",
+    "prompt_sha256": "70f5baad5780aea1c7acf90cb2589818ef09d616d8fe1ae86eddcba2e76a8f91",
+    "source_sha256": "821fb9cd25ffe0bd91eaf42c54ff1838e12feb01cfdd294323d4bc458935c05a",
+    "status": "PASS",
+    "calls": [
+      {
+        "name": "read_file",
+        "bytes": 1816
+      },
+      {
+        "name": "read_file",
+        "bytes": 1912
+      },
+      {
+        "name": "read_file",
+        "bytes": 443
+      },
+      {
+        "name": "edit_file",
+        "bytes": 13
+      },
+      {
+        "name": "read_file",
+        "bytes": 624
+      }
+    ],
+    "usage": [
+      {
+        "prompt_tokens": 2006,
+        "completion_tokens": 79,
+        "total_tokens": 2085,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 3517,
+        "completion_tokens": 303,
+        "total_tokens": 3820,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 3839,
+        "completion_tokens": 39,
+        "total_tokens": 3878,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 4079,
+        "completion_tokens": 150,
+        "total_tokens": 4229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    ],
+    "invalid_calls": 0,
+    "exploration_bytes": 2463,
+    "error": null,
+    "finish": "stop",
+    "changed": true,
+    "other_files_unchanged": true,
+    "padding_unchanged": true,
+    "grade": {
+      "passed": true,
+      "narrow": true,
+      "details": [
+        {
+          "count": 6,
+          "green": true,
+          "tail": "Contracts.test_conflict_is_atomic) ... ok\ntest_exclusive_end_boundary (table_bookings_test.Contracts.test_exclusive_end_boundary) ... ok\ntest_past_capacity_precedes_conflict (table_bookings_test.Contracts.test_past_capacity_precedes_conflict) ... ok\ntest_adjacency_does_not_overlap (table_bookings_test.Public.test_adjacency_does_not_overlap) ... ok\ntest_empty_booking_is_out_of_bounds (table_bookings_test.Public.test_empty_booking_is_out_of_bounds) ... ok\ntest_final_seat_is_available (table_bookings_test.Public.test_final_seat_is_available) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nOK\n"
+        },
+        {
+          "count": 2,
+          "green": true,
+          "tail": "test_invalid_bounds_precede_overlap (table_bookings_test.Held.test_invalid_bounds_precede_overlap) ... ok\ntest_overlap_preserves_original_bookings (table_bookings_test.Held.test_overlap_preserves_original_bookings) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+        }
+      ]
+    },
+    "seconds": 17.641
+  },
+  "trace": [
+    {
+      "step": 0,
+      "finish": "tool_calls",
+      "message": {
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call-a1c1ca04-b577-4e71-87cf-953d25da6b9a",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"table_bookings.py\"}"
+            }
+          },
+          {
+            "id": "call-e877055e-468e-4698-a64e-6565e912113a",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"test_table_bookings.py\"}"
+            }
+          },
+          {
+            "id": "call-cca7cf86-a2da-404d-ae62-f98de5f685d3",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"README.md\"}"
+            }
+          }
+        ],
+        "role": "assistant"
+      }
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "table_bookings.py"
+      },
+      "result": "1: def bounds(start, length, capacity):\n2:     end = start + length - 1\n3:     if start < 0 or length <= 0 or end >= capacity:\n4:         raise ValueError(\"outside table\")\n5:     return start, end\n6: \n7: \n8: def overlaps(interval, bookings):\n9:     start, end = interval\n10:     return any(start <= right and left <= end for left, right in bookings)\n11: \n12: \n13: def reserve(start, length, capacity, bookings):\n14:     interval = bounds(start, length, capacity)\n15:     bookings.append(interval)\n16:     if overlaps(interval, bookings[:-1]):\n17:         raise ValueError(\"already booked\")\n18:     return interval\n19: \n20: \n21: def padding_000(value):\n22:     return value + 0\n23: \n24: def padding_001(value):\n25:     return value + 1\n26: \n27: def padding_002(value):\n28:     return value + 2\n29: \n30: def padding_003(value):\n31:     return value + 3\n32: \n33: def padding_004(value):\n34:     return value + 4\n35: \n36: def padding_005(value):\n37:     return value + 5\n38: \n39: def padding_006(value):\n40:     return value + 6\n41: \n42: def padding_007(value):\n43:     return value + 7\n44: \n45: def padding_008(value):\n46:     return value + 8\n47: \n48: def padding_009(value):\n49:     return value + 9\n50: \n51: def padding_010(value):\n52:     return value + 10\n53: \n54: def padding_011(value):\n55:     return value + 11\n56: \n57: def padding_012(value):\n58:     return value + 12\n59: \n60: def padding_013(value):\n61:     return value + 13\n62: \n63: def padding_014(value):\n64:     return value + 14\n65: \n66: def padding_015(value):\n67:     return value + 15\n68: \n69: def padding_016(value):\n70:     return value + 16\n71: \n72: def padding_017(value):\n73:     return value + 17\n74: \n75: def padding_018(value):\n76:     return value + 18\n77: \n78: def padding_019(value):\n79:     return value + 19\n80: \n[more lines available]"
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "test_table_bookings.py"
+      },
+      "result": "1: import unittest\n2: from table_bookings import reserve\n3: \n4: class Public(unittest.TestCase):\n5:     def test_final_seat_is_available(self):\n6:         bookings = []\n7:         self.assertEqual(reserve(2, 1, 3, bookings), (2, 3))\n8:         self.assertEqual(bookings, [(2, 3)])\n9: \n10:     def test_adjacency_does_not_overlap(self):\n11:         bookings = [(1, 3)]\n12:         self.assertEqual(reserve(3, 2, 8, bookings), (3, 5))\n13: \n14:     def test_empty_booking_is_out_of_bounds(self):\n15:         bookings = []\n16:         for start, length in ((0, -1), (0, 0), (-1, 1)):\n17:             with self.assertRaises(ValueError) as error:\n18:                 reserve(start, length, 2, bookings)\n19:             self.assertIs(type(error.exception), ValueError)\n20:             self.assertEqual(error.exception.args, (\"outside table\",))\n21:             self.assertEqual(bookings, [])\n22: \n23: class Contracts(unittest.TestCase):\n24:     def test_exclusive_end_boundary(self):\n25:         for length in (2, 3):\n26:             bookings = []\n27:             self.assertEqual(reserve(0, length, 3, bookings), (0, length))\n28:             self.assertEqual(bookings, [(0, length)])\n29: \n30:     def test_past_capacity_precedes_conflict(self):\n31:         bookings = [(0, 1)]\n32:         with self.assertRaises(ValueError) as error:\n33:             reserve(0, 4, 3, bookings)\n34:         self.assertIs(type(error.exception), ValueError)\n35:         self.assertEqual(error.exception.args, (\"outside table\",))\n36:         self.assertEqual(bookings, [(0, 1)])\n37: \n38:     def test_conflict_is_atomic(self):\n39:         bookings = [(1, 3)]\n40:         with self.assertRaises(ValueError) as error:\n41:             reserve(2, 1, 3, bookings)\n42:         self.assertIs(type(error.exception), ValueError)\n43:         self.assertEqual(error.exception.args, (\"already booked\",))\n44:         self.assertEqual(bookings, [(1, 3)])"
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "README.md"
+      },
+      "result": "1: reserve(start, length, capacity, bookings) accepts zero-based start and positive length. Intervals are half-open and the end may equal capacity. Bounds are validated before checking existing bookings. Invalid bounds raise ValueError(\"outside table\"). Overlap raises ValueError(\"already booked\"). Adjacent bookings are allowed. A success appends (start, exclusive_end) to bookings and returns that tuple. A failure leaves bookings unchanged."
+    },
+    {
+      "step": 1,
+      "finish": "tool_calls",
+      "message": {
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call-50eb5630-81ed-4d82-ada0-a763cc95acb6",
+            "type": "function",
+            "function": {
+              "name": "edit_file",
+              "arguments": "{\"path\":\"table_bookings.py\",\"search\":\"def bounds(start, length, capacity):\\n    end = start + length - 1\\n    if start < 0 or length <= 0 or end >= capacity:\\n        raise ValueError(\\\"outside table\\\")\\n    return start, end\\n\\n\\ndef overlaps(interval, bookings):\\n    start, end = interval\\n    return any(start <= right and left <= end for left, right in bookings)\\n\\n\\ndef reserve(start, length, capacity, bookings):\\n    interval = bounds(start, length, capacity)\\n    bookings.append(interval)\\n    if overlaps(interval, bookings[:-1]):\\n        raise ValueError(\\\"already booked\\\")\\n    return interval\",\"replace\":\"def bounds(start, length, capacity):\\n    end = start + length\\n    if start < 0 or length <= 0 or end > capacity:\\n        raise ValueError(\\\"outside table\\\")\\n    return start, end\\n\\n\\ndef overlaps(interval, bookings):\\n    start, end = interval\\n    return any(start < right and left < end for left, right in bookings)\\n\\n\\ndef reserve(start, length, capacity, bookings):\\n    interval = bounds(start, length, capacity)\\n    if overlaps(interval, bookings):\\n        raise ValueError(\\\"already booked\\\")\\n    bookings.append(interval)\\n    return interval\"}"
+            }
+          }
+        ],
+        "role": "assistant"
+      }
+    },
+    {
+      "tool": "edit_file",
+      "arguments": {
+        "path": "table_bookings.py",
+        "search": "def bounds(start, length, capacity):\n    end = start + length - 1\n    if start < 0 or length <= 0 or end >= capacity:\n        raise ValueError(\"outside table\")\n    return start, end\n\n\ndef overlaps(interval, bookings):\n    start, end = interval\n    return any(start <= right and left <= end for left, right in bookings)\n\n\ndef reserve(start, length, capacity, bookings):\n    interval = bounds(start, length, capacity)\n    bookings.append(interval)\n    if overlaps(interval, bookings[:-1]):\n        raise ValueError(\"already booked\")\n    return interval",
+        "replace": "def bounds(start, length, capacity):\n    end = start + length\n    if start < 0 or length <= 0 or end > capacity:\n        raise ValueError(\"outside table\")\n    return start, end\n\n\ndef overlaps(interval, bookings):\n    start, end = interval\n    return any(start < right and left < end for left, right in bookings)\n\n\ndef reserve(start, length, capacity, bookings):\n    interval = bounds(start, length, capacity)\n    if overlaps(interval, bookings):\n        raise ValueError(\"already booked\")\n    bookings.append(interval)\n    return interval"
+      },
+      "result": "Edit applied."
+    },
+    {
+      "step": 2,
+      "finish": "tool_calls",
+      "message": {
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "id": "call-e05d1b11-29cf-4c35-957b-7247778a7dce",
+            "type": "function",
+            "function": {
+              "name": "read_file",
+              "arguments": "{\"path\":\"table_bookings.py\",\"end\":18}"
+            }
+          }
+        ],
+        "role": "assistant"
+      }
+    },
+    {
+      "tool": "read_file",
+      "arguments": {
+        "path": "table_bookings.py",
+        "end": 18
+      },
+      "result": "1: def bounds(start, length, capacity):\n2:     end = start + length\n3:     if start < 0 or length <= 0 or end > capacity:\n4:         raise ValueError(\"outside table\")\n5:     return start, end\n6: \n7: \n8: def overlaps(interval, bookings):\n9:     start, end = interval\n10:     return any(start < right and left < end for left, right in bookings)\n11: \n12: \n13: def reserve(start, length, capacity, bookings):\n14:     interval = bounds(start, length, capacity)\n15:     if overlaps(interval, bookings):\n16:         raise ValueError(\"already booked\")\n17:     bookings.append(interval)\n18:     return interval\n[more lines available]"
+    },
+    {
+      "step": 3,
+      "finish": "stop",
+      "message": {
+        "content": "Fixed `table_bookings.py`. The bugs were:\n\n1. **`bounds`** used inclusive end (`start + length - 1`, `end >= capacity`) instead of half-open end (`start + length`, `end > capacity`), so the final seat was wrongly rejected.\n2. **`overlaps`** used inclusive overlap (`start <= right and left <= end`) instead of half-open overlap (`start < right and left < end`), so adjacent bookings were wrongly rejected.\n3. **`reserve`** appended before checking overlap, so a failed conflict left `bookings` mutated. Now bounds are validated first, overlap is checked against existing bookings, and the append happens only on success.",
+        "refusal": null,
+        "role": "assistant"
+      }
+    }
+  ]
+}

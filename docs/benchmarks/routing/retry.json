@@ -1,0 +1,154 @@
+{
+  "binary_sha256": "69958b6a4d3d0f8f71437493cc1fce286934b617bd5d4e207648fb9878b74d10",
+  "inputs": {
+    "tests/live/route_trial.py": "dd5f9f5e75818cdfa5ca3a5c15993d5c0a5af4d281e7ab4ed49da2af95608134",
+    "tests/live/repair_benchmark.py": "778ea466e4c8293e6d8ec37d0dc1776876e356477752fb15cc62bfac944b643f",
+    "tests/live/bench.py": "5172975b8ca2f1ef69ae9410d41ff299e7cc969f0477e9d76dbcd595945b1208",
+    "install/opencode.py": "492b912197c5e1553690fb91c17ce125fd7503a24c61d950d264468803385a9d",
+    "install/slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a",
+    "install/repair.mjs": "43bba0100db7ffe634cb908c8b844bbfbb4a65cb927c34050d1e83b6124c2294",
+    "tests/live/cases.py": "4995606322a2e493726f37ef2a0c72ddb30df72ddef182e99ed6bebfe6840b73",
+    "tests/live/fresh.py": "89ac4ad141e1754c6e0bde340f27890885f56843721d7db40fa2c049cb13f4cc",
+    "tests/live/hard_cases.py": "091aee6256874c44af7639812e41c70a017f5d958ed9fcba6eeb6bec4028488b",
+    "install/repair-base.mjs": "4c5e0a33fd299e8ddcdf32dae0fc5fb492365e4cc5cf1218a6f62727f94cb634",
+    "install/loop.mjs": "61f3df859be7398c9ee4cd73a77178d62b5f214af1f09ac7c602f94bca111ff0",
+    "tests/live/route_followup.py": "74b6422e789cbdc7bc660b5d68335966016f313e7f83420a34716e3350fdae74"
+  },
+  "client": "1.19.6",
+  "post_hoc": true,
+  "row": {
+    "model": "local/qwen4-35b-a3b",
+    "arm": "mcp",
+    "problem": null,
+    "exit": 0,
+    "elapsed_s": 40.56,
+    "tools": [
+      [
+        "slopgate_begin_task",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_inspect",
+        "completed"
+      ],
+      [
+        "slopgate_patch_exact",
+        "completed"
+      ],
+      [
+        "slopgate_patch_exact",
+        "completed"
+      ]
+    ],
+    "tool_output_bytes": 2331,
+    "model_steps": 5,
+    "tokens": {
+      "input": 6883,
+      "output": 1046,
+      "reasoning": 0,
+      "cache_write": 0,
+      "cache_read": 26359
+    },
+    "measurements": [
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_begin_task",
+        "status": "completed",
+        "output_bytes": 588,
+        "timestamp": 1797646220028,
+        "time": {
+          "start": 1797646219845,
+          "end": 1797646220025
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 413,
+        "timestamp": 1797646221982,
+        "time": {
+          "start": 1797646221978,
+          "end": 1797646221981
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_inspect",
+        "status": "completed",
+        "output_bytes": 124,
+        "timestamp": 1797646222241,
+        "time": {
+          "start": 1797646222236,
+          "end": 1797646222239
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_patch_exact",
+        "status": "completed",
+        "output_bytes": 1130,
+        "timestamp": 1797646228566,
+        "time": {
+          "start": 1797646228356,
+          "end": 1797646228563
+        }
+      },
+      {
+        "error_class": null,
+        "error_bytes": 0,
+        "tool": "slopgate_patch_exact",
+        "status": "completed",
+        "output_bytes": 76,
+        "timestamp": 1797646234745,
+        "time": {
+          "start": 1797646233938,
+          "end": 1797646234743
+        }
+      }
+    ],
+    "prompt_sha256": "022a98aa81d6cc481f9cf66b321f27589faf666f27084e51ff807e4fd9a6a3f6",
+    "ticket": "retry_after",
+    "setup_s": 0.328,
+    "profile": "repair",
+    "used": true,
+    "changed": [
+      "scheduler.py",
+      "tests/test_regression.py"
+    ],
+    "accepted": true,
+    "saved": {
+      "code": "def retry_after(value, default, limit):\n    raw = (value or \"\").strip(\" \\t\")\n    if raw.isascii() and raw.isdecimal():\n        stripped = raw.lstrip(\"0\") or \"0\"\n        if len(stripped) < 30:\n            result = int(stripped)\n            return min(result, limit)\n        return min(limit, limit)\n    return min(default, limit)\n",
+      "tests": "import unittest\nfrom scheduler import retry_after\n\n\nclass Regression(unittest.TestCase):\n    def test_zero_retry_after_respected(self):\n        self.assertEqual(retry_after(\"0\", 5, 10), 0)\n\n    def test_invalid_input_uses_default(self):\n        self.assertEqual(retry_after(\"abc\", 5, 10), 5)\n        self.assertEqual(retry_after(\"-1\", 5, 10), 5)\n        self.assertEqual(retry_after(\"\", 5, 10), 5)\n        self.assertEqual(retry_after(None, 5, 10), 5)\n\n    def test_huge_integer_no_conversion_error(self):\n        huge = \"9\" * 100\n        result = retry_after(huge, 5, 10)\n        self.assertEqual(result, 10)\n\n    def test_parsed_value_capped_at_limit(self):\n        self.assertEqual(retry_after(\"100\", 5, 10), 10)\n\n    def test_fallback_capped_at_limit(self):\n        self.assertEqual(retry_after(\"invalid\", 100, 10), 10)\n\n    def test_strips_spaces_and_tabs(self):\n        self.assertEqual(retry_after(\"  5  \", 0, 10), 5)\n        self.assertEqual(retry_after(\"\\t10\\t\", 0, 10), 10)\n"
+    },
+    "grade": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "scope_pass": true,
+      "functional": true,
+      "strict": true
+    },
+    "grading_s": 0.828,
+    "wall_s": 42.625
+  }
+}

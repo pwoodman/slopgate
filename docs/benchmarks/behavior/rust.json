@@ -1,0 +1,16 @@
+{
+  "command": "cargo test --offline --locked --workspace --all-features --no-fail-fast --quiet",
+  "toolchain": "stable-x86_64-pc-windows-gnu",
+  "passed_by_group": [
+    91,
+    0,
+    4,
+    2,
+    11,
+    7,
+    16,
+    0
+  ],
+  "failed": 0,
+  "exit": 0
+}

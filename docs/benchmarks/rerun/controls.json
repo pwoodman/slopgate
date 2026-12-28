@@ -1,0 +1,147 @@
+{
+  "binary_sha256": "aad51c96ccc6969589cb5d69a611b8a9b72fe20c97799f231c597e5a87ffd1b0",
+  "python": "3.12.10",
+  "results": [
+    {
+      "case": "pagination",
+      "arm": "control",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "status": "PASS",
+      "red": "FAIL",
+      "green": "PASS",
+      "gate_on_bad_tests": {
+        "literal": "FAIL",
+        "empty": "FAIL",
+        "skipped": "FAIL",
+        "always_failing": "FAIL",
+        "disconnected": "FAIL"
+      },
+      "bad_suites_rejected_by_grader": 5,
+      "trial": 1
+    },
+    {
+      "case": "billing",
+      "arm": "control",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "status": "PASS",
+      "red": "FAIL",
+      "green": "PASS",
+      "gate_on_bad_tests": {
+        "literal": "FAIL",
+        "empty": "FAIL",
+        "skipped": "FAIL",
+        "always_failing": "FAIL",
+        "disconnected": "FAIL"
+      },
+      "bad_suites_rejected_by_grader": 5,
+      "trial": 1
+    },
+    {
+      "case": "webhooks",
+      "arm": "control",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "status": "PASS",
+      "red": "FAIL",
+      "green": "PASS",
+      "gate_on_bad_tests": {
+        "literal": "FAIL",
+        "empty": "FAIL",
+        "skipped": "FAIL",
+        "always_failing": "FAIL",
+        "disconnected": "FAIL"
+      },
+      "bad_suites_rejected_by_grader": 5,
+      "trial": 1
+    },
+    {
+      "case": "cache",
+      "arm": "control",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "status": "PASS",
+      "red": "FAIL",
+      "green": "PASS",
+      "gate_on_bad_tests": {
+        "literal": "FAIL",
+        "empty": "FAIL",
+        "skipped": "FAIL",
+        "always_failing": "FAIL",
+        "disconnected": "FAIL"
+      },
+      "bad_suites_rejected_by_grader": 5,
+      "trial": 1
+    }
+  ]
+}

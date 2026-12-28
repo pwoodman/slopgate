@@ -1,0 +1,238 @@
+{
+  "binary_sha256": "c4fb3fdb60d07e4f3d19ade21c2caeca122a4cf59f836766c6f079fa7375d7e8",
+  "profiles": [
+    {
+      "client": "opencode",
+      "tools": 10,
+      "structured": false,
+      "overrides": {},
+      "per_request": false,
+      "status": "PASS"
+    },
+    {
+      "client": "OpenCode",
+      "tools": 10,
+      "structured": false,
+      "overrides": {},
+      "per_request": true,
+      "status": "PASS"
+    },
+    {
+      "client": "codex-mcp-client",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "status": "PASS"
+    },
+    {
+      "client": "cursor",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "status": "PASS"
+    },
+    {
+      "client": "claude-code",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "status": "PASS"
+    },
+    {
+      "client": "opencode-plugin",
+      "tools": 20,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "status": "PASS"
+    },
+    {
+      "client": "",
+      "tools": 20,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "status": "PASS"
+    },
+    {
+      "client": "opencode",
+      "tools": 20,
+      "structured": true,
+      "overrides": {
+        "SLOPGATE_COMPACT": "0",
+        "SLOPGATE_TEXT_ONLY": "0"
+      },
+      "per_request": false,
+      "status": "PASS"
+    },
+    {
+      "client": "opencode",
+      "tools": 6,
+      "structured": false,
+      "overrides": {
+        "SLOPGATE_PROFILE": "repair"
+      },
+      "per_request": false,
+      "status": "PASS"
+    }
+  ],
+  "repairs": [
+    {
+      "case": "pagination",
+      "status": "PASS",
+      "seconds": 0.764,
+      "discovery_response": 4972,
+      "tool_calls": 3,
+      "tool_text": 1023,
+      "tool_response": 1317,
+      "request_bytes": 1580,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 4972,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 563,
+          "received": 793,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 669,
+          "received": 375,
+          "text": 282
+        },
+        {
+          "name": "patch_exact",
+          "sent": 348,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "status": "PASS",
+      "seconds": 0.7146,
+      "discovery_response": 4972,
+      "tool_calls": 3,
+      "tool_text": 917,
+      "tool_response": 1211,
+      "request_bytes": 1595,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 4972,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 537,
+          "received": 699,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 667,
+          "received": 363,
+          "text": 270
+        },
+        {
+          "name": "patch_exact",
+          "sent": 391,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "status": "PASS",
+      "seconds": 0.7133,
+      "discovery_response": 4972,
+      "tool_calls": 3,
+      "tool_text": 1096,
+      "tool_response": 1387,
+      "request_bytes": 1957,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 4972,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 598,
+          "received": 857,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 939,
+          "received": 381,
+          "text": 288
+        },
+        {
+          "name": "patch_exact",
+          "sent": 420,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "status": "PASS",
+      "seconds": 0.7684,
+      "discovery_response": 4972,
+      "tool_calls": 3,
+      "tool_text": 1145,
+      "tool_response": 1445,
+      "request_bytes": 2318,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 4972,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 643,
+          "received": 923,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 971,
+          "received": 373,
+          "text": 280
+        },
+        {
+          "name": "patch_exact",
+          "sent": 704,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    }
+  ],
+  "model_calls": 0,
+  "reference_assisted": true
+}

@@ -1,0 +1,1848 @@
+{
+  "binary_sha256": "2668ce185defc696be05af99f27e879eaf2e514419e7f8e2a22c229e601fbe24",
+  "model": "local/qwen4-35b-a3b",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "client": "1.19.6",
+  "runner_sha256": "16c5f0e1ac8a7102ea0bfcfacd5580287899baa5ac77cc5795d2dca61173baa7",
+  "live": true,
+  "holdout": false,
+  "fresh": false,
+  "coordinated": true,
+  "plugin_sha256": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a",
+  "mcp_only": false,
+  "exposed": [
+    "inspect",
+    "begin_task",
+    "patch_exact",
+    "verify_slop"
+  ],
+  "plan": [
+    [
+      "HumanEval/23",
+      "plain"
+    ],
+    [
+      "HumanEval/23",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "mcp"
+    ],
+    [
+      "HumanEval/159",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "plain"
+    ],
+    [
+      "HumanEval/66",
+      "mcp"
+    ],
+    [
+      "HumanEval/76",
+      "plain"
+    ],
+    [
+      "HumanEval/76",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "mcp"
+    ],
+    [
+      "HumanEval/4",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "plain"
+    ],
+    [
+      "HumanEval/16",
+      "mcp"
+    ],
+    [
+      "HumanEval/14",
+      "plain"
+    ],
+    [
+      "HumanEval/14",
+      "mcp"
+    ],
+    [
+      "HumanEval/122",
+      "plain"
+    ],
+    [
+      "HumanEval/122",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "mcp"
+    ],
+    [
+      "HumanEval/62",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "plain"
+    ],
+    [
+      "HumanEval/106",
+      "mcp"
+    ],
+    [
+      "HumanEval/146",
+      "plain"
+    ],
+    [
+      "HumanEval/146",
+      "mcp"
+    ],
+    [
+      "HumanEval/128",
+      "plain"
+    ],
+    [
+      "HumanEval/128",
+      "mcp"
+    ]
+  ],
+  "controls": 12,
+  "rows": [
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 334,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3451,
+        "output": 154,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 6943
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 308,
+          "timestamp": 1797643493030,
+          "time": {
+            "start": 1797643493008,
+            "end": 1797643493027
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643495114,
+          "time": {
+            "start": 1797643495102,
+            "end": 1797643495112
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "5c2f053d94a2d552f553d678541c7b074fb8f97f14d3b9dced2204311781a67a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/23",
+      "saved_edit": {
+        "prefix_chars": 133,
+        "suffix": "    return len(string)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.01,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 334,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4229,
+        "output": 156,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8501
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 308,
+          "timestamp": 1797643510496,
+          "time": {
+            "start": 1797643510481,
+            "end": 1797643510493
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643512231,
+          "time": {
+            "start": 1797643512220,
+            "end": 1797643512230
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "5c2f053d94a2d552f553d678541c7b074fb8f97f14d3b9dced2204311781a67a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/23",
+      "saved_edit": {
+        "prefix_chars": 133,
+        "suffix": "    return len(string)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.51,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1273,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4552,
+        "output": 158,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8824
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 1247,
+          "timestamp": 1797643527830,
+          "time": {
+            "start": 1797643527797,
+            "end": 1797643527816
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643530259,
+          "time": {
+            "start": 1797643530247,
+            "end": 1797643530257
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "52168fde81be04ba933c60a5dba04e0d7a7871e55c906ab970b427b56a42ddd8",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/159",
+      "saved_edit": {
+        "prefix_chars": 987,
+        "suffix": "    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1273,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3776,
+        "output": 158,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7272
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 1247,
+          "timestamp": 1797643539324,
+          "time": {
+            "start": 1797643539307,
+            "end": 1797643539321
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643542238,
+          "time": {
+            "start": 1797643542224,
+            "end": 1797643542236
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "52168fde81be04ba933c60a5dba04e0d7a7871e55c906ab970b427b56a42ddd8",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/159",
+      "saved_edit": {
+        "prefix_chars": 987,
+        "suffix": "    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 585,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3542,
+        "output": 172,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7050
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 559,
+          "timestamp": 1797643550835,
+          "time": {
+            "start": 1797643550801,
+            "end": 1797643550822
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643553353,
+          "time": {
+            "start": 1797643553341,
+            "end": 1797643553352
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "135cb5fc9c1756ccae382a98bf8bebcce4476d286d3ed808536b73b0cbae7891",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/66",
+      "saved_edit": {
+        "prefix_chars": 363,
+        "suffix": "    return sum(ord(c) for c in s if c.isupper())\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 585,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4320,
+        "output": 191,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8608
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 559,
+          "timestamp": 1797643569304,
+          "time": {
+            "start": 1797643569261,
+            "end": 1797643569285
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643571483,
+          "time": {
+            "start": 1797643571473,
+            "end": 1797643571481
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "135cb5fc9c1756ccae382a98bf8bebcce4476d286d3ed808536b73b0cbae7891",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/66",
+      "saved_edit": {
+        "prefix_chars": 363,
+        "suffix": "    return sum(ord(c) for c in s if c.isupper())\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 13.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3561,
+        "output": 446,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7345
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797643579951,
+          "time": {
+            "start": 1797643579933,
+            "end": 1797643579948
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643585192,
+          "time": {
+            "start": 1797643585180,
+            "end": 1797643585190
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "040e4c1c71f04a67a8b61a23a69a43828bd22c9a1d75abc0377ef9fc09abc2b0",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/76",
+      "saved_edit": {
+        "prefix_chars": 426,
+        "suffix": "    if x == 1:\n        return True\n    if n <= 1:\n        return False\n    while x % n == 0:\n        x //= n\n    return x == 1\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4337,
+        "output": 198,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8649
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797643600556,
+          "time": {
+            "start": 1797643600531,
+            "end": 1797643600543
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643602907,
+          "time": {
+            "start": 1797643602896,
+            "end": 1797643602905
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "040e4c1c71f04a67a8b61a23a69a43828bd22c9a1d75abc0377ef9fc09abc2b0",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/76",
+      "saved_edit": {
+        "prefix_chars": 426,
+        "suffix": "    if x == 1:\n        return True\n    if n <= 1:\n        return False\n    while x % n == 0:\n        x //= n\n    return x == 1\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.01,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4312,
+        "output": 234,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8660
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797643618508,
+          "time": {
+            "start": 1797643618475,
+            "end": 1797643618493
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643621279,
+          "time": {
+            "start": 1797643621267,
+            "end": 1797643621277
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "de58397c26d1c4dbb2fbd457cd21a6ad1140da514ae6567a57e48ffc1a0e201a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/4",
+      "saved_edit": {
+        "prefix_chars": 430,
+        "suffix": "    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3540,
+        "output": 225,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7107
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797643629896,
+          "time": {
+            "start": 1797643629858,
+            "end": 1797643629880
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643632863,
+          "time": {
+            "start": 1797643632853,
+            "end": 1797643632862
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "0c623b01f0e11938b37599e3a5a9e13d38d5e192a9e6a59ebd4fe6bc3c253946",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/4",
+      "saved_edit": {
+        "prefix_chars": 430,
+        "suffix": "    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.51,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 463,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3477,
+        "output": 162,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 6977
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 437,
+          "timestamp": 1797643641387,
+          "time": {
+            "start": 1797643641354,
+            "end": 1797643641375
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643643479,
+          "time": {
+            "start": 1797643643469,
+            "end": 1797643643477
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "b7f05bf0a6d10e8bb702baef920fb45bb68c347544c4e99502840e5fff06e93f",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/16",
+      "saved_edit": {
+        "prefix_chars": 262,
+        "suffix": "    return len(set(string.lower()))\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 463,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4253,
+        "output": 162,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8529
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 437,
+          "timestamp": 1797643660040,
+          "time": {
+            "start": 1797643660005,
+            "end": 1797643660026
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643661887,
+          "time": {
+            "start": 1797643661872,
+            "end": 1797643661885
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "b7f05bf0a6d10e8bb702baef920fb45bb68c347544c4e99502840e5fff06e93f",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/16",
+      "saved_edit": {
+        "prefix_chars": 262,
+        "suffix": "    return len(set(string.lower()))\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 408,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3466,
+        "output": 222,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7028
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 382,
+          "timestamp": 1797643670154,
+          "time": {
+            "start": 1797643670119,
+            "end": 1797643670141
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643672859,
+          "time": {
+            "start": 1797643672847,
+            "end": 1797643672858
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/14",
+      "saved_edit": {
+        "prefix_chars": 210,
+        "suffix": "    return [string[:i] for i in range(1, len(string) + 1)]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 408,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4240,
+        "output": 220,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8574
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 382,
+          "timestamp": 1797643687861,
+          "time": {
+            "start": 1797643687827,
+            "end": 1797643687847
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643690184,
+          "time": {
+            "start": 1797643690173,
+            "end": 1797643690182
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/14",
+      "saved_edit": {
+        "prefix_chars": 210,
+        "suffix": "    return [string[:i] for i in range(1, len(string) + 1)]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 608,
+      "model_steps": 4,
+      "tokens": {
+        "input": 3597,
+        "output": 274,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 10911
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 582,
+          "timestamp": 1797643698836,
+          "time": {
+            "start": 1797643698800,
+            "end": 1797643698822
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 96,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643701193,
+          "time": {
+            "start": 1797643701186,
+            "end": 1797643701191
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643702422,
+          "time": {
+            "start": 1797643702411,
+            "end": 1797643702420
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "13301e417be11e1acd641d1fc5f480ea230dbc4e5f94859a46b6ed82aa15c28a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/122",
+      "saved_edit": {
+        "prefix_chars": 382,
+        "suffix": "    return sum(x for x in arr[:k] if -99 <= x <= 99)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.01,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 608,
+      "model_steps": 4,
+      "tokens": {
+        "input": 4373,
+        "output": 274,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 13239
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 582,
+          "timestamp": 1797643717771,
+          "time": {
+            "start": 1797643717755,
+            "end": 1797643717768
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 96,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797643719670,
+          "time": {
+            "start": 1797643719657,
+            "end": 1797643719668
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643720923,
+          "time": {
+            "start": 1797643720911,
+            "end": 1797643720921
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "13301e417be11e1acd641d1fc5f480ea230dbc4e5f94859a46b6ed82aa15c28a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/122",
+      "saved_edit": {
+        "prefix_chars": 382,
+        "suffix": "    return sum(x for x in arr[:k] if -99 <= x <= 99)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 496,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4302,
+        "output": 185,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8599
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 470,
+          "timestamp": 1797643736035,
+          "time": {
+            "start": 1797643736004,
+            "end": 1797643736022
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643738105,
+          "time": {
+            "start": 1797643738095,
+            "end": 1797643738104
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "f47aa831c6f86379c0cd9b4d808c6e57b47e6b36d00e7e833abaff0947927a03",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/62",
+      "saved_edit": {
+        "prefix_chars": 286,
+        "suffix": "    return [i * xs[i] for i in range(1, len(xs))]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 496,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3526,
+        "output": 185,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7047
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 470,
+          "timestamp": 1797643746314,
+          "time": {
+            "start": 1797643746277,
+            "end": 1797643746300
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643748712,
+          "time": {
+            "start": 1797643748698,
+            "end": 1797643748710
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "f47aa831c6f86379c0cd9b4d808c6e57b47e6b36d00e7e833abaff0947927a03",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/62",
+      "saved_edit": {
+        "prefix_chars": 286,
+        "suffix": "    return [i * xs[i] for i in range(1, len(xs))]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 606,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3536,
+        "output": 282,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7126
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 580,
+          "timestamp": 1797643757094,
+          "time": {
+            "start": 1797643757071,
+            "end": 1797643757091
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643760225,
+          "time": {
+            "start": 1797643760212,
+            "end": 1797643760222
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "fc66ac9c2e1f5ad5d6702fed5a230f6f9468b13d3e7571a31b5009b0b3a6914f",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/106",
+      "saved_edit": {
+        "prefix_chars": 400,
+        "suffix": "    result = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            fact = 1\n            for j in range(1, i + 1):\n                fact *= j\n            result.append(fact)\n        else:\n            result.append(i * (i + 1) // 2)\n    return result\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 604,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4319,
+        "output": 325,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8759
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 580,
+          "timestamp": 1797643776187,
+          "time": {
+            "start": 1797643776153,
+            "end": 1797643776173
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "write",
+          "status": "completed",
+          "output_bytes": 24,
+          "timestamp": 1797643779665,
+          "time": {
+            "start": 1797643779657,
+            "end": 1797643779663
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "d8ed67baee8d85222299342c7a5f54a370f49111b6d4c629f3673d1ea4dd2ef0",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/106",
+      "saved_edit": {
+        "prefix_chars": 0,
+        "suffix": "def f(n):\n    \"\"\" Implement the function f that takes n as a parameter,\n    and returns a list of size n, such that the value of the element at index i is the factorial of i if i is even\n    or the sum of numbers from 1 to i otherwise.\n    i starts from 1.\n    the factorial of i is the multiplication of the numbers from 1 to i (1 * 2 * ... * i).\n    Example:\n    f(5) == [1, 2, 6, 24, 15]\n    \"\"\"\n    result = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            fact = 1\n            for j in range(1, i + 1):\n                fact *= j\n            result.append(fact)\n        else:\n            result.append(i * (i + 1) // 2)\n    return result"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 12.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 561,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3539,
+        "output": 448,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7329
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 535,
+          "timestamp": 1797643788015,
+          "time": {
+            "start": 1797643787979,
+            "end": 1797643788002
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643792760,
+          "time": {
+            "start": 1797643792749,
+            "end": 1797643792758
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "d722d081e29d19700816b94e435acc3a3a667f66164a6a24b5de12501a960df0",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/146",
+      "saved_edit": {
+        "prefix_chars": 360,
+        "suffix": "    count = 0\n    for num in nums:\n        if num > 10:\n            num_str = str(abs(num))\n            if int(num_str[0]) % 2 != 0 and int(num_str[-1]) % 2 != 0:\n                count += 1\n    return count\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 561,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4311,
+        "output": 263,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8688
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 535,
+          "timestamp": 1797643808142,
+          "time": {
+            "start": 1797643808126,
+            "end": 1797643808138
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643811022,
+          "time": {
+            "start": 1797643811012,
+            "end": 1797643811021
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "6b9747bd5202decd379dc25d19a43ed5c929a046ffc3eba48e885a571ef063f0",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/146",
+      "saved_edit": {
+        "prefix_chars": 360,
+        "suffix": "    count = 0\n    for num in nums:\n        if num > 10:\n            first_digit = int(str(abs(num))[0])\n            last_digit = abs(num) % 10\n            if first_digit % 2 == 1 and last_digit % 2 == 1:\n                count += 1\n    return count\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 12.51,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 605,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3544,
+        "output": 455,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7337
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 579,
+          "timestamp": 1797643819392,
+          "time": {
+            "start": 1797643819371,
+            "end": 1797643819389
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643824295,
+          "time": {
+            "start": 1797643824283,
+            "end": 1797643824293
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4376493e3782eeb5b5ae60bc04f47b094379f774640bff8a81b87b43295da888",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/128",
+      "saved_edit": {
+        "prefix_chars": 387,
+        "suffix": "    if not arr:\n        return None\n\n    sign_product = 1\n    magnitude_sum = 0\n\n    for num in arr:\n        if num > 0:\n            sign = 1\n        elif num < 0:\n            sign = -1\n        else:\n            sign = 0\n        sign_product *= sign\n        magnitude_sum += abs(num)\n\n    return sign_product * magnitude_sum\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.51,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 605,
+      "model_steps": 3,
+      "tokens": {
+        "input": 4318,
+        "output": 224,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8654
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 579,
+          "timestamp": 1797643839691,
+          "time": {
+            "start": 1797643839659,
+            "end": 1797643839678
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797643842167,
+          "time": {
+            "start": 1797643842156,
+            "end": 1797643842166
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "read_transforms": [
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        },
+        {
+          "changed": 0,
+          "saved": 0
+        }
+      ],
+      "candidate_sha256": "2ba697460a9d892fe27ec43f4fef0d6b8b2e98ac722252b39b31147ebdb47ba7",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/128",
+      "saved_edit": {
+        "prefix_chars": 387,
+        "suffix": "    if not arr:\n        return None\n    sign = 1\n    for x in arr:\n        if x > 0:\n            s = 1\n        elif x < 0:\n            s = -1\n        else:\n            s = 0\n        sign *= s\n    return sign * sum(abs(x) for x in arr)\n"
+      },
+      "saved_code_passed": true
+    }
+  ],
+  "stop": "complete",
+  "summary": {
+    "attempted": 24,
+    "failed_to_complete": 0,
+    "seconds_all_attempts": 246.96,
+    "completed_pairs": 12,
+    "mcp_only": 0,
+    "plain_only": 0,
+    "paired_delta_pp": 0.0,
+    "exact_two_sided_p": 1,
+    "arms": {
+      "mcp": {
+        "passed": 12,
+        "seconds": 115.19,
+        "mcp_used": 0,
+        "steps": 37,
+        "input": 51866,
+        "output": 2590,
+        "cache_read": 108284,
+        "cache_write": 0,
+        "reasoning": 0
+      },
+      "plain": {
+        "passed": 12,
+        "seconds": 131.77,
+        "mcp_used": 0,
+        "steps": 37,
+        "input": 42555,
+        "output": 3183,
+        "cache_read": 89472,
+        "cache_write": 0,
+        "reasoning": 0
+      }
+    }
+  },
+  "elapsed_s": 360.56
+}

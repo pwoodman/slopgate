@@ -1,0 +1,46 @@
+{
+  "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+  "host": [
+    "Windows",
+    "11",
+    "AMD64",
+    16
+  ],
+  "files": 10000,
+  "catalogue": {
+    "default": {
+      "wire_bytes": 18223,
+      "tools": 20
+    },
+    "compact": {
+      "wire_bytes": 10935,
+      "tools": 10
+    },
+    "repair": {
+      "wire_bytes": 4700,
+      "tools": 6
+    }
+  },
+  "cold_impact_ms": 7129.06,
+  "warm_impact": {
+    "runs": 25,
+    "median_ms": 4.828,
+    "p95_ms": 5.184,
+    "max_ms": 5.3
+  },
+  "range": {
+    "runs": 25,
+    "median_ms": 0.391,
+    "p95_ms": 0.701,
+    "max_ms": 0.77
+  },
+  "partial_static_gate": {
+    "runs": 25,
+    "median_ms": 347.115,
+    "p95_ms": 474.176,
+    "max_ms": 739.94,
+    "status": "PASS"
+  },
+  "invalidated": true,
+  "idle_resident_mib": 62.46
+}

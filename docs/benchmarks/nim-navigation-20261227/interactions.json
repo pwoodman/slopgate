@@ -1,0 +1,343 @@
+{
+  "suite": "interactions",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "calibration_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "binary_sha256": "37bbddc0ff5fccf85850b78bef62edd3e54dea4f07c01bf256185adc1d36cce1",
+  "raw_sha256": "7910d22c50d71076dbad8cbb1fbfa965d4dcb9fd69d42739798e1e48e060a483",
+  "summary": {
+    "native": {
+      "passes": 4,
+      "attempts": 5,
+      "public_pass": 5,
+      "reserved_pass": 4,
+      "unchanged": 0,
+      "median_seconds": 11.7,
+      "sum_seconds": 64.88,
+      "turns": 26,
+      "input_tokens": 121994,
+      "cached_input_tokens": 47696,
+      "output_tokens": 3349,
+      "tool_calls": {
+        "read": 17,
+        "edit": 10
+      },
+      "automatic_calls": {},
+      "prefill_bytes": 0
+    },
+    "mcp": {
+      "passes": 2,
+      "attempts": 5,
+      "public_pass": 2,
+      "reserved_pass": 2,
+      "unchanged": 3,
+      "median_seconds": 24.94,
+      "sum_seconds": 141.96,
+      "turns": 26,
+      "input_tokens": 133654,
+      "cached_input_tokens": 30352,
+      "output_tokens": 3902,
+      "tool_calls": {
+        "read": 6,
+        "patch_lines": 10,
+        "apply_suggestion": 3,
+        "edit": 1
+      },
+      "automatic_calls": {},
+      "prefill_bytes": 0
+    }
+  },
+  "outcomes": {
+    "PASS/FAIL": 2,
+    "PASS/PASS": 2,
+    "FAIL/FAIL": 1
+  },
+  "cases": {
+    "ribbon_sink": {
+      "mcp": {
+        "status": "FAIL",
+        "seconds": 24.94,
+        "changed": false,
+        "stable": true,
+        "narrow": true,
+        "public": false,
+        "reserved": false,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "patch_lines",
+          "patch_lines",
+          "patch_lines"
+        ],
+        "automatic": [],
+        "input_tokens": 31006,
+        "output_tokens": 1075,
+        "cached_input_tokens": 8672,
+        "turns": 6,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "3320484f345fcba2fd472dc3cf2e4e5b4eeedb84c940f9162cbbc2b3e246f3ea"
+      },
+      "native": {
+        "status": "PASS",
+        "seconds": 19.47,
+        "changed": true,
+        "stable": true,
+        "narrow": true,
+        "public": true,
+        "reserved": true,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "read",
+          "read",
+          "edit",
+          "edit",
+          "read",
+          "read"
+        ],
+        "automatic": [],
+        "input_tokens": 35023,
+        "output_tokens": 1009,
+        "cached_input_tokens": 17344,
+        "turns": 7,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "d00fdb9936d56d070bd2142cdf3c2be5ffa8d595075eba90fb7a9d7cc0a5755a"
+      }
+    },
+    "claim_desk": {
+      "native": {
+        "status": "PASS",
+        "seconds": 11.7,
+        "changed": true,
+        "stable": true,
+        "narrow": true,
+        "public": true,
+        "reserved": true,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "read",
+          "read",
+          "edit",
+          "edit",
+          "edit"
+        ],
+        "automatic": [],
+        "input_tokens": 18393,
+        "output_tokens": 535,
+        "cached_input_tokens": 4336,
+        "turns": 4,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "b0ae3fa46cb70c1b61c9489e76f1bdb1b34aef61b69c91fbef37a80ece53256a"
+      },
+      "mcp": {
+        "status": "FAIL",
+        "seconds": 26.69,
+        "changed": false,
+        "stable": true,
+        "narrow": true,
+        "public": false,
+        "reserved": false,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "patch_lines",
+          "patch_lines",
+          "patch_lines"
+        ],
+        "automatic": [],
+        "input_tokens": 30052,
+        "output_tokens": 518,
+        "cached_input_tokens": 8672,
+        "turns": 6,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "e8a93d70dc1a33b80989633edbc556184d65f7ffb39ca08fda407dfe2bd34b83"
+      }
+    },
+    "dispatch_lane": {
+      "mcp": {
+        "status": "PASS",
+        "seconds": 18.23,
+        "changed": true,
+        "stable": true,
+        "narrow": true,
+        "public": true,
+        "reserved": true,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "apply_suggestion",
+          "apply_suggestion"
+        ],
+        "automatic": [],
+        "input_tokens": 18056,
+        "output_tokens": 338,
+        "cached_input_tokens": 4336,
+        "turns": 4,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "ac4a4c55942a413b614c24ddb80fa1abf828a087b93b232ad85b64e9d091b73b"
+      },
+      "native": {
+        "status": "PASS",
+        "seconds": 14.3,
+        "changed": true,
+        "stable": true,
+        "narrow": true,
+        "public": true,
+        "reserved": true,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "read",
+          "edit",
+          "edit",
+          "edit",
+          "read"
+        ],
+        "automatic": [],
+        "input_tokens": 32259,
+        "output_tokens": 621,
+        "cached_input_tokens": 17344,
+        "turns": 7,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "e75c815cbf8922397b9dffd50923d378463a47080f4f2bbd05a62d7814e493fd"
+      }
+    },
+    "pair_meter": {
+      "native": {
+        "status": "FAIL",
+        "seconds": 10.22,
+        "changed": true,
+        "stable": true,
+        "narrow": true,
+        "public": true,
+        "reserved": false,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "read",
+          "read",
+          "edit"
+        ],
+        "automatic": [],
+        "input_tokens": 18158,
+        "output_tokens": 624,
+        "cached_input_tokens": 4336,
+        "turns": 4,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "76653cbc7f7a49208e06efbe3d76522ec31fbe3d5f3c8b28ee22c86daeaf1aba"
+      },
+      "mcp": {
+        "status": "FAIL",
+        "seconds": 47.72,
+        "changed": false,
+        "stable": true,
+        "narrow": true,
+        "public": false,
+        "reserved": false,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "patch_lines",
+          "patch_lines",
+          "patch_lines",
+          "patch_lines"
+        ],
+        "automatic": [],
+        "input_tokens": 35124,
+        "output_tokens": 1365,
+        "cached_input_tokens": 4336,
+        "turns": 6,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "e84ba330010850337d02947b6261f74b16f544cc8dc1c4f432b4edb1f43a6cdf"
+      }
+    },
+    "roster": {
+      "mcp": {
+        "status": "PASS",
+        "seconds": 24.38,
+        "changed": true,
+        "stable": true,
+        "narrow": true,
+        "public": true,
+        "reserved": true,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "read",
+          "edit",
+          "apply_suggestion"
+        ],
+        "automatic": [],
+        "input_tokens": 19416,
+        "output_tokens": 606,
+        "cached_input_tokens": 4336,
+        "turns": 4,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "1a391c810d8be9ffb8b592c1c45eb2c1b4a5dd3a70475ff2a282b0a13206681c"
+      },
+      "native": {
+        "status": "PASS",
+        "seconds": 9.19,
+        "changed": true,
+        "stable": true,
+        "narrow": true,
+        "public": true,
+        "reserved": true,
+        "test_counts": [
+          3,
+          12
+        ],
+        "tools": [
+          "read",
+          "read",
+          "read",
+          "edit"
+        ],
+        "automatic": [],
+        "input_tokens": 18161,
+        "output_tokens": 560,
+        "cached_input_tokens": 4336,
+        "turns": 4,
+        "finish": null,
+        "prefill_bytes": 0,
+        "source_sha256": "b0b171bb881aa4fc82f9aca69c8d05818558d134b05fdc04fa546e3d5e6edad7"
+      }
+    }
+  }
+}

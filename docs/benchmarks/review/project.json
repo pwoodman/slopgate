@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "0338ba125f550bd4e42b7b4e8a19be8f42aa4a4fdce149ac68e61fb70177b71e",
+  "checks": {
+    "reviews": "PASS",
+    "contracts": "PASS",
+    "dependencies": "PASS",
+    "layout": "PASS",
+    "recovery": "PASS"
+  }
+}

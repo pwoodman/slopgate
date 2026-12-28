@@ -1,0 +1,113 @@
+# Rule catalog
+
+Every rule has a positive fixture, a negative fixture, and a preexisting fixture in `rules::tests::positive_negative_and_legacy_fixtures`. Blocking rules whose id is divisible by 5 are the held-out precision set in `rules::tests::held_out_blocking_precision_is_at_least_95_percent`.
+
+| id | slug | class | blocking | test |
+| --- | --- | --- | --- | --- |
+| 1 | unfinished_stubs | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 2 | fake_responses | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 3 | production_mocks | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 4 | missing_requirements | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 5 | incorrect_conditions | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 6 | missing_edge_cases | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 7 | null_handling | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 8 | off_by_one | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 9 | date_currency | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 10 | disconnected_features | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 11 | missing_behavioral_tests | V | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 12 | tautologies | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 13 | always_pass | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 14 | deleted_tests | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 15 | weakened_assertions | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 16 | disabled_tests | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 17 | excessive_mocking | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 18 | happy_path_only | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 19 | flaky_tests | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 20 | false_test_claims | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 21 | overengineering | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 22 | underengineering | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 23 | duplication | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 24 | god_classes | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 25 | cycles | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 26 | boundary_violations | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 27 | unnecessary_layers | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 28 | tight_coupling | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 29 | dead_code | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 30 | naming_drift | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 31 | inert_buttons | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 32 | broken_routes | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 33 | broken_forms | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 34 | missing_states | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 35 | stale_state | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 36 | async_races | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 37 | responsive_breakage | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 38 | accessibility | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 39 | workflow_regression | V | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 40 | confusing_ux | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 41 | secrets | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 42 | injection | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 43 | missing_authentication | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 44 | missing_authorization | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 45 | tenant_leakage | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 46 | xss | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 47 | unsafe_configuration | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 48 | disabled_tls | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 49 | traversal_ssrf | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 50 | sensitive_output | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 51 | hallucinated_apis | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 52 | schema_mismatch | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 53 | status_codes | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 54 | input_validation | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 55 | middleware_order | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 56 | missing_error_headers | V | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 57 | soap_faults | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 58 | breaking_contracts | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 59 | pagination | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 60 | idempotency | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 61 | destructive_sql | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 62 | transactions | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 63 | unsafe_migrations | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 64 | n_plus_one | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 65 | indexes | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 66 | unbounded_queries | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 67 | generated_drift | V | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 68 | join_cardinality | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 69 | cache_invalidation | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 70 | lost_updates | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 71 | swallowed_errors | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 72 | false_success | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 73 | timeouts | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 74 | infinite_retries | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 75 | retry_storms | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 76 | races | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 77 | deadlocks | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 78 | resource_leaks | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 79 | shutdown | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 80 | recovery | V | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 81 | blocking_async | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 82 | repeated_network | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 83 | nested_loops | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 84 | memory_growth | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 85 | rerenders | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 86 | bundle_size | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 87 | excess_io | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 88 | stampedes | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 89 | unbounded_concurrency | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 90 | regressions | V | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 91 | unneeded_dependencies | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 92 | invalid_packages | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 93 | deployment_failure | V | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 94 | disabled_checks | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 95 | unrelated_overwrites | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 96 | incomplete_refactors | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 97 | repair_loops | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 98 | token_waste | A | no | rules::tests::positive_negative_and_legacy_fixtures |
+| 99 | documentation_drift | V | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 100 | false_completion | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+| 102 | broad_sqlite_conflict | D | yes | rules::tests::positive_negative_and_legacy_fixtures |
+
+ID 101 is reserved for the engine's unchanged-scope check.
+
+Rule 13 flags common constant-only assertions, including arithmetic on two literal operands. A test that reads an unrelated variable can evade this heuristic. Replaying tests against known-broken implementations provides independent evidence.
+
+Rule 102 checks changed Python or SQL files that declare a table with a unique key and NOT NULL or CHECK constraints. It looks for INSERT OR IGNORE into that table or a simple suppressed IntegrityError following the insert. Use a targeted conflict clause for duplicate handling. This is a text heuristic. It can miss dynamically generated SQL, quoted table names or separate schema files, and it may flag intentional broad suppression.

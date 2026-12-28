@@ -1,0 +1,14 @@
+[
+  {
+    "inspect_bytes": 531,
+    "version_bytes": 457,
+    "version_ms": 35.8,
+    "binary_sha256": "aad51c96ccc6969589cb5d69a611b8a9b72fe20c97799f231c597e5a87ffd1b0"
+  },
+  {
+    "inspect_bytes": 519,
+    "version_bytes": 441,
+    "version_ms": 28.9,
+    "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7"
+  }
+]

@@ -1,0 +1,5558 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "model": "local/qwen4-35b-a3b",
+  "endpoint": "http://127.0.0.1:8000/v1",
+  "client": "1.19.6",
+  "runner_sha256": "08ac9a5a561ba0bd580cc71b064397c4c0cf79351ffdfae8314a119a9fdeecdd",
+  "live": true,
+  "mcp_only": true,
+  "exposed": [
+    "inspect",
+    "patch_exact"
+  ],
+  "plan": [
+    [
+      "HumanEval/23",
+      "mcp"
+    ],
+    [
+      "HumanEval/23",
+      "plain"
+    ],
+    [
+      "HumanEval/159",
+      "plain"
+    ],
+    [
+      "HumanEval/159",
+      "mcp"
+    ],
+    [
+      "HumanEval/66",
+      "mcp"
+    ],
+    [
+      "HumanEval/66",
+      "plain"
+    ],
+    [
+      "HumanEval/76",
+      "mcp"
+    ],
+    [
+      "HumanEval/76",
+      "plain"
+    ],
+    [
+      "HumanEval/4",
+      "plain"
+    ],
+    [
+      "HumanEval/4",
+      "mcp"
+    ],
+    [
+      "HumanEval/16",
+      "mcp"
+    ],
+    [
+      "HumanEval/16",
+      "plain"
+    ],
+    [
+      "HumanEval/14",
+      "mcp"
+    ],
+    [
+      "HumanEval/14",
+      "plain"
+    ],
+    [
+      "HumanEval/122",
+      "mcp"
+    ],
+    [
+      "HumanEval/122",
+      "plain"
+    ],
+    [
+      "HumanEval/62",
+      "plain"
+    ],
+    [
+      "HumanEval/62",
+      "mcp"
+    ],
+    [
+      "HumanEval/106",
+      "mcp"
+    ],
+    [
+      "HumanEval/106",
+      "plain"
+    ],
+    [
+      "HumanEval/146",
+      "mcp"
+    ],
+    [
+      "HumanEval/146",
+      "plain"
+    ],
+    [
+      "HumanEval/128",
+      "mcp"
+    ],
+    [
+      "HumanEval/128",
+      "plain"
+    ]
+  ],
+  "controls": 12,
+  "rows": [
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 9.02,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 325,
+      "model_steps": 3,
+      "tokens": {
+        "input": 2852,
+        "output": 234,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 5686
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 227,
+          "timestamp": 1797632975499,
+          "time": {
+            "start": 1797632975492,
+            "end": 1797632975497
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 98,
+          "timestamp": 1797632978186,
+          "time": {
+            "start": 1797632978178,
+            "end": 1797632978184
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "5c2f053d94a2d552f553d678541c7b074fb8f97f14d3b9dced2204311781a67a",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/23",
+      "saved_edit": {
+        "prefix_chars": 133,
+        "suffix": "    return len(string)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 334,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3453,
+        "output": 156,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 6949
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 308,
+          "timestamp": 1797632986353,
+          "time": {
+            "start": 1797632986335,
+            "end": 1797632986349
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797632988767,
+          "time": {
+            "start": 1797632988753,
+            "end": 1797632988765
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "5c2f053d94a2d552f553d678541c7b074fb8f97f14d3b9dced2204311781a67a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/23",
+      "saved_edit": {
+        "prefix_chars": 133,
+        "suffix": "    return len(string)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.01,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1273,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3778,
+        "output": 160,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7278
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 1247,
+          "timestamp": 1797632997108,
+          "time": {
+            "start": 1797632997075,
+            "end": 1797632997094
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633000294,
+          "time": {
+            "start": 1797633000282,
+            "end": 1797633000292
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "52168fde81be04ba933c60a5dba04e0d7a7871e55c906ab970b427b56a42ddd8",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/159",
+      "saved_edit": {
+        "prefix_chars": 987,
+        "suffix": "    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 31.55,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 3408,
+      "model_steps": 11,
+      "tokens": {
+        "input": 5169,
+        "output": 2276,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 48712
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1082,
+          "timestamp": 1797633008412,
+          "time": {
+            "start": 1797633008404,
+            "end": 1797633008409
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633013757,
+          "time": {
+            "start": 1797633013752,
+            "end": 1797633013755
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633018469,
+          "time": {
+            "start": 1797633018464,
+            "end": 1797633018467
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633021798,
+          "time": {
+            "start": 1797633021795,
+            "end": 1797633021797
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 81,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633024771,
+          "time": {
+            "start": 1797633024768,
+            "end": 1797633024770
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1082,
+          "timestamp": 1797633025225,
+          "time": {
+            "start": 1797633025220,
+            "end": 1797633025223
+          }
+        },
+        {
+          "error_class": "hash",
+          "error_bytes": 979,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633027418,
+          "time": {
+            "start": 1797633027410,
+            "end": 1797633027416
+          }
+        },
+        {
+          "error_class": "hash",
+          "error_bytes": 979,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633029853,
+          "time": {
+            "start": 1797633029847,
+            "end": 1797633029852
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 98,
+          "timestamp": 1797633032111,
+          "time": {
+            "start": 1797633032105,
+            "end": 1797633032110
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 1146,
+          "timestamp": 1797633032844,
+          "time": {
+            "start": 1797633032841,
+            "end": 1797633032843
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "39bec6bbf9c26da75728d810b32a9498df82edc66e5d1e54d350c3ee001610d8",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/159",
+      "saved_edit": {
+        "prefix_chars": 967,
+        "suffix": "\"\"\"\n    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 23.03,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 556,
+      "model_steps": 9,
+      "tokens": {
+        "input": 3619,
+        "output": 1659,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 30539
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 458,
+          "timestamp": 1797633040994,
+          "time": {
+            "start": 1797633040979,
+            "end": 1797633040992
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633044450,
+          "time": {
+            "start": 1797633044445,
+            "end": 1797633044449
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633047299,
+          "time": {
+            "start": 1797633047295,
+            "end": 1797633047298
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633049167,
+          "time": {
+            "start": 1797633049163,
+            "end": 1797633049165
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633050958,
+          "time": {
+            "start": 1797633050954,
+            "end": 1797633050956
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 81,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633052674,
+          "time": {
+            "start": 1797633052671,
+            "end": 1797633052673
+          }
+        },
+        {
+          "error_class": "hash",
+          "error_bytes": 706,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633053815,
+          "time": {
+            "start": 1797633053808,
+            "end": 1797633053814
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 98,
+          "timestamp": 1797633056093,
+          "time": {
+            "start": 1797633056086,
+            "end": 1797633056092
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "135cb5fc9c1756ccae382a98bf8bebcce4476d286d3ed808536b73b0cbae7891",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/66",
+      "saved_edit": {
+        "prefix_chars": 363,
+        "suffix": "    return sum(ord(c) for c in s if c.isupper())\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.52,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 585,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3544,
+        "output": 374,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7256
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 559,
+          "timestamp": 1797633065677,
+          "time": {
+            "start": 1797633065657,
+            "end": 1797633065674
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633069870,
+          "time": {
+            "start": 1797633069860,
+            "end": 1797633069869
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "135cb5fc9c1756ccae382a98bf8bebcce4476d286d3ed808536b73b0cbae7891",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/66",
+      "saved_edit": {
+        "prefix_chars": 363,
+        "suffix": "    return sum(ord(c) for c in s if c.isupper())\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 120.24,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ]
+      ],
+      "tool_output_bytes": 1042,
+      "model_steps": 51,
+      "tokens": {
+        "input": 4662,
+        "output": 16193,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 571474
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 521,
+          "timestamp": 1797633077510,
+          "time": {
+            "start": 1797633077502,
+            "end": 1797633077508
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633080936,
+          "time": {
+            "start": 1797633080930,
+            "end": 1797633080934
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633083122,
+          "time": {
+            "start": 1797633083118,
+            "end": 1797633083120
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633085195,
+          "time": {
+            "start": 1797633085192,
+            "end": 1797633085194
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633087427,
+          "time": {
+            "start": 1797633087419,
+            "end": 1797633087426
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633089730,
+          "time": {
+            "start": 1797633089720,
+            "end": 1797633089729
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633091904,
+          "time": {
+            "start": 1797633091900,
+            "end": 1797633091902
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633094180,
+          "time": {
+            "start": 1797633094171,
+            "end": 1797633094179
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633096519,
+          "time": {
+            "start": 1797633096508,
+            "end": 1797633096517
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633098898,
+          "time": {
+            "start": 1797633098888,
+            "end": 1797633098896
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633101178,
+          "time": {
+            "start": 1797633101168,
+            "end": 1797633101177
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633103570,
+          "time": {
+            "start": 1797633103553,
+            "end": 1797633103568
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 76,
+          "tool": "sg_inspect",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633104033,
+          "time": {
+            "start": 1797633104029,
+            "end": 1797633104031
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 521,
+          "timestamp": 1797633104517,
+          "time": {
+            "start": 1797633104513,
+            "end": 1797633104515
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633107762,
+          "time": {
+            "start": 1797633107752,
+            "end": 1797633107760
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633109949,
+          "time": {
+            "start": 1797633109938,
+            "end": 1797633109947
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633112182,
+          "time": {
+            "start": 1797633112172,
+            "end": 1797633112180
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633114411,
+          "time": {
+            "start": 1797633114402,
+            "end": 1797633114410
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633116668,
+          "time": {
+            "start": 1797633116657,
+            "end": 1797633116667
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633119040,
+          "time": {
+            "start": 1797633119030,
+            "end": 1797633119038
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633121251,
+          "time": {
+            "start": 1797633121242,
+            "end": 1797633121250
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633123586,
+          "time": {
+            "start": 1797633123575,
+            "end": 1797633123585
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633125880,
+          "time": {
+            "start": 1797633125870,
+            "end": 1797633125878
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633128094,
+          "time": {
+            "start": 1797633128084,
+            "end": 1797633128093
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633130300,
+          "time": {
+            "start": 1797633130291,
+            "end": 1797633130299
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633132538,
+          "time": {
+            "start": 1797633132528,
+            "end": 1797633132536
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633135660,
+          "time": {
+            "start": 1797633135275,
+            "end": 1797633135651
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633138942,
+          "time": {
+            "start": 1797633138931,
+            "end": 1797633138940
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633141589,
+          "time": {
+            "start": 1797633141577,
+            "end": 1797633141588
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633143971,
+          "time": {
+            "start": 1797633143962,
+            "end": 1797633143970
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633146213,
+          "time": {
+            "start": 1797633146203,
+            "end": 1797633146212
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633148498,
+          "time": {
+            "start": 1797633148482,
+            "end": 1797633148490
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633150793,
+          "time": {
+            "start": 1797633150784,
+            "end": 1797633150792
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633153124,
+          "time": {
+            "start": 1797633153116,
+            "end": 1797633153123
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633155428,
+          "time": {
+            "start": 1797633155419,
+            "end": 1797633155427
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633157630,
+          "time": {
+            "start": 1797633157621,
+            "end": 1797633157628
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633159798,
+          "time": {
+            "start": 1797633159789,
+            "end": 1797633159797
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633162008,
+          "time": {
+            "start": 1797633161997,
+            "end": 1797633162006
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633164277,
+          "time": {
+            "start": 1797633164267,
+            "end": 1797633164276
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633166611,
+          "time": {
+            "start": 1797633166600,
+            "end": 1797633166609
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633168940,
+          "time": {
+            "start": 1797633168930,
+            "end": 1797633168939
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633171243,
+          "time": {
+            "start": 1797633171233,
+            "end": 1797633171241
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633173555,
+          "time": {
+            "start": 1797633173546,
+            "end": 1797633173554
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633175873,
+          "time": {
+            "start": 1797633175863,
+            "end": 1797633175871
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633178166,
+          "time": {
+            "start": 1797633178157,
+            "end": 1797633178165
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633180396,
+          "time": {
+            "start": 1797633180386,
+            "end": 1797633180395
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633182629,
+          "time": {
+            "start": 1797633182620,
+            "end": 1797633182628
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633184942,
+          "time": {
+            "start": 1797633184933,
+            "end": 1797633184941
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633187226,
+          "time": {
+            "start": 1797633187217,
+            "end": 1797633187225
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633189465,
+          "time": {
+            "start": 1797633189455,
+            "end": 1797633189463
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633191688,
+          "time": {
+            "start": 1797633191679,
+            "end": 1797633191687
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4d99f80a460939bc03631f3a652d9af5d5a09da2fd8fab20205c9682f766a361",
+      "used_mcp": true,
+      "passed": false,
+      "task": "HumanEval/76",
+      "saved_edit": {
+        "prefix_chars": 426,
+        "suffix": ""
+      },
+      "saved_code_passed": false
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.55,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3561,
+        "output": 189,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7088
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797633200537,
+          "time": {
+            "start": 1797633200522,
+            "end": 1797633200534
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633204223,
+          "time": {
+            "start": 1797633204212,
+            "end": 1797633204222
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "7c811820d8209bb8779001bbf33490defae9908a63b816c6f216fb6b55c33212",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/76",
+      "saved_edit": {
+        "prefix_chars": 426,
+        "suffix": "    if n <= 1:\n        return x == 1\n    while x % n == 0:\n        x //= n\n    return x == 1\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 12.02,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 644,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3534,
+        "output": 219,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7089
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 618,
+          "timestamp": 1797633212851,
+          "time": {
+            "start": 1797633212814,
+            "end": 1797633212837
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633216961,
+          "time": {
+            "start": 1797633216950,
+            "end": 1797633216959
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "0c623b01f0e11938b37599e3a5a9e13d38d5e192a9e6a59ebd4fe6bc3c253946",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/4",
+      "saved_edit": {
+        "prefix_chars": 430,
+        "suffix": "    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 12.51,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 623,
+      "model_steps": 4,
+      "tokens": {
+        "input": 2952,
+        "output": 431,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 9099
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 525,
+          "timestamp": 1797633225311,
+          "time": {
+            "start": 1797633225296,
+            "end": 1797633225309
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 81,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633229259,
+          "time": {
+            "start": 1797633229255,
+            "end": 1797633229258
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 98,
+          "timestamp": 1797633230970,
+          "time": {
+            "start": 1797633230963,
+            "end": 1797633230969
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "0c623b01f0e11938b37599e3a5a9e13d38d5e192a9e6a59ebd4fe6bc3c253946",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/4",
+      "saved_edit": {
+        "prefix_chars": 430,
+        "suffix": "    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 13.03,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 454,
+      "model_steps": 5,
+      "tokens": {
+        "input": 3116,
+        "output": 503,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 12413
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 356,
+          "timestamp": 1797633238703,
+          "time": {
+            "start": 1797633238675,
+            "end": 1797633238687
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 81,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633241456,
+          "time": {
+            "start": 1797633241452,
+            "end": 1797633241455
+          }
+        },
+        {
+          "error_class": "hash",
+          "error_bytes": 587,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633242836,
+          "time": {
+            "start": 1797633242827,
+            "end": 1797633242833
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 98,
+          "timestamp": 1797633245160,
+          "time": {
+            "start": 1797633245153,
+            "end": 1797633245159
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "b7f05bf0a6d10e8bb702baef920fb45bb68c347544c4e99502840e5fff06e93f",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/16",
+      "saved_edit": {
+        "prefix_chars": 262,
+        "suffix": "    return len(set(string.lower()))\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 463,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3479,
+        "output": 164,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 6983
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 437,
+          "timestamp": 1797633253644,
+          "time": {
+            "start": 1797633253628,
+            "end": 1797633253640
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633256267,
+          "time": {
+            "start": 1797633256257,
+            "end": 1797633256266
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "b7f05bf0a6d10e8bb702baef920fb45bb68c347544c4e99502840e5fff06e93f",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/16",
+      "saved_edit": {
+        "prefix_chars": 262,
+        "suffix": "    return len(set(string.lower()))\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.02,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 402,
+      "model_steps": 4,
+      "tokens": {
+        "input": 2888,
+        "output": 459,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 8942
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 304,
+          "timestamp": 1797633264192,
+          "time": {
+            "start": 1797633264167,
+            "end": 1797633264179
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 81,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633266813,
+          "time": {
+            "start": 1797633266809,
+            "end": 1797633266812
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 98,
+          "timestamp": 1797633268840,
+          "time": {
+            "start": 1797633268832,
+            "end": 1797633268838
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/14",
+      "saved_edit": {
+        "prefix_chars": 210,
+        "suffix": "    return [string[:i] for i in range(1, len(string) + 1)]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 408,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3460,
+        "output": 216,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7010
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 382,
+          "timestamp": 1797633276956,
+          "time": {
+            "start": 1797633276919,
+            "end": 1797633276942
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633279983,
+          "time": {
+            "start": 1797633279973,
+            "end": 1797633279982
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/14",
+      "saved_edit": {
+        "prefix_chars": 210,
+        "suffix": "    return [string[:i] for i in range(1, len(string) + 1)]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 13.53,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 575,
+      "model_steps": 5,
+      "tokens": {
+        "input": 3259,
+        "output": 616,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 13002
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 477,
+          "timestamp": 1797633287858,
+          "time": {
+            "start": 1797633287851,
+            "end": 1797633287856
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 81,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633291167,
+          "time": {
+            "start": 1797633291162,
+            "end": 1797633291166
+          }
+        },
+        {
+          "error_class": "hash",
+          "error_bytes": 714,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633292647,
+          "time": {
+            "start": 1797633292640,
+            "end": 1797633292645
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_patch_exact",
+          "status": "completed",
+          "output_bytes": 98,
+          "timestamp": 1797633295131,
+          "time": {
+            "start": 1797633295123,
+            "end": 1797633295129
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "13301e417be11e1acd641d1fc5f480ea230dbc4e5f94859a46b6ed82aa15c28a",
+      "used_mcp": true,
+      "passed": true,
+      "task": "HumanEval/122",
+      "saved_edit": {
+        "prefix_chars": 382,
+        "suffix": "    return sum(x for x in arr[:k] if -99 <= x <= 99)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 11.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 608,
+      "model_steps": 4,
+      "tokens": {
+        "input": 3601,
+        "output": 280,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 10933
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 582,
+          "timestamp": 1797633303150,
+          "time": {
+            "start": 1797633303135,
+            "end": 1797633303147
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 96,
+          "tool": "edit",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633305721,
+          "time": {
+            "start": 1797633305713,
+            "end": 1797633305719
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633306999,
+          "time": {
+            "start": 1797633306987,
+            "end": 1797633306997
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "13301e417be11e1acd641d1fc5f480ea230dbc4e5f94859a46b6ed82aa15c28a",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/122",
+      "saved_edit": {
+        "prefix_chars": 382,
+        "suffix": "    return sum(x for x in arr[:k] if -99 <= x <= 99)\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 10.55,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 496,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3528,
+        "output": 187,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7053
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 470,
+          "timestamp": 1797633315693,
+          "time": {
+            "start": 1797633315659,
+            "end": 1797633315680
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633318279,
+          "time": {
+            "start": 1797633318268,
+            "end": 1797633318278
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "f47aa831c6f86379c0cd9b4d808c6e57b47e6b36d00e7e833abaff0947927a03",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/62",
+      "saved_edit": {
+        "prefix_chars": 286,
+        "suffix": "    return [i * xs[i] for i in range(1, len(xs))]\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 120.27,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ]
+      ],
+      "tool_output_bytes": 381,
+      "model_steps": 56,
+      "tokens": {
+        "input": 5127,
+        "output": 16276,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 630792
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 381,
+          "timestamp": 1797633326213,
+          "time": {
+            "start": 1797633326205,
+            "end": 1797633326211
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633328972,
+          "time": {
+            "start": 1797633328968,
+            "end": 1797633328971
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633331890,
+          "time": {
+            "start": 1797633331886,
+            "end": 1797633331888
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633334869,
+          "time": {
+            "start": 1797633334860,
+            "end": 1797633334868
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633336987,
+          "time": {
+            "start": 1797633336983,
+            "end": 1797633336986
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633339009,
+          "time": {
+            "start": 1797633339000,
+            "end": 1797633339007
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633341120,
+          "time": {
+            "start": 1797633341111,
+            "end": 1797633341119
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633343094,
+          "time": {
+            "start": 1797633343090,
+            "end": 1797633343093
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633345076,
+          "time": {
+            "start": 1797633345068,
+            "end": 1797633345075
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633347111,
+          "time": {
+            "start": 1797633347102,
+            "end": 1797633347110
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633349149,
+          "time": {
+            "start": 1797633349140,
+            "end": 1797633349148
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633351193,
+          "time": {
+            "start": 1797633351184,
+            "end": 1797633351192
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633353110,
+          "time": {
+            "start": 1797633353102,
+            "end": 1797633353109
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633355152,
+          "time": {
+            "start": 1797633355143,
+            "end": 1797633355150
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633357120,
+          "time": {
+            "start": 1797633357111,
+            "end": 1797633357118
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633359003,
+          "time": {
+            "start": 1797633358994,
+            "end": 1797633359001
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633360918,
+          "time": {
+            "start": 1797633360909,
+            "end": 1797633360917
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633362875,
+          "time": {
+            "start": 1797633362866,
+            "end": 1797633362873
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633364801,
+          "time": {
+            "start": 1797633364792,
+            "end": 1797633364800
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633366701,
+          "time": {
+            "start": 1797633366692,
+            "end": 1797633366700
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633368742,
+          "time": {
+            "start": 1797633368733,
+            "end": 1797633368741
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633370665,
+          "time": {
+            "start": 1797633370656,
+            "end": 1797633370664
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633372640,
+          "time": {
+            "start": 1797633372631,
+            "end": 1797633372639
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633374608,
+          "time": {
+            "start": 1797633374600,
+            "end": 1797633374607
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633376556,
+          "time": {
+            "start": 1797633376546,
+            "end": 1797633376555
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633378619,
+          "time": {
+            "start": 1797633378610,
+            "end": 1797633378617
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633380487,
+          "time": {
+            "start": 1797633380479,
+            "end": 1797633380486
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633383311,
+          "time": {
+            "start": 1797633382896,
+            "end": 1797633382908
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633385852,
+          "time": {
+            "start": 1797633385839,
+            "end": 1797633385850
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633388150,
+          "time": {
+            "start": 1797633388140,
+            "end": 1797633388148
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633390239,
+          "time": {
+            "start": 1797633390231,
+            "end": 1797633390238
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633392165,
+          "time": {
+            "start": 1797633392157,
+            "end": 1797633392164
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633394158,
+          "time": {
+            "start": 1797633394149,
+            "end": 1797633394157
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633396122,
+          "time": {
+            "start": 1797633396112,
+            "end": 1797633396120
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633398177,
+          "time": {
+            "start": 1797633398166,
+            "end": 1797633398175
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633400287,
+          "time": {
+            "start": 1797633400278,
+            "end": 1797633400285
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633402452,
+          "time": {
+            "start": 1797633402443,
+            "end": 1797633402451
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633404550,
+          "time": {
+            "start": 1797633404542,
+            "end": 1797633404549
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633406620,
+          "time": {
+            "start": 1797633406611,
+            "end": 1797633406619
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633408594,
+          "time": {
+            "start": 1797633408585,
+            "end": 1797633408593
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633410586,
+          "time": {
+            "start": 1797633410577,
+            "end": 1797633410584
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633412691,
+          "time": {
+            "start": 1797633412682,
+            "end": 1797633412690
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633414612,
+          "time": {
+            "start": 1797633414603,
+            "end": 1797633414610
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633416558,
+          "time": {
+            "start": 1797633416549,
+            "end": 1797633416556
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633418610,
+          "time": {
+            "start": 1797633418602,
+            "end": 1797633418609
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633420543,
+          "time": {
+            "start": 1797633420534,
+            "end": 1797633420541
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633422625,
+          "time": {
+            "start": 1797633422615,
+            "end": 1797633422623
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633424532,
+          "time": {
+            "start": 1797633424523,
+            "end": 1797633424531
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633426568,
+          "time": {
+            "start": 1797633426559,
+            "end": 1797633426566
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633428478,
+          "time": {
+            "start": 1797633428470,
+            "end": 1797633428477
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633430570,
+          "time": {
+            "start": 1797633430561,
+            "end": 1797633430568
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633432662,
+          "time": {
+            "start": 1797633432652,
+            "end": 1797633432660
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633434628,
+          "time": {
+            "start": 1797633434619,
+            "end": 1797633434627
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633436704,
+          "time": {
+            "start": 1797633436695,
+            "end": 1797633436703
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633438683,
+          "time": {
+            "start": 1797633438672,
+            "end": 1797633438682
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633440798,
+          "time": {
+            "start": 1797633440790,
+            "end": 1797633440797
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "2ed91ee79d7a7ff2cac9f9699c62f64df5f2e38d86c9bcac80d028bb32933331",
+      "used_mcp": true,
+      "passed": false,
+      "task": "HumanEval/62",
+      "saved_edit": {
+        "prefix_chars": 286,
+        "suffix": ""
+      },
+      "saved_code_passed": false
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 120.22,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ]
+      ],
+      "tool_output_bytes": 1315,
+      "model_steps": 45,
+      "tokens": {
+        "input": 4528,
+        "output": 15941,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 498664
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 495,
+          "timestamp": 1797633448584,
+          "time": {
+            "start": 1797633448568,
+            "end": 1797633448580
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 820,
+          "timestamp": 1797633450435,
+          "time": {
+            "start": 1797633450430,
+            "end": 1797633450433
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633455604,
+          "time": {
+            "start": 1797633455599,
+            "end": 1797633455603
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633458742,
+          "time": {
+            "start": 1797633458738,
+            "end": 1797633458740
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633461846,
+          "time": {
+            "start": 1797633461837,
+            "end": 1797633461845
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633464821,
+          "time": {
+            "start": 1797633464817,
+            "end": 1797633464819
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633467591,
+          "time": {
+            "start": 1797633467581,
+            "end": 1797633467589
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633470252,
+          "time": {
+            "start": 1797633470243,
+            "end": 1797633470251
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633472768,
+          "time": {
+            "start": 1797633472758,
+            "end": 1797633472766
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633475408,
+          "time": {
+            "start": 1797633475399,
+            "end": 1797633475407
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633477876,
+          "time": {
+            "start": 1797633477867,
+            "end": 1797633477874
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633480263,
+          "time": {
+            "start": 1797633480253,
+            "end": 1797633480261
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633482749,
+          "time": {
+            "start": 1797633482740,
+            "end": 1797633482748
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633485268,
+          "time": {
+            "start": 1797633485258,
+            "end": 1797633485266
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633487658,
+          "time": {
+            "start": 1797633487650,
+            "end": 1797633487657
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633489974,
+          "time": {
+            "start": 1797633489966,
+            "end": 1797633489973
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633492427,
+          "time": {
+            "start": 1797633492417,
+            "end": 1797633492426
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633494947,
+          "time": {
+            "start": 1797633494937,
+            "end": 1797633494946
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633497487,
+          "time": {
+            "start": 1797633497478,
+            "end": 1797633497486
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633499899,
+          "time": {
+            "start": 1797633499890,
+            "end": 1797633499898
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633502358,
+          "time": {
+            "start": 1797633502349,
+            "end": 1797633502357
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633504930,
+          "time": {
+            "start": 1797633504916,
+            "end": 1797633504928
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633507611,
+          "time": {
+            "start": 1797633507592,
+            "end": 1797633507604
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633510751,
+          "time": {
+            "start": 1797633510738,
+            "end": 1797633510749
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633513519,
+          "time": {
+            "start": 1797633513510,
+            "end": 1797633513517
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633515927,
+          "time": {
+            "start": 1797633515917,
+            "end": 1797633515926
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633518339,
+          "time": {
+            "start": 1797633518329,
+            "end": 1797633518338
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633520750,
+          "time": {
+            "start": 1797633520741,
+            "end": 1797633520749
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633523282,
+          "time": {
+            "start": 1797633523273,
+            "end": 1797633523281
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633525721,
+          "time": {
+            "start": 1797633525711,
+            "end": 1797633525720
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633528092,
+          "time": {
+            "start": 1797633528083,
+            "end": 1797633528091
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633530619,
+          "time": {
+            "start": 1797633530609,
+            "end": 1797633530617
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633533023,
+          "time": {
+            "start": 1797633533015,
+            "end": 1797633533022
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633535437,
+          "time": {
+            "start": 1797633535428,
+            "end": 1797633535436
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633537945,
+          "time": {
+            "start": 1797633537935,
+            "end": 1797633537944
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633540422,
+          "time": {
+            "start": 1797633540412,
+            "end": 1797633540421
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633542869,
+          "time": {
+            "start": 1797633542860,
+            "end": 1797633542868
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633545226,
+          "time": {
+            "start": 1797633545218,
+            "end": 1797633545225
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633547716,
+          "time": {
+            "start": 1797633547708,
+            "end": 1797633547715
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633550068,
+          "time": {
+            "start": 1797633550058,
+            "end": 1797633550066
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633552444,
+          "time": {
+            "start": 1797633552434,
+            "end": 1797633552443
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633555001,
+          "time": {
+            "start": 1797633554990,
+            "end": 1797633555000
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633557564,
+          "time": {
+            "start": 1797633557554,
+            "end": 1797633557563
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633559961,
+          "time": {
+            "start": 1797633559951,
+            "end": 1797633559959
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633562516,
+          "time": {
+            "start": 1797633562507,
+            "end": 1797633562515
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "f9dee5694b9f6e2c5f39785ca58d27c74624ba052d3010d58eececbe949ce19d",
+      "used_mcp": true,
+      "passed": false,
+      "task": "HumanEval/106",
+      "saved_edit": {
+        "prefix_chars": 400,
+        "suffix": ""
+      },
+      "saved_code_passed": false
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 20.53,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 606,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3540,
+        "output": 838,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7716
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 580,
+          "timestamp": 1797633571393,
+          "time": {
+            "start": 1797633571354,
+            "end": 1797633571378
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633583797,
+          "time": {
+            "start": 1797633583787,
+            "end": 1797633583796
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "fc66ac9c2e1f5ad5d6702fed5a230f6f9468b13d3e7571a31b5009b0b3a6914f",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/106",
+      "saved_edit": {
+        "prefix_chars": 400,
+        "suffix": "    result = []\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            fact = 1\n            for j in range(1, i + 1):\n                fact *= j\n            result.append(fact)\n        else:\n            result.append(i * (i + 1) // 2)\n    return result\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 120.2,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ]
+      ],
+      "tool_output_bytes": 1267,
+      "model_steps": 47,
+      "tokens": {
+        "input": 4639,
+        "output": 15635,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 516726
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 454,
+          "timestamp": 1797633591935,
+          "time": {
+            "start": 1797633591918,
+            "end": 1797633591933
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 813,
+          "timestamp": 1797633593632,
+          "time": {
+            "start": 1797633593627,
+            "end": 1797633593631
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633598091,
+          "time": {
+            "start": 1797633598087,
+            "end": 1797633598090
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633600769,
+          "time": {
+            "start": 1797633600765,
+            "end": 1797633600767
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633603487,
+          "time": {
+            "start": 1797633603477,
+            "end": 1797633603485
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633606022,
+          "time": {
+            "start": 1797633606019,
+            "end": 1797633606021
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633608482,
+          "time": {
+            "start": 1797633608473,
+            "end": 1797633608481
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633610926,
+          "time": {
+            "start": 1797633610917,
+            "end": 1797633610925
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633613307,
+          "time": {
+            "start": 1797633613297,
+            "end": 1797633613305
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633615633,
+          "time": {
+            "start": 1797633615624,
+            "end": 1797633615631
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633618023,
+          "time": {
+            "start": 1797633618014,
+            "end": 1797633618021
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633620368,
+          "time": {
+            "start": 1797633620365,
+            "end": 1797633620367
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633622676,
+          "time": {
+            "start": 1797633622667,
+            "end": 1797633622675
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633625039,
+          "time": {
+            "start": 1797633625030,
+            "end": 1797633625037
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633627462,
+          "time": {
+            "start": 1797633627452,
+            "end": 1797633627460
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633629851,
+          "time": {
+            "start": 1797633629841,
+            "end": 1797633629850
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633632243,
+          "time": {
+            "start": 1797633632234,
+            "end": 1797633632242
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633634649,
+          "time": {
+            "start": 1797633634640,
+            "end": 1797633634648
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633637144,
+          "time": {
+            "start": 1797633637132,
+            "end": 1797633637140
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633639458,
+          "time": {
+            "start": 1797633639449,
+            "end": 1797633639457
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633641807,
+          "time": {
+            "start": 1797633641795,
+            "end": 1797633641805
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633644220,
+          "time": {
+            "start": 1797633644211,
+            "end": 1797633644219
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633646661,
+          "time": {
+            "start": 1797633646652,
+            "end": 1797633646660
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633648994,
+          "time": {
+            "start": 1797633648982,
+            "end": 1797633648993
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633651722,
+          "time": {
+            "start": 1797633651705,
+            "end": 1797633651714
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633654779,
+          "time": {
+            "start": 1797633654768,
+            "end": 1797633654777
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633657455,
+          "time": {
+            "start": 1797633657446,
+            "end": 1797633657454
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633659905,
+          "time": {
+            "start": 1797633659896,
+            "end": 1797633659903
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633662144,
+          "time": {
+            "start": 1797633662136,
+            "end": 1797633662143
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633664481,
+          "time": {
+            "start": 1797633664469,
+            "end": 1797633664479
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633666869,
+          "time": {
+            "start": 1797633666860,
+            "end": 1797633666868
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633669097,
+          "time": {
+            "start": 1797633669088,
+            "end": 1797633669096
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633671364,
+          "time": {
+            "start": 1797633671355,
+            "end": 1797633671363
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633673802,
+          "time": {
+            "start": 1797633673793,
+            "end": 1797633673801
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633676264,
+          "time": {
+            "start": 1797633676256,
+            "end": 1797633676263
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633678676,
+          "time": {
+            "start": 1797633678663,
+            "end": 1797633678674
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633681210,
+          "time": {
+            "start": 1797633681201,
+            "end": 1797633681209
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633683507,
+          "time": {
+            "start": 1797633683497,
+            "end": 1797633683505
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633685821,
+          "time": {
+            "start": 1797633685813,
+            "end": 1797633685820
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633688249,
+          "time": {
+            "start": 1797633688239,
+            "end": 1797633688248
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633690694,
+          "time": {
+            "start": 1797633690685,
+            "end": 1797633690692
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633693033,
+          "time": {
+            "start": 1797633693024,
+            "end": 1797633693031
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633695508,
+          "time": {
+            "start": 1797633695498,
+            "end": 1797633695506
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633697985,
+          "time": {
+            "start": 1797633697976,
+            "end": 1797633697984
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633700322,
+          "time": {
+            "start": 1797633700312,
+            "end": 1797633700321
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633702786,
+          "time": {
+            "start": 1797633702777,
+            "end": 1797633702785
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633705260,
+          "time": {
+            "start": 1797633705251,
+            "end": 1797633705258
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "310a71d2feca4b63bf4ab0279cac60820a61a57157a413efd62823e6c69eb917",
+      "used_mcp": true,
+      "passed": false,
+      "task": "HumanEval/146",
+      "saved_edit": {
+        "prefix_chars": 360,
+        "suffix": ""
+      },
+      "saved_code_passed": false
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 21.03,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 561,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3533,
+        "output": 920,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7771
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 535,
+          "timestamp": 1797633714568,
+          "time": {
+            "start": 1797633714555,
+            "end": 1797633714566
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633727468,
+          "time": {
+            "start": 1797633727458,
+            "end": 1797633727467
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "96dbcd3b36dc1d4d7d4db68c7c93add6dde9b1b822f8bbee44210a182d7d94a7",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/146",
+      "saved_edit": {
+        "prefix_chars": 360,
+        "suffix": "    count = 0\n    \n    for num in nums:\n        # Check if number is greater than 10\n        if num <= 10:\n            continue\n            \n        # Work with absolute value to handle negative numbers\n        abs_num = abs(num)\n        \n        # Get last digit\n        last_digit = abs_num % 10\n        \n        # Get first digit\n        first_digit = abs_num\n        while first_digit >= 10:\n            first_digit //= 10\n        \n        # Check if both first and last digits are odd\n        if first_digit % 2 == 1 and last_digit % 2 == 1:\n            count += 1\n    \n    return count\n"
+      },
+      "saved_code_passed": true
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 120.22,
+      "tools": [
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ]
+      ],
+      "tool_output_bytes": 1211,
+      "model_steps": 35,
+      "tokens": {
+        "input": 4590,
+        "output": 15863,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 374046
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 482,
+          "timestamp": 1797633735832,
+          "time": {
+            "start": 1797633735818,
+            "end": 1797633735830
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 71,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633741298,
+          "time": {
+            "start": 1797633741294,
+            "end": 1797633741297
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633746138,
+          "time": {
+            "start": 1797633746133,
+            "end": 1797633746136
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "sg_inspect",
+          "status": "completed",
+          "output_bytes": 729,
+          "timestamp": 1797633746992,
+          "time": {
+            "start": 1797633746988,
+            "end": 1797633746991
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633751461,
+          "time": {
+            "start": 1797633751457,
+            "end": 1797633751460
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633754924,
+          "time": {
+            "start": 1797633754915,
+            "end": 1797633754922
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633758501,
+          "time": {
+            "start": 1797633758491,
+            "end": 1797633758500
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633761554,
+          "time": {
+            "start": 1797633761550,
+            "end": 1797633761553
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633764752,
+          "time": {
+            "start": 1797633764742,
+            "end": 1797633764750
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633768114,
+          "time": {
+            "start": 1797633768105,
+            "end": 1797633768113
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633771275,
+          "time": {
+            "start": 1797633771265,
+            "end": 1797633771273
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633774371,
+          "time": {
+            "start": 1797633774361,
+            "end": 1797633774370
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633777542,
+          "time": {
+            "start": 1797633777534,
+            "end": 1797633777541
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633780723,
+          "time": {
+            "start": 1797633780714,
+            "end": 1797633780722
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633783873,
+          "time": {
+            "start": 1797633783869,
+            "end": 1797633783872
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633787031,
+          "time": {
+            "start": 1797633787022,
+            "end": 1797633787030
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633790192,
+          "time": {
+            "start": 1797633790182,
+            "end": 1797633790191
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633794396,
+          "time": {
+            "start": 1797633793985,
+            "end": 1797633794387
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633798840,
+          "time": {
+            "start": 1797633798828,
+            "end": 1797633798838
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633802244,
+          "time": {
+            "start": 1797633802235,
+            "end": 1797633802243
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633805489,
+          "time": {
+            "start": 1797633805479,
+            "end": 1797633805487
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633808614,
+          "time": {
+            "start": 1797633808605,
+            "end": 1797633808613
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633811876,
+          "time": {
+            "start": 1797633811867,
+            "end": 1797633811875
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633815096,
+          "time": {
+            "start": 1797633815087,
+            "end": 1797633815095
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633818166,
+          "time": {
+            "start": 1797633818157,
+            "end": 1797633818165
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633821270,
+          "time": {
+            "start": 1797633821260,
+            "end": 1797633821268
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633824461,
+          "time": {
+            "start": 1797633824452,
+            "end": 1797633824459
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633827667,
+          "time": {
+            "start": 1797633827658,
+            "end": 1797633827665
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633830786,
+          "time": {
+            "start": 1797633830776,
+            "end": 1797633830784
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633833833,
+          "time": {
+            "start": 1797633833823,
+            "end": 1797633833831
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633837019,
+          "time": {
+            "start": 1797633837010,
+            "end": 1797633837018
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633840113,
+          "time": {
+            "start": 1797633840104,
+            "end": 1797633840112
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633843396,
+          "time": {
+            "start": 1797633843386,
+            "end": 1797633843395
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633846605,
+          "time": {
+            "start": 1797633846595,
+            "end": 1797633846604
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 99,
+          "tool": "sg_patch_exact",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797633849752,
+          "time": {
+            "start": 1797633849743,
+            "end": 1797633849751
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "b909f8648bf510db69a2cc51213caacee9ed30f34d591f2f5efd3eea8636aca7",
+      "used_mcp": true,
+      "passed": false,
+      "task": "HumanEval/128",
+      "saved_edit": {
+        "prefix_chars": 387,
+        "suffix": ""
+      },
+      "saved_code_passed": false
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 15.01,
+      "tools": [
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 605,
+      "model_steps": 3,
+      "tokens": {
+        "input": 3544,
+        "output": 455,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 7337
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "read",
+          "status": "completed",
+          "output_bytes": 579,
+          "timestamp": 1797633858756,
+          "time": {
+            "start": 1797633858721,
+            "end": 1797633858741
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "edit",
+          "status": "completed",
+          "output_bytes": 26,
+          "timestamp": 1797633865552,
+          "time": {
+            "start": 1797633865541,
+            "end": 1797633865551
+          }
+        }
+      ],
+      "prompt_sha256": "77e9108a3d43b98102688f751834070cb650a92bcbd72045f14c7152e00fbdd8",
+      "candidate_sha256": "4376493e3782eeb5b5ae60bc04f47b094379f774640bff8a81b87b43295da888",
+      "used_mcp": false,
+      "passed": true,
+      "task": "HumanEval/128",
+      "saved_edit": {
+        "prefix_chars": 387,
+        "suffix": "    if not arr:\n        return None\n\n    sign_product = 1\n    magnitude_sum = 0\n\n    for num in arr:\n        if num > 0:\n            sign = 1\n        elif num < 0:\n            sign = -1\n        else:\n            sign = 0\n        sign_product *= sign\n        magnitude_sum += abs(num)\n\n    return sign_product * magnitude_sum\n"
+      },
+      "saved_code_passed": true
+    }
+  ],
+  "stop": "complete",
+  "summary": {
+    "attempted": 24,
+    "failed_to_complete": 5,
+    "seconds_all_attempts": 870.67,
+    "completed_pairs": 7,
+    "mcp_only": 0,
+    "plain_only": 0,
+    "paired_delta_pp": 0.0,
+    "exact_two_sided_p": 1,
+    "arms": {
+      "mcp": {
+        "passed": 7,
+        "seconds": 113.69,
+        "mcp_used": 7,
+        "steps": 41,
+        "input": 23855,
+        "output": 6178,
+        "cache_read": 128393,
+        "cache_write": 0,
+        "reasoning": 0
+      },
+      "plain": {
+        "passed": 7,
+        "seconds": 77.16,
+        "mcp_used": 0,
+        "steps": 22,
+        "input": 24849,
+        "output": 1569,
+        "cache_read": 53498,
+        "cache_write": 0,
+        "reasoning": 0
+      }
+    }
+  },
+  "elapsed_s": 900.89
+}

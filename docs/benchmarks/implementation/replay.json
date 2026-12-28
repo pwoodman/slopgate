@@ -1,0 +1,892 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "matched": 38,
+  "unreplayable": 5,
+  "mismatched": 0,
+  "results": [
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "pagination",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "FAIL",
+      "differences": {},
+      "accepted": false,
+      "strict_status": "UNVERIFIED",
+      "reproductions": 0,
+      "independently_valid": false,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "PASS"
+      ]
+    },
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "pagination",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "billing",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "billing",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "webhooks",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "FAIL",
+      "differences": {},
+      "accepted": false,
+      "strict_status": "UNVERIFIED",
+      "reproductions": 0,
+      "independently_valid": false,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "ERROR"
+      },
+      "mutations": [
+        "FAIL",
+        "ERROR"
+      ]
+    },
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "webhooks",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "FAIL",
+      "differences": {},
+      "accepted": false,
+      "strict_status": "UNVERIFIED",
+      "reproductions": 0,
+      "independently_valid": false,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "cache",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "aa34dfa9d683ef11be6234239f4052b24ff149ef722144b9db1feb715731641d",
+      "case": "cache",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "pagination",
+      "arm": "previous",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "pagination",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "pagination",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "billing",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "billing",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "billing",
+      "arm": "previous",
+      "trial": 1,
+      "original_status": "FAIL",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "webhooks",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "FAIL",
+      "differences": {},
+      "accepted": false,
+      "strict_status": "UNVERIFIED",
+      "reproductions": 0,
+      "independently_valid": false,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "webhooks",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "webhooks",
+      "arm": "previous",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "cache",
+      "arm": "mcp",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "cache",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "cache",
+      "arm": "previous",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "pagination",
+      "arm": "plain",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "pagination",
+      "arm": "previous",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "pagination",
+      "arm": "mcp",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "billing",
+      "arm": "mcp",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "billing",
+      "arm": "previous",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "billing",
+      "arm": "plain",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "webhooks",
+      "arm": "previous",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "webhooks",
+      "arm": "plain",
+      "trial": 2,
+      "original_status": "FAIL",
+      "differences": {},
+      "accepted": false,
+      "strict_status": "UNVERIFIED",
+      "reproductions": 0,
+      "independently_valid": false,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "cache",
+      "arm": "previous",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "cache",
+      "arm": "plain",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "ac0a14743df4cf4e100dbe1d4edc17f5f7439d9f774962d0a37abad57e775a30",
+      "case": "cache",
+      "arm": "mcp",
+      "trial": 2,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+      "case": "pagination",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+      "case": "billing",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+      "case": "billing",
+      "arm": "grouped",
+      "trial": 1,
+      "original_status": "FAIL",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+      "case": "webhooks",
+      "arm": "grouped",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+      "case": "webhooks",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+      "case": "cache",
+      "arm": "plain",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    },
+    {
+      "report_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+      "case": "cache",
+      "arm": "grouped",
+      "trial": 1,
+      "original_status": "PASS",
+      "differences": {},
+      "accepted": true,
+      "strict_status": "PASS",
+      "reproductions": 2,
+      "independently_valid": true,
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ]
+    }
+  ]
+}

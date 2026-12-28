@@ -1,0 +1,33 @@
+{
+  "binary_sha256": "2668ce185defc696be05af99f27e879eaf2e514419e7f8e2a22c229e601fbe24",
+  "planned": 3,
+  "results": [
+    {
+      "status": "PASS",
+      "observed_alive": 2,
+      "observed_stopped": 2,
+      "ready_ms": 141,
+      "timeout_ms": 3000,
+      "duration_ms": 3090,
+      "isolation": "job_object"
+    },
+    {
+      "status": "PASS",
+      "observed_alive": 2,
+      "observed_stopped": 2,
+      "ready_ms": 125,
+      "timeout_ms": 3000,
+      "duration_ms": 3109,
+      "isolation": "job_object"
+    },
+    {
+      "status": "PASS",
+      "observed_alive": 2,
+      "observed_stopped": 2,
+      "ready_ms": 125,
+      "timeout_ms": 3000,
+      "duration_ms": 3095,
+      "isolation": "job_object"
+    }
+  ]
+}

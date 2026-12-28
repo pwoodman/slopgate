@@ -1,0 +1,76 @@
+{
+  "runtime": "WASI",
+  "helper_sha256": "426797d36e4be2b6db3772cc970c6fbaf89f2c20a01258a8bb04ecd4f489f85d",
+  "cases_sha256": "1a95f0b8239fe0dbe47b2832caea82cf330dabc084ac45ffd191d2c898d72cc2",
+  "replay_sha256": "ef45b4b92ccecb1159900f5b862c684070276e09af60f9774aa08b7ba65e46c6",
+  "saved_sha256": {
+    "25": "1eb0b273c0a08139ab292eb50b39801931ff31264256f822640ab4e2fb7225ae",
+    "26": "d53ea12ff5bc498e3d715bb1f18575e396b72f8c33d546771366ce0d24ddab6a",
+    "28": "e90c95688a3d23b2eb9c5486d5964540e669fea7636608d8f251216f547a2c49"
+  },
+  "checks": [
+    {
+      "case": "25",
+      "variant": "base",
+      "checks": 7,
+      "failures": 6,
+      "errors": 0
+    },
+    {
+      "case": "25",
+      "variant": "ref",
+      "checks": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "case": "25",
+      "variant": "saved",
+      "checks": 7,
+      "failures": 4,
+      "errors": 0
+    },
+    {
+      "case": "28",
+      "variant": "base",
+      "checks": 7,
+      "failures": 5,
+      "errors": 0
+    },
+    {
+      "case": "28",
+      "variant": "ref",
+      "checks": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "case": "28",
+      "variant": "saved",
+      "checks": 7,
+      "failures": 3,
+      "errors": 0
+    },
+    {
+      "case": "26",
+      "variant": "base",
+      "checks": 6,
+      "failures": 5,
+      "errors": 0
+    },
+    {
+      "case": "26",
+      "variant": "ref",
+      "checks": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "case": "26",
+      "variant": "saved",
+      "checks": 6,
+      "failures": 0,
+      "errors": 0
+    }
+  ]
+}

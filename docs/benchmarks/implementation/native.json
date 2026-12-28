@@ -1,0 +1,1574 @@
+{
+  "schema": 2,
+  "planned": 152,
+  "complete": true,
+  "os": "Windows",
+  "release": "11",
+  "architecture": "AMD64",
+  "python": "3.12.10",
+  "date": "2026-12-18",
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "fixture_sha256": "48dd585c5c66624bf086184fc317a3a73d887e1738f58dfb81b43ec0af063d0a",
+  "results": [
+    {
+      "area": "language",
+      "name": "javascript",
+      "status": "PASS",
+      "runtime": "node",
+      "version": "v26.13.1",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.265
+    },
+    {
+      "area": "language",
+      "name": "python",
+      "status": "PASS",
+      "runtime": "python",
+      "version": "Python 3.12.10",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.234
+    },
+    {
+      "area": "language",
+      "name": "typescript",
+      "status": "PASS",
+      "runtime": "tsc",
+      "version": "Version 7.0.2",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 1.484
+    },
+    {
+      "area": "language",
+      "name": "java",
+      "status": "PASS",
+      "runtime": "javac",
+      "version": "javac 25.0.5.1",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 2.328
+    },
+    {
+      "area": "language",
+      "name": "csharp",
+      "status": "PASS",
+      "runtime": "dotnet",
+      "version": "10.0.404",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 8.797
+    },
+    {
+      "area": "language",
+      "name": "cpp",
+      "status": "PASS",
+      "runtime": "g++",
+      "version": "g++.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 4.031
+    },
+    {
+      "area": "language",
+      "name": "c",
+      "status": "PASS",
+      "runtime": "gcc",
+      "version": "gcc.EXE (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 3.266
+    },
+    {
+      "area": "language",
+      "name": "rust",
+      "status": "PASS",
+      "runtime": "rustc",
+      "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 4.016
+    },
+    {
+      "area": "language",
+      "name": "php",
+      "status": "PASS",
+      "runtime": "php",
+      "version": "PHP 8.4.28 (cli) (built: Nov 18 2026 00:57:03) (ZTS Visual C++ 2022 x64)",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.891
+    },
+    {
+      "area": "language",
+      "name": "go",
+      "status": "PASS",
+      "runtime": "go",
+      "version": "go version go1.27.4 windows/amd64",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 13.843
+    },
+    {
+      "area": "language",
+      "name": "kotlin",
+      "status": "PASS",
+      "runtime": "java",
+      "version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 9.703
+    },
+    {
+      "area": "language",
+      "name": "lua",
+      "status": "PASS",
+      "runtime": "lua",
+      "version": "Lua 5.4.5  Copyright (C) 1994-2023 Lua.org, PUC-Rio",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.313
+    },
+    {
+      "area": "language",
+      "name": "assembly",
+      "status": "PASS",
+      "runtime": "nasm",
+      "version": "NASM version 3.01 compiled on Oct 17 2026",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 1.906
+    },
+    {
+      "area": "language",
+      "name": "swift",
+      "status": "UNVERIFIED",
+      "reason": "FileNotFoundError swift",
+      "seconds": 0.031
+    },
+    {
+      "area": "language",
+      "name": "ruby",
+      "status": "PASS",
+      "runtime": "ruby",
+      "version": "ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x64-mingw-ucrt]",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.875
+    },
+    {
+      "area": "language",
+      "name": "dart",
+      "status": "PASS",
+      "runtime": "dart",
+      "version": "Dart SDK version: 3.9.4 (stable) (Tue Sep 30 12:08:50 2025 -0700) on \"windows_x64\"",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 1.0
+    },
+    {
+      "area": "language",
+      "name": "r",
+      "status": "PASS",
+      "runtime": "Rscript",
+      "version": "Rscript (R) version 4.6.2 (2026-10-29)",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.781
+    },
+    {
+      "area": "language",
+      "name": "nix",
+      "status": "UNVERIFIED",
+      "reason": "FileNotFoundError nix",
+      "seconds": 0.032
+    },
+    {
+      "area": "language",
+      "name": "gdscript",
+      "status": "PASS",
+      "runtime": "godot",
+      "version": "4.5.1.stable.official.f62fdbde1",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 1.062
+    },
+    {
+      "area": "language",
+      "name": "vbnet",
+      "status": "PASS",
+      "runtime": "dotnet",
+      "version": "10.0.404",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 7.344
+    },
+    {
+      "area": "language",
+      "name": "vba",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires isolated Office workbook worker",
+      "seconds": 0.0
+    },
+    {
+      "area": "language",
+      "name": "groovy",
+      "status": "PASS",
+      "runtime": "java",
+      "version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 3.266
+    },
+    {
+      "area": "language",
+      "name": "perl",
+      "status": "PASS",
+      "runtime": "perl",
+      "version": "This is perl 5, version 42, subversion 3 (v5.42.3) built for x86_64-cygwin-thread-multi",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.328
+    },
+    {
+      "area": "language",
+      "name": "matlab",
+      "status": "UNVERIFIED",
+      "reason": "FileNotFoundError matlab",
+      "seconds": 0.032
+    },
+    {
+      "area": "language",
+      "name": "zig",
+      "status": "PASS",
+      "runtime": "zig",
+      "version": "0.13.0",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 12.531
+    },
+    {
+      "area": "language",
+      "name": "lisp",
+      "status": "PASS",
+      "runtime": "sbcl",
+      "version": "SBCL 2.6.11",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 0.391
+    },
+    {
+      "area": "language",
+      "name": "elixir",
+      "status": "PASS",
+      "runtime": "elixir",
+      "version": "Erlang/OTP 29 [erts-17.1.3] [source] [64-bit] [smp:2:2] [ds:2:2:10] [async-threads:1] [jit:ns]",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 2.656
+    },
+    {
+      "area": "language",
+      "name": "objective-c",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires Apple Foundation SDK",
+      "seconds": 0.0
+    },
+    {
+      "area": "language",
+      "name": "haskell",
+      "status": "PASS",
+      "runtime": "runghc",
+      "version": "runghc 9.6.7",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 68.594
+    },
+    {
+      "area": "language",
+      "name": "scala",
+      "status": "PASS",
+      "runtime": "java",
+      "version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "before": "7,7,0",
+      "after": "7,0,0",
+      "seconds": 6.984
+    },
+    {
+      "area": "grammar",
+      "name": "javascript",
+      "status": "PASS",
+      "grammar": "javascript",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.078
+    },
+    {
+      "area": "grammar",
+      "name": "python",
+      "status": "PASS",
+      "grammar": "python",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.079
+    },
+    {
+      "area": "grammar",
+      "name": "typescript",
+      "status": "PASS",
+      "grammar": "typescript",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.062
+    },
+    {
+      "area": "grammar",
+      "name": "java",
+      "status": "PASS",
+      "grammar": "java",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.063
+    },
+    {
+      "area": "grammar",
+      "name": "csharp",
+      "status": "PASS",
+      "grammar": "csharp",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.078
+    },
+    {
+      "area": "grammar",
+      "name": "cpp",
+      "status": "PASS",
+      "grammar": "cpp",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.062
+    },
+    {
+      "area": "grammar",
+      "name": "c",
+      "status": "PASS",
+      "grammar": "c",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.078
+    },
+    {
+      "area": "grammar",
+      "name": "rust",
+      "status": "PASS",
+      "grammar": "rust",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.047
+    },
+    {
+      "area": "grammar",
+      "name": "php",
+      "status": "PASS",
+      "grammar": "php",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.047
+    },
+    {
+      "area": "grammar",
+      "name": "go",
+      "status": "PASS",
+      "grammar": "go",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.063
+    },
+    {
+      "area": "grammar",
+      "name": "kotlin",
+      "status": "PASS",
+      "grammar": "kotlin",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "lua",
+      "status": "PASS",
+      "grammar": "lua",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "assembly",
+      "status": "PASS",
+      "grammar": "assembly",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "swift",
+      "status": "PASS",
+      "grammar": "swift",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.032
+    },
+    {
+      "area": "grammar",
+      "name": "ruby",
+      "status": "PASS",
+      "grammar": "ruby",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "dart",
+      "status": "PASS",
+      "grammar": "dart",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.047
+    },
+    {
+      "area": "grammar",
+      "name": "r",
+      "status": "PASS",
+      "grammar": "r",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.047
+    },
+    {
+      "area": "grammar",
+      "name": "nix",
+      "status": "PASS",
+      "grammar": "nix",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "gdscript",
+      "status": "PASS",
+      "grammar": "gdscript",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "vbnet",
+      "status": "PASS",
+      "grammar": "vbnet",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "vba",
+      "status": "PASS",
+      "grammar": "vba",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.032
+    },
+    {
+      "area": "grammar",
+      "name": "groovy",
+      "status": "PASS",
+      "grammar": "groovy",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "perl",
+      "status": "PASS",
+      "grammar": "perl",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "matlab",
+      "status": "PASS",
+      "grammar": "matlab",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "zig",
+      "status": "PASS",
+      "grammar": "zig",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.032
+    },
+    {
+      "area": "grammar",
+      "name": "lisp",
+      "status": "PASS",
+      "grammar": "lisp",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "elixir",
+      "status": "PASS",
+      "grammar": "elixir",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "objective-c",
+      "status": "PASS",
+      "grammar": "objective-c",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "haskell",
+      "status": "PASS",
+      "grammar": "haskell",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.032
+    },
+    {
+      "area": "grammar",
+      "name": "scala",
+      "status": "PASS",
+      "grammar": "scala",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "powershell",
+      "status": "PASS",
+      "grammar": "powershell",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "bash",
+      "status": "PASS",
+      "grammar": "bash",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.063
+    },
+    {
+      "area": "grammar",
+      "name": "fish",
+      "status": "PASS",
+      "grammar": "fish",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "html",
+      "status": "PASS",
+      "grammar": "html",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "css",
+      "status": "PASS",
+      "grammar": "css",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.047
+    },
+    {
+      "area": "grammar",
+      "name": "terraform",
+      "status": "PASS",
+      "grammar": "terraform",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "json",
+      "status": "PASS",
+      "grammar": "json",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.047
+    },
+    {
+      "area": "grammar",
+      "name": "yaml",
+      "status": "PASS",
+      "grammar": "yaml",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "grammar",
+      "name": "toml",
+      "status": "PASS",
+      "grammar": "toml",
+      "malformed_control": true,
+      "parser": "tree-sitter",
+      "seconds": 0.047
+    },
+    {
+      "area": "grammar",
+      "name": "tsx",
+      "status": "PASS",
+      "grammar": "tsx",
+      "malformed_control": false,
+      "parser": "tree-sitter",
+      "seconds": 0.031
+    },
+    {
+      "area": "syntax_variant",
+      "name": "groovy_compact",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError groovy compact syntax rejected by grammar, confirm with native runtime",
+      "seconds": 0.031
+    },
+    {
+      "area": "syntax_variant",
+      "name": "vba_compact",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError vba compact syntax rejected by grammar, confirm with native runtime",
+      "seconds": 0.047
+    },
+    {
+      "area": "transaction",
+      "name": "sqlite",
+      "status": "PASS",
+      "temporary": true,
+      "bindings": true,
+      "duplicate_rejected": true,
+      "rollback": true,
+      "migration_default": 1,
+      "committed_rows": 2,
+      "seconds": 0.0
+    },
+    {
+      "area": "transaction",
+      "name": "duckdb",
+      "status": "PASS",
+      "temporary": true,
+      "bindings": true,
+      "duplicate_rejected": true,
+      "rollback": true,
+      "migration_default": 1,
+      "committed_rows": 2,
+      "seconds": 0.235
+    },
+    {
+      "area": "transaction",
+      "name": "h2",
+      "status": "PASS",
+      "temporary": true,
+      "bindings": true,
+      "duplicate_rejected": true,
+      "rollback": true,
+      "migration_default": 1,
+      "committed_rows": 0,
+      "seconds": 1.281
+    },
+    {
+      "area": "sql_syntax",
+      "name": "postgres",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.078
+    },
+    {
+      "area": "sql_syntax",
+      "name": "sqlite",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.094
+    },
+    {
+      "area": "sql_syntax",
+      "name": "mysql",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.062
+    },
+    {
+      "area": "sql_syntax",
+      "name": "sqlserver",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.094
+    },
+    {
+      "area": "sql_syntax",
+      "name": "mariadb",
+      "status": "PASS",
+      "grammar": "approximate",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.078
+    },
+    {
+      "area": "sql_syntax",
+      "name": "oracle",
+      "status": "PASS",
+      "grammar": "approximate",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.094
+    },
+    {
+      "area": "sql_syntax",
+      "name": "bigquery",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.078
+    },
+    {
+      "area": "sql_syntax",
+      "name": "duckdb",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.078
+    },
+    {
+      "area": "sql_syntax",
+      "name": "h2",
+      "status": "PASS",
+      "grammar": "approximate",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.078
+    },
+    {
+      "area": "sql_syntax",
+      "name": "snowflake",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.063
+    },
+    {
+      "area": "sql",
+      "name": "postgres",
+      "status": "PASS",
+      "version": "PostgreSQL 17.5 on aarch64-unknown-linux-gnu, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 3.1.74 (1092ec30a3fb1d46b1782ff1b4db5094d3d06ae5), 32-bit",
+      "checks": {
+        "missing_limit": {
+          "observed": 12,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "range_end": {
+          "observed": 1,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "nullable_count": {
+          "observed": 3,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "discount_order": {
+          "observed": 170,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "lost_duplicates": {
+          "observed": 149,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "dialect_feature": {
+          "observed": 7
+        }
+      },
+      "worker": "PGlite WASM",
+      "seconds": 1.687
+    },
+    {
+      "area": "sql",
+      "name": "sqlite",
+      "status": "PASS",
+      "version": "3.49.1",
+      "checks": {
+        "missing_limit": {
+          "observed": 12,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "range_end": {
+          "observed": 1,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "nullable_count": {
+          "observed": 3,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "discount_order": {
+          "observed": 170,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "lost_duplicates": {
+          "observed": 149,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "dialect_feature": {
+          "observed": "real"
+        }
+      },
+      "worker": "native",
+      "seconds": 0.328
+    },
+    {
+      "area": "sql",
+      "name": "mysql",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires an isolated SQL service worker",
+      "seconds": 0.0
+    },
+    {
+      "area": "sql",
+      "name": "sqlserver",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires an isolated SQL service worker",
+      "seconds": 0.0
+    },
+    {
+      "area": "sql",
+      "name": "mariadb",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires an isolated SQL service worker",
+      "seconds": 0.0
+    },
+    {
+      "area": "sql",
+      "name": "oracle",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires an isolated SQL service worker",
+      "seconds": 0.0
+    },
+    {
+      "area": "sql",
+      "name": "bigquery",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires an isolated SQL service worker",
+      "seconds": 0.0
+    },
+    {
+      "area": "sql",
+      "name": "duckdb",
+      "status": "PASS",
+      "version": "2.0.1",
+      "checks": {
+        "missing_limit": {
+          "observed": 12,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "range_end": {
+          "observed": 1,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "nullable_count": {
+          "observed": 3,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "discount_order": {
+          "observed": 170,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "lost_duplicates": {
+          "observed": 149,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "dialect_feature": {
+          "observed": 7
+        }
+      },
+      "worker": "native",
+      "seconds": 0.735
+    },
+    {
+      "area": "sql",
+      "name": "h2",
+      "status": "PASS",
+      "version": "2.3.232",
+      "checks": {
+        "missing_limit": {
+          "observed": 12,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "range_end": {
+          "observed": 1,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "nullable_count": {
+          "observed": 3,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "discount_order": {
+          "observed": 170,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "lost_duplicates": {
+          "observed": 149,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "dialect_feature": {
+          "observed": 6
+        }
+      },
+      "worker": "native",
+      "seconds": 5.547
+    },
+    {
+      "area": "sql",
+      "name": "snowflake",
+      "status": "UNVERIFIED",
+      "reason": "NotImplementedError requires an isolated SQL service worker",
+      "seconds": 0.0
+    },
+    {
+      "area": "integration",
+      "name": "sqlite_cleanup",
+      "status": "PASS",
+      "primary": "primary failure",
+      "removed": true,
+      "connections": 2,
+      "seconds": 0.016
+    },
+    {
+      "area": "argv",
+      "name": "bash",
+      "status": "PASS",
+      "arguments": 11,
+      "newline": true,
+      "cwd": true,
+      "exit": 23,
+      "stderr": true,
+      "seconds": 0.203
+    },
+    {
+      "area": "argv",
+      "name": "sh",
+      "status": "PASS",
+      "arguments": 11,
+      "newline": true,
+      "cwd": true,
+      "exit": 23,
+      "stderr": true,
+      "seconds": 0.172
+    },
+    {
+      "area": "argv",
+      "name": "dash",
+      "status": "PASS",
+      "arguments": 11,
+      "newline": true,
+      "cwd": true,
+      "exit": 23,
+      "stderr": true,
+      "seconds": 0.234
+    },
+    {
+      "area": "argv",
+      "name": "zsh",
+      "status": "UNVERIFIED",
+      "reason": "FileNotFoundError zsh",
+      "seconds": 0.063
+    },
+    {
+      "area": "argv",
+      "name": "fish",
+      "status": "UNVERIFIED",
+      "reason": "FileNotFoundError fish",
+      "seconds": 0.047
+    },
+    {
+      "area": "argv",
+      "name": "pwsh",
+      "status": "PASS",
+      "arguments": 11,
+      "newline": true,
+      "cwd": true,
+      "exit": 23,
+      "stderr": true,
+      "seconds": 0.953
+    },
+    {
+      "area": "argv",
+      "name": "powershell",
+      "status": "PASS",
+      "arguments": 11,
+      "newline": true,
+      "cwd": true,
+      "exit": 23,
+      "stderr": true,
+      "seconds": 0.359
+    },
+    {
+      "area": "argv",
+      "name": "cmd",
+      "status": "PASS",
+      "arguments": 10,
+      "newline": false,
+      "cwd": true,
+      "exit": 23,
+      "stderr": true,
+      "seconds": 0.141
+    },
+    {
+      "area": "shell",
+      "name": "bash",
+      "status": "PASS",
+      "version": "GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)",
+      "frames": 2,
+      "exit": 13,
+      "mode": "headless",
+      "seconds": 0.25
+    },
+    {
+      "area": "shell",
+      "name": "sh",
+      "status": "PASS",
+      "version": "GNU bash, version 5.3.15(2)-release (x86_64-pc-cygwin)",
+      "frames": 2,
+      "exit": 13,
+      "mode": "headless",
+      "seconds": 0.234
+    },
+    {
+      "area": "shell",
+      "name": "dash",
+      "status": "PASS",
+      "version": "unknown",
+      "frames": 2,
+      "exit": 13,
+      "mode": "headless",
+      "seconds": 0.234
+    },
+    {
+      "area": "shell",
+      "name": "zsh",
+      "status": "UNVERIFIED",
+      "reason": "FileNotFoundError zsh",
+      "seconds": 0.032
+    },
+    {
+      "area": "shell",
+      "name": "fish",
+      "status": "UNVERIFIED",
+      "reason": "FileNotFoundError fish",
+      "seconds": 0.031
+    },
+    {
+      "area": "shell",
+      "name": "pwsh",
+      "status": "PASS",
+      "version": "7.4.7",
+      "frames": 2,
+      "exit": 13,
+      "mode": "headless",
+      "seconds": 2.312
+    },
+    {
+      "area": "shell",
+      "name": "powershell",
+      "status": "PASS",
+      "version": "5.1.26100.10248",
+      "frames": 2,
+      "exit": 13,
+      "mode": "headless",
+      "seconds": 0.797
+    },
+    {
+      "area": "shell",
+      "name": "cmd",
+      "status": "PASS",
+      "version": "Microsoft Windows [Version 10.0.26300.10251]",
+      "frames": 2,
+      "exit": 13,
+      "mode": "headless",
+      "seconds": 0.141
+    },
+    {
+      "area": "terminal",
+      "name": "pty",
+      "status": "PASS",
+      "backend": "ConPTY",
+      "interactive_host_verified": false,
+      "seconds": 0.5
+    },
+    {
+      "area": "browser",
+      "name": "chromium",
+      "status": "PASS",
+      "runtime": "chromium",
+      "version": "161.0.8219.4",
+      "viewports": [
+        390,
+        768,
+        1280
+      ],
+      "requests": 2,
+      "seconds": 1.672
+    },
+    {
+      "area": "browser",
+      "name": "firefox",
+      "status": "PASS",
+      "runtime": "firefox",
+      "version": "162.0.1",
+      "viewports": [
+        390,
+        768,
+        1280
+      ],
+      "requests": 2,
+      "seconds": 4.234
+    },
+    {
+      "area": "browser",
+      "name": "webkit",
+      "status": "PASS",
+      "runtime": "webkit",
+      "version": "27.2",
+      "viewports": [
+        390,
+        768,
+        1280
+      ],
+      "requests": 2,
+      "seconds": 1.5
+    },
+    {
+      "area": "regex",
+      "name": "python",
+      "status": "PASS",
+      "engine": "python",
+      "observed": "2 10 042 a id:042 z",
+      "seconds": 0.547
+    },
+    {
+      "area": "regex",
+      "name": "ecmascript",
+      "status": "PASS",
+      "engine": "ecmascript",
+      "observed": "2 10 042 a id:042 z",
+      "seconds": 0.719
+    },
+    {
+      "area": "regex",
+      "name": "pcre2",
+      "status": "PASS",
+      "engine": "pcre2",
+      "observed": "2 10 042 a id:042 z",
+      "seconds": 0.625
+    },
+    {
+      "area": "regex",
+      "name": "dotnet",
+      "status": "PASS",
+      "engine": "dotnet",
+      "observed": "2 10 042 a id:042 z",
+      "seconds": 12.25
+    },
+    {
+      "area": "regex",
+      "name": "java",
+      "status": "PASS",
+      "engine": "java",
+      "observed": "2 10 042 a id:042 z",
+      "seconds": 2.703
+    },
+    {
+      "area": "regex",
+      "name": "go",
+      "status": "PASS",
+      "engine": "go",
+      "observed": "2 10 042 a id:042 z",
+      "seconds": 7.734
+    },
+    {
+      "area": "regex",
+      "name": "ruby",
+      "status": "PASS",
+      "engine": "ruby",
+      "observed": "2 10 042 a id:042 z",
+      "seconds": 0.813
+    },
+    {
+      "area": "regex",
+      "name": "rust",
+      "status": "PASS",
+      "engine": "rust",
+      "spans": [
+        [
+          [
+            2,
+            10
+          ],
+          [
+            7,
+            10
+          ]
+        ]
+      ],
+      "seconds": 0.062
+    },
+    {
+      "area": "regex",
+      "name": "posix_bre",
+      "status": "PASS",
+      "engine": "posix_bre",
+      "replacement": "a id:042 z\na item- z",
+      "seconds": 0.297
+    },
+    {
+      "area": "regex",
+      "name": "posix_ere",
+      "status": "PASS",
+      "engine": "posix_ere",
+      "replacement": "a id:042 z\na item- z",
+      "seconds": 0.297
+    },
+    {
+      "area": "protocol",
+      "name": "protocol",
+      "status": "PASS",
+      "frames": 9,
+      "seconds": 0.031
+    },
+    {
+      "area": "protocol",
+      "name": "cancellation",
+      "status": "PASS",
+      "ping": true,
+      "cancelled": true,
+      "seconds": 0.14
+    },
+    {
+      "area": "protocol",
+      "name": "pagination",
+      "status": "PASS",
+      "pages": 4,
+      "bytes": 12150,
+      "seconds": 0.11
+    },
+    {
+      "area": "protocol",
+      "name": "logs",
+      "status": "PASS",
+      "pages": 3,
+      "seconds": 0.157
+    },
+    {
+      "area": "protocol",
+      "name": "freshness",
+      "status": "PASS",
+      "detected": "timezone drift",
+      "stable_environment": "PASS",
+      "seconds": 0.593
+    },
+    {
+      "area": "protocol",
+      "name": "pytest_replay",
+      "status": "PASS",
+      "assertion_reproductions": 2,
+      "exception_rejected": true,
+      "mutations": 0,
+      "seconds": 7.078
+    },
+    {
+      "area": "runner",
+      "name": "node",
+      "status": "PASS",
+      "tests": 1,
+      "failed_exit": 1,
+      "test_sha256": "0b71b35bf653b89366ee5c646079c0387a8ba2536122d0184fddf3bf03952642",
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap"
+      ],
+      "seconds": 0.828
+    },
+    {
+      "area": "runner",
+      "name": "go",
+      "status": "PASS",
+      "tests": 1,
+      "failed_exit": 1,
+      "test_sha256": "a4455a40d402aacdc9258ad859542b9792ff95ec8298b40f8aab4d68cb464df8",
+      "argv": [
+        "go",
+        "test",
+        "-json",
+        "-count=1",
+        "./..."
+      ],
+      "seconds": 4.344
+    },
+    {
+      "area": "runner",
+      "name": "ctest",
+      "status": "PASS",
+      "tests": 1,
+      "failed_exit": 8,
+      "test_sha256": "ed43205fd8afde60d3c30b1e332b015758610f424cb98e8923eac71cf6af54ec",
+      "argv": [
+        "ctest",
+        "--output-on-failure"
+      ],
+      "seconds": 0.672
+    },
+    {
+      "area": "runner",
+      "name": "cargo",
+      "status": "PASS",
+      "tests": 1,
+      "failed_exit": 101,
+      "test_sha256": "30fec5f52c8d6ee42dcb0ed5478e86679acbe500085845f617fb11541ec137ce",
+      "argv": [
+        "cargo",
+        "test",
+        "--offline"
+      ],
+      "seconds": 14.734
+    },
+    {
+      "area": "runner",
+      "name": "pytest",
+      "status": "PASS",
+      "tests": 1,
+      "failed_exit": 1,
+      "test_sha256": "ed43205fd8afde60d3c30b1e332b015758610f424cb98e8923eac71cf6af54ec",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "seconds": 2.734
+    },
+    {
+      "area": "runner",
+      "name": "unittest",
+      "status": "PASS",
+      "tests": 1,
+      "failed_exit": 1,
+      "test_sha256": "ed43205fd8afde60d3c30b1e332b015758610f424cb98e8923eac71cf6af54ec",
+      "argv": [
+        "python",
+        "-m",
+        "unittest"
+      ],
+      "seconds": 0.469
+    },
+    {
+      "area": "contract",
+      "name": "abi",
+      "status": "PASS",
+      "values": 5,
+      "consumer": "Rust",
+      "producer": "C",
+      "seconds": 3.453
+    },
+    {
+      "area": "contract",
+      "name": "generated",
+      "status": "PASS",
+      "schema": "proto3",
+      "oracle": "bidirectional fixture values",
+      "full_range_verified": false,
+      "seconds": 0.719
+    },
+    {
+      "area": "contract",
+      "name": "graphql",
+      "status": "PASS",
+      "checks": [
+        "zero",
+        "unknown field",
+        "null propagation"
+      ],
+      "seconds": 0.281
+    },
+    {
+      "area": "configuration",
+      "name": "schema",
+      "status": "PASS",
+      "consumer": "JSON Schema 2020-12",
+      "checks": 7,
+      "seconds": 0.188
+    },
+    {
+      "area": "configuration",
+      "name": "xml",
+      "status": "PASS",
+      "consumer": "XSD",
+      "checks": [
+        "DTD",
+        "range",
+        "zero"
+      ],
+      "seconds": 0.109
+    },
+    {
+      "area": "configuration",
+      "name": "records",
+      "status": "PASS",
+      "consumer": "csv.reader",
+      "checks": [
+        "extra column",
+        "CRLF",
+        "quoted comma"
+      ],
+      "seconds": 0.094
+    },
+    {
+      "area": "infrastructure",
+      "name": "helm",
+      "status": "PASS",
+      "consumer": "helm template",
+      "cluster": "UNVERIFIED",
+      "seconds": 0.75
+    },
+    {
+      "area": "infrastructure",
+      "name": "terraform",
+      "status": "PASS",
+      "consumer": "terraform validate",
+      "providers": 0,
+      "deployed": false,
+      "seconds": 0.218
+    },
+    {
+      "area": "infrastructure",
+      "name": "dockerfile",
+      "status": "PASS",
+      "consumer": "DockerfileParser",
+      "build": "UNVERIFIED",
+      "seconds": 0.032
+    },
+    {
+      "area": "documentation",
+      "name": "markdown",
+      "status": "PASS",
+      "example": "python",
+      "links": 1,
+      "expected": 30,
+      "seconds": 0.203
+    },
+    {
+      "area": "documentation",
+      "name": "notebook",
+      "status": "PASS",
+      "fresh_kernels": 3,
+      "expected": "2",
+      "stale_value_rejected": true,
+      "seconds": 4.875
+    },
+    {
+      "area": "contract",
+      "name": "openapi",
+      "status": "PASS",
+      "version": "3.1.0",
+      "response_cases": 5,
+      "unbound_path_rejected": true,
+      "seconds": 0.719
+    },
+    {
+      "area": "contract",
+      "name": "websocket",
+      "status": "PASS",
+      "version_fault": 1002,
+      "observed": [
+        13,
+        14
+      ],
+      "reconnect_new": 0,
+      "seconds": 0.219
+    },
+    {
+      "area": "contract",
+      "name": "soap",
+      "status": "PASS",
+      "fault_http_status": 200,
+      "amount": 7,
+      "result": 14,
+      "seconds": 0.75
+    }
+  ]
+}

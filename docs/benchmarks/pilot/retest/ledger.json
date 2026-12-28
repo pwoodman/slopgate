@@ -1,0 +1,14 @@
+{
+  "binary_sha256": "374dfa19d734265afe057284115ea92dc10593ca23cd0b50dc099e14cf733444",
+  "artifacts": {
+    "automatic.json": "0d768e301909f7f4c923be9b03d55910b5b4338d95d8aebb3bbeeee0adac950e",
+    "control.json": "c4a1c0f4fed0bafbd205fc49383555591c79762d895bed86ab3117e95cdc013d",
+    "holdout-control.json": "4039c19a1bd042c3969f0ff1a03e1dd6a35f6b04b4fd50b609b01cd067759144",
+    "qwen-direct.json": "115cb62d9f53c83b38442a11ba25b4ee060d9fb0440d80f2852926d31f8c08e5",
+    "qwen-holdout-direct.json": "5cddf511014ce0a622d35fd15faedd632aefefdc5db3d6d067294d793b9ad768",
+    "qwen-optional.json": "f85eb29bec3cb9d13d6408a1d4fd0ff72c1d67515061a63996a7742d63ad0761",
+    "rust.json": "fa6976e5c54c3a5f64d2b9025643f8dacc694bcb564e734ef662d0094814a8ff",
+    "tree.json": "b78483342f1134e151634fecbb5f83fc30ea3e2cac2d2d5990c305dc5aa0425b",
+    "validation.json": "e73f35ebe14713e3b7bdc215fe4f921aa661987607d72dcd84330a7199b86d24"
+  }
+}

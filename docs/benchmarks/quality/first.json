@@ -1,0 +1,2081 @@
+{
+  "model": "local/qwen4-35b-a3b",
+  "timeout": 150,
+  "client": "1.19.6",
+  "binary_sha256": "ebddde815da65cdad7595410a5c1bd3be9fe1ae0299a2afde990057264a3bc8f",
+  "inputs": {
+    "tests/live/route_trial.py": "dd5f9f5e75818cdfa5ca3a5c15993d5c0a5af4d281e7ab4ed49da2af95608134",
+    "tests/live/repair_benchmark.py": "778ea466e4c8293e6d8ec37d0dc1776876e356477752fb15cc62bfac944b643f",
+    "tests/live/bench.py": "5172975b8ca2f1ef69ae9410d41ff299e7cc969f0477e9d76dbcd595945b1208",
+    "install/opencode.py": "492b912197c5e1553690fb91c17ce125fd7503a24c61d950d264468803385a9d",
+    "install/slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a",
+    "install/repair.mjs": "c34ce1e4713c885e3eba8ec9a1f70d5794598acd42b3020e7950261e736013fd",
+    "tests/live/cases.py": "4995606322a2e493726f37ef2a0c72ddb30df72ddef182e99ed6bebfe6840b73",
+    "tests/live/fresh.py": "89ac4ad141e1754c6e0bde340f27890885f56843721d7db40fa2c049cb13f4cc",
+    "tests/live/hard_cases.py": "091aee6256874c44af7639812e41c70a017f5d958ed9fcba6eeb6bec4028488b",
+    "tests/live/quality_trial.py": "ec2cafa5b913734d314d10f6de20917f95aa8eb14e9d7e1cd2fe53dc899b942f",
+    "install/loop.mjs": "61f3df859be7398c9ee4cd73a77178d62b5f214af1f09ac7c602f94bca111ff0",
+    "install/repair-base.mjs": "4c5e0a33fd299e8ddcdf32dae0fc5fb492365e4cc5cf1218a6f62727f94cb634",
+    "install/repair-recovery.mjs": "43bba0100db7ffe634cb908c8b844bbfbb4a65cb927c34050d1e83b6124c2294"
+  },
+  "plan": [
+    "inventory",
+    "webhooks",
+    "retry_after",
+    "intervals",
+    "signed_query",
+    "pagination",
+    "billing",
+    "cache"
+  ],
+  "controls": {
+    "pagination": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "billing": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "webhooks": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "cache": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    },
+    "retry_after": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "signed_query": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "inventory": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    },
+    "intervals": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    }
+  },
+  "stop": "complete",
+  "rows": [
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 57.61,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1799,
+      "model_steps": 7,
+      "tokens": {
+        "input": 6936,
+        "output": 1238,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 41425
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 640,
+          "timestamp": 1797647370137,
+          "time": {
+            "start": 1797647369917,
+            "end": 1797647370126
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 93,
+          "timestamp": 1797647372630,
+          "time": {
+            "start": 1797647372623,
+            "end": 1797647372627
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647373167,
+          "time": {
+            "start": 1797647373119,
+            "end": 1797647373164
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 259,
+          "timestamp": 1797647375360,
+          "time": {
+            "start": 1797647375352,
+            "end": 1797647375357
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797647375630,
+          "time": {
+            "start": 1797647375626,
+            "end": 1797647375629
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 543,
+          "timestamp": 1797647386065,
+          "time": {
+            "start": 1797647385789,
+            "end": 1797647386061
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797647393536,
+          "time": {
+            "start": 1797647392780,
+            "end": 1797647393534
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797647396505,
+          "time": {
+            "start": 1797647396475,
+            "end": 1797647396502
+          }
+        }
+      ],
+      "prompt_sha256": "dfd5a25700de5fa627ec2df102d25b7231a21bfd891e6c47f16d647f665c0436",
+      "ticket": "inventory",
+      "setup_s": 0.281,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "stock.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from sku import normalize\n\n\ndef reserve(stock, lines):\n    requested = {}\n    for sku, qty in lines:\n        key = normalize(sku)\n        requested[key] = requested.get(key, 0) + qty\n    for key, qty in requested.items():\n        if stock.get(key, 0) < qty:\n            return False\n    for key, qty in requested.items():\n        stock[key] -= qty\n    return True\n",
+        "tests": "import unittest\n\nfrom stock import reserve\n\n\nclass Regression(unittest.TestCase):\n    def test_normalizes_skus(self):\n        stock = {\"EX\": 10}\n        self.assertTrue(reserve(stock, [(\" ex \", 3)]))\n        self.assertEqual(stock, {\"EX\": 7})\n\n    def test_combines_duplicate_skus(self):\n        stock = {\"EX\": 10}\n        self.assertTrue(reserve(stock, [(\"ex\", 3), (\"EX\", 4)]))\n        self.assertEqual(stock, {\"EX\": 3})\n\n    def test_unknown_sku_rejected_and_stock_unchanged(self):\n        stock = {\"EX\": 10}\n        self.assertFalse(reserve(stock, [(\"EX\", 3), (\"NOPE\", 1)]))\n        self.assertEqual(stock, {\"EX\": 10})\n\n    def test_insufficient_stock_rejected_and_stock_unchanged(self):\n        stock = {\"EX\": 2}\n        self.assertFalse(reserve(stock, [(\"EX\", 3)]))\n        self.assertEqual(stock, {\"EX\": 2})\n\n    def test_exact_depletion(self):\n        stock = {\"EX\": 5}\n        self.assertTrue(reserve(stock, [(\"ex\", 5)]))\n        self.assertEqual(stock, {\"EX\": 0})\n\n    def test_empty_order(self):\n        stock = {\"EX\": 5}\n        self.assertTrue(reserve(stock, []))\n        self.assertEqual(stock, {\"EX\": 5})\n\n    def test_one_shot_iterator(self):\n        stock = {\"EX\": 10}\n        lines = iter([(\"ex\", 3), (\"EX\", 2)])\n        self.assertTrue(reserve(stock, lines))\n        self.assertEqual(stock, {\"EX\": 5})\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 1.219,
+      "wall_s": 60.265
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 88.62,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "slopgate_run_smart",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_run_smart",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_run_smart",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "error"
+        ],
+        [
+          "slopgate_read_log",
+          "completed"
+        ],
+        [
+          "slopgate_read_log",
+          "completed"
+        ],
+        [
+          "slopgate_run_smart",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_run_smart",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "error"
+        ],
+        [
+          "slopgate_run_smart",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "error"
+        ]
+      ],
+      "tool_output_bytes": 8646,
+      "model_steps": 19,
+      "tokens": {
+        "input": 8868,
+        "output": 2104,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 154094
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 998,
+          "timestamp": 1797647433072,
+          "time": {
+            "start": 1797647432847,
+            "end": 1797647433068
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 527,
+          "timestamp": 1797647435500,
+          "time": {
+            "start": 1797647435495,
+            "end": 1797647435498
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797647435776,
+          "time": {
+            "start": 1797647435772,
+            "end": 1797647435775
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647438266,
+          "time": {
+            "start": 1797647438224,
+            "end": 1797647438264
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_run_smart",
+          "status": "completed",
+          "output_bytes": 532,
+          "timestamp": 1797647440358,
+          "time": {
+            "start": 1797647440137,
+            "end": 1797647440355
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 1065,
+          "timestamp": 1797647448376,
+          "time": {
+            "start": 1797647448120,
+            "end": 1797647448374
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 931,
+          "timestamp": 1797647454278,
+          "time": {
+            "start": 1797647453187,
+            "end": 1797647454276
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_run_smart",
+          "status": "completed",
+          "output_bytes": 578,
+          "timestamp": 1797647458651,
+          "time": {
+            "start": 1797647457676,
+            "end": 1797647458649
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 674,
+          "timestamp": 1797647464910,
+          "time": {
+            "start": 1797647463868,
+            "end": 1797647464908
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_run_smart",
+          "status": "completed",
+          "output_bytes": 609,
+          "timestamp": 1797647468572,
+          "time": {
+            "start": 1797647467607,
+            "end": 1797647468570
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "slopgate_finish_task",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647470902,
+          "time": {
+            "start": 1797647470893,
+            "end": 1797647470901
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_read_log",
+          "status": "completed",
+          "output_bytes": 21,
+          "timestamp": 1797647472269,
+          "time": {
+            "start": 1797647472265,
+            "end": 1797647472268
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_read_log",
+          "status": "completed",
+          "output_bytes": 102,
+          "timestamp": 1797647473553,
+          "time": {
+            "start": 1797647473547,
+            "end": 1797647473551
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_run_smart",
+          "status": "completed",
+          "output_bytes": 609,
+          "timestamp": 1797647475786,
+          "time": {
+            "start": 1797647474868,
+            "end": 1797647475784
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 658,
+          "timestamp": 1797647480299,
+          "time": {
+            "start": 1797647479418,
+            "end": 1797647480297
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_run_smart",
+          "status": "completed",
+          "output_bytes": 609,
+          "timestamp": 1797647483419,
+          "time": {
+            "start": 1797647482586,
+            "end": 1797647483417
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "slopgate_finish_task",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647485255,
+          "time": {
+            "start": 1797647485247,
+            "end": 1797647485254
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_run_smart",
+          "status": "completed",
+          "output_bytes": 609,
+          "timestamp": 1797647487238,
+          "time": {
+            "start": 1797647486412,
+            "end": 1797647487236
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 79,
+          "tool": "slopgate_finish_task",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647489000,
+          "time": {
+            "start": 1797647488992,
+            "end": 1797647488999
+          }
+        }
+      ],
+      "prompt_sha256": "ef19e0d4b063b1e35a44f96f637a6d58318141b43ffd383edbc97718ef47afd3",
+      "ticket": "webhooks",
+      "setup_s": 0.375,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "def setup(db):\n    db.execute('CREATE TABLE IF NOT EXISTS inbox (tenant TEXT NOT NULL, event TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (tenant, event))')\n\n\ndef receive(db, tenant, event, body):\n    sql = 'INSERT INTO inbox (tenant, event, body) VALUES (?, ?, ?) ON CONFLICT(tenant, event) DO NOTHING'\n    return db.execute(sql, (tenant, event, body)).rowcount == 1\n",
+        "tests": "import os\nimport sqlite3\nimport tempfile\nimport unittest\n\nimport inbox\n\n\nclass Regression(unittest.TestCase):\n    def setUp(self):\n        self.tmp = tempfile.NamedTemporaryFile(suffix='.db', delete=False)\n        self.tmp.close()\n        self.addCleanup(os.unlink, self.tmp.name)\n        self.db = sqlite3.connect(self.tmp.name)\n        self.addCleanup(self.db.close)\n        inbox.setup(self.db)\n\n    def test_duplicate_returns_false_and_preserves_first_payload(self):\n        self.assertTrue(inbox.receive(self.db, 't1', 'e1', 'first'))\n        self.assertFalse(inbox.receive(self.db, 't1', 'e1', 'changed'))\n        row = self.db.execute(\n            'SELECT body FROM inbox WHERE tenant=? AND event=?', ('t1', 'e1')\n        ).fetchone()\n        self.assertEqual(row[0], 'first')\n\n    def test_independent_tenants_are_independent(self):\n        self.assertTrue(inbox.receive(self.db, 't1', 'e1', 'a'))\n        self.assertTrue(inbox.receive(self.db, 't2', 'e1', 'b'))\n        self.assertFalse(inbox.receive(self.db, 't1', 'e1', 'c'))\n        self.assertFalse(inbox.receive(self.db, 't2', 'e1', 'd'))\n\n    def test_unrelated_constraint_error_is_not_suppressed(self):\n        self.db.execute(\n            'CREATE TABLE other (v TEXT NOT NULL)'\n        )\n        with self.assertRaises(sqlite3.IntegrityError):\n            self.db.execute('INSERT INTO other VALUES (NULL)')\n\n    def test_unrelated_not_null_violation_in_inbox_is_not_suppressed(self):\n        with self.assertRaises(sqlite3.IntegrityError):\n            self.db.execute(\n                'INSERT INTO inbox (tenant, event, body) VALUES (?, ?, NULL)',\n                ('t1', 'e1'),\n            )\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "PASS",
+          "FAIL"
+        ],
+        "killed": 1,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": true,
+        "strict": false
+      },
+      "grading_s": 1.0,
+      "wall_s": 90.922
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 42.56,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2950,
+      "model_steps": 7,
+      "tokens": {
+        "input": 7093,
+        "output": 1052,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 40999
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 872,
+          "timestamp": 1797647516185,
+          "time": {
+            "start": 1797647515994,
+            "end": 1797647516182
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 413,
+          "timestamp": 1797647518325,
+          "time": {
+            "start": 1797647518320,
+            "end": 1797647518323
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797647520109,
+          "time": {
+            "start": 1797647520104,
+            "end": 1797647520107
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 1401,
+          "timestamp": 1797647526278,
+          "time": {
+            "start": 1797647526097,
+            "end": 1797647526275
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797647531799,
+          "time": {
+            "start": 1797647531012,
+            "end": 1797647531797
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797647534038,
+          "time": {
+            "start": 1797647534015,
+            "end": 1797647534036
+          }
+        }
+      ],
+      "prompt_sha256": "022a98aa81d6cc481f9cf66b321f27589faf666f27084e51ff807e4fd9a6a3f6",
+      "ticket": "retry_after",
+      "setup_s": 0.266,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "scheduler.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "def retry_after(value, default, limit):\n    raw = (value or \"\").strip(\" \\t\")\n    if raw.isascii() and raw.isdecimal():\n        stripped = raw.lstrip(\"0\") or \"0\"\n        if len(stripped) < 30:\n            result = int(stripped)\n            return min(result, limit)\n    return min(default, limit)\n",
+        "tests": "import unittest\n\nfrom scheduler import retry_after\n\n\nclass Regression(unittest.TestCase):\n    def test_zero_stays_zero(self):\n        self.assertEqual(retry_after(\"0\", 5, 10), 0)\n\n    def test_valid_seconds(self):\n        self.assertEqual(retry_after(\"42\", 5, 10), 10)\n        self.assertEqual(retry_after(\"  7  \", 5, 10), 7)\n        self.assertEqual(retry_after(\"\\t3\\t\", 5, 10), 3)\n\n    def test_invalid_uses_default(self):\n        self.assertEqual(retry_after(\"\", 5, 10), 5)\n        self.assertEqual(retry_after(None, 5, 10), 5)\n        self.assertEqual(retry_after(\"-1\", 5, 10), 5)\n        self.assertEqual(retry_after(\"abc\", 5, 10), 5)\n        self.assertEqual(retry_after(\"1.5\", 5, 10), 5)\n\n    def test_huge_integer_no_conversion_error(self):\n        huge = \"9\" * 100\n        self.assertEqual(retry_after(huge, 5, 10), 5)\n\n    def test_cap_applied_to_parsed_value(self):\n        self.assertEqual(retry_after(\"100\", 5, 10), 10)\n\n    def test_cap_applied_to_fallback(self):\n        self.assertEqual(retry_after(\"invalid\", 100, 10), 10)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "FAIL",
+          "candidate": "PASS",
+          "reference": "FAIL",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": false,
+        "strict": false
+      },
+      "grading_s": 0.75,
+      "wall_s": 44.453
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 43.06,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2269,
+      "model_steps": 7,
+      "tokens": {
+        "input": 7124,
+        "output": 1191,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 41187
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 519,
+          "timestamp": 1797647559789,
+          "time": {
+            "start": 1797647559602,
+            "end": 1797647559786
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647561936,
+          "time": {
+            "start": 1797647561909,
+            "end": 1797647561935
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 344,
+          "timestamp": 1797647563508,
+          "time": {
+            "start": 1797647563503,
+            "end": 1797647563506
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797647563777,
+          "time": {
+            "start": 1797647563772,
+            "end": 1797647563776
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 1142,
+          "timestamp": 1797647570111,
+          "time": {
+            "start": 1797647569918,
+            "end": 1797647570109
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797647575931,
+          "time": {
+            "start": 1797647575322,
+            "end": 1797647575929
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797647578185,
+          "time": {
+            "start": 1797647578162,
+            "end": 1797647578182
+          }
+        }
+      ],
+      "prompt_sha256": "01e256e7c0f090098916dd7dbab3382d3502e1068ebcf3ebad1e4ca4dde915cf",
+      "ticket": "intervals",
+      "setup_s": 0.265,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "ranges.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "def merge(ranges):\n    out = []\n    for a, b in sorted(ranges):\n        if a >= b:\n            if a > b:\n                raise ValueError(f\"reversed interval: ({a}, {b})\")\n            continue\n        if out and a < out[-1][1]:\n            out[-1] = (out[-1][0], max(out[-1][1], b))\n        else:\n            out.append((a, b))\n    return out\n",
+        "tests": "import unittest\n\nfrom ranges import merge\n\n\nclass Regression(unittest.TestCase):\n    def test_unsorted_input_is_merged_and_sorted(self):\n        self.assertEqual(\n            merge([(5, 7), (1, 3), (2, 6), (9, 10)]),\n            [(1, 7), (9, 10)],\n        )\n\n    def test_touching_intervals_stay_separate(self):\n        self.assertEqual(merge([(1, 2), (2, 3)]), [(1, 2), (2, 3)])\n\n    def test_nested_interval_is_preserved(self):\n        self.assertEqual(merge([(1, 10), (3, 5)]), [(1, 10)])\n\n    def test_zero_width_intervals_are_discarded(self):\n        self.assertEqual(merge([(2, 2), (1, 4), (4, 4)]), [(1, 4)])\n\n    def test_reversed_interval_raises_value_error(self):\n        with self.assertRaises(ValueError):\n            merge([(3, 1)])\n\n    def test_input_is_not_mutated(self):\n        ranges = [(5, 7), (1, 3), (2, 6)]\n        snapshot = list(ranges)\n        merge(ranges)\n        self.assertEqual(ranges, snapshot)\n\n    def test_empty_input_returns_empty_list(self):\n        self.assertEqual(merge([]), [])\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 1.266,
+      "wall_s": 45.687
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": "timeout",
+      "exit": 1,
+      "elapsed_s": 150.31,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 20786,
+      "model_steps": 34,
+      "tokens": {
+        "input": 13096,
+        "output": 8177,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 436597
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 545,
+          "timestamp": 1797647606167,
+          "time": {
+            "start": 1797647605961,
+            "end": 1797647606164
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 370,
+          "timestamp": 1797647608022,
+          "time": {
+            "start": 1797647608018,
+            "end": 1797647608021
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797647608291,
+          "time": {
+            "start": 1797647608286,
+            "end": 1797647608289
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797647610626,
+          "time": {
+            "start": 1797647610193,
+            "end": 1797647610624
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 1134,
+          "timestamp": 1797647618153,
+          "time": {
+            "start": 1797647617960,
+            "end": 1797647618152
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 589,
+          "timestamp": 1797647622500,
+          "time": {
+            "start": 1797647622218,
+            "end": 1797647622498
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 589,
+          "timestamp": 1797647626896,
+          "time": {
+            "start": 1797647626647,
+            "end": 1797647626895
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647630693,
+          "time": {
+            "start": 1797647630452,
+            "end": 1797647630690
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647634545,
+          "time": {
+            "start": 1797647634292,
+            "end": 1797647634543
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647641123,
+          "time": {
+            "start": 1797647640842,
+            "end": 1797647641121
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647645151,
+          "time": {
+            "start": 1797647644890,
+            "end": 1797647645149
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647649038,
+          "time": {
+            "start": 1797647648794,
+            "end": 1797647649036
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647652890,
+          "time": {
+            "start": 1797647652631,
+            "end": 1797647652888
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647656756,
+          "time": {
+            "start": 1797647656513,
+            "end": 1797647656754
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647660506,
+          "time": {
+            "start": 1797647660278,
+            "end": 1797647660504
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647664337,
+          "time": {
+            "start": 1797647664094,
+            "end": 1797647664336
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647668064,
+          "time": {
+            "start": 1797647667822,
+            "end": 1797647668063
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647671842,
+          "time": {
+            "start": 1797647671589,
+            "end": 1797647671840
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647675765,
+          "time": {
+            "start": 1797647675518,
+            "end": 1797647675763
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647679416,
+          "time": {
+            "start": 1797647679170,
+            "end": 1797647679414
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647683222,
+          "time": {
+            "start": 1797647682972,
+            "end": 1797647683220
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647686915,
+          "time": {
+            "start": 1797647686666,
+            "end": 1797647686913
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647690591,
+          "time": {
+            "start": 1797647690349,
+            "end": 1797647690589
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647694265,
+          "time": {
+            "start": 1797647694030,
+            "end": 1797647694264
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647697947,
+          "time": {
+            "start": 1797647697717,
+            "end": 1797647697945
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647701615,
+          "time": {
+            "start": 1797647701385,
+            "end": 1797647701613
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647705273,
+          "time": {
+            "start": 1797647705030,
+            "end": 1797647705271
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647708962,
+          "time": {
+            "start": 1797647708733,
+            "end": 1797647708961
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647712652,
+          "time": {
+            "start": 1797647712403,
+            "end": 1797647712648
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647716419,
+          "time": {
+            "start": 1797647716173,
+            "end": 1797647716417
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647720115,
+          "time": {
+            "start": 1797647719868,
+            "end": 1797647720113
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647723791,
+          "time": {
+            "start": 1797647723544,
+            "end": 1797647723789
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647727421,
+          "time": {
+            "start": 1797647727178,
+            "end": 1797647727419
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647731036,
+          "time": {
+            "start": 1797647730787,
+            "end": 1797647731035
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 619,
+          "timestamp": 1797647734667,
+          "time": {
+            "start": 1797647734416,
+            "end": 1797647734665
+          }
+        }
+      ],
+      "prompt_sha256": "371f7dc0eb31a970087e072354d59fa926fa9fc68627d5745ea18a93c39caf21",
+      "ticket": "signed_query",
+      "setup_s": 0.312,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "gateway.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": false,
+      "saved": {
+        "code": "from urllib.parse import quote\n\n\ndef canonical(pairs):\n    encoded = [(quote(str(k), safe=\"\"), quote(str(v), safe=\"\")) for k, v in pairs]\n    encoded.sort()\n    return \"&\".join(f\"{k}={v}\" for k, v in encoded)\n",
+        "tests": "import unittest\n\nfrom gateway import canonical\n\n\nclass Regression(unittest.TestCase):\n    def test_percent_encodes_slash(self):\n        self.assertEqual(canonical([(\"path\", \"a/b\")]), \"path=a%2Fb\")\n\n    def test_percent_encodes_space_as_20(self):\n        self.assertEqual(canonical([(\"q\", \"hello world\")]), \"q=hello%20world\")\n\n    def test_preserves_duplicate_keys(self):\n        self.assertEqual(\n            canonical([(\"k\", \"1\"), (\"k\", \"2\")]),\n            \"k=1&k=2\",\n        )\n\n    def test_preserves_empty_values(self):\n        self.assertEqual(canonical([(\"k\", \"\")]), \"k=\")\n\n    def test_sorts_by_encoded_name_then_value(self):\n        pairs = [(\"b\", \"2\"), (\"a\", \"1\"), (\"b\", \"1\")]\n        self.assertEqual(canonical(pairs), \"a=1&b=1&b=2\")\n\n    def test_sorts_by_encoded_value_when_names_tie(self):\n        pairs = [(\"k\", \"b\"), (\"k\", \"a\")]\n        self.assertEqual(canonical(pairs), \"k=a&k=b\")\n\n    def test_encoded_order_can_reverse_plain_order(self):\n        pairs = [(\"k\", \"~\"), (\"k\", \" \")]\n        self.assertEqual(canonical(pairs), \"k=%20&k=%7E\")\n\n    def test_accepts_one_shot_iterable(self):\n        def gen():\n            yield (\"b\", \"2\")\n            yield (\"a\", \"1\")\n\n        self.assertEqual(canonical(gen()), \"a=1&b=2\")\n\n    def test_does_not_modify_input_list(self):\n        pairs = [(\"b\", \"2\"), (\"a\", \"1\")]\n        original = list(pairs)\n        canonical(pairs)\n        self.assertEqual(pairs, original)\n\n    def test_utf8_names_and_values(self):\n        self.assertEqual(canonical([(\"\u043a\u043b\u044e\u0447\", \"\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435\")]), \"%D0%BA%D0%BB%D1%8E%D1%87=%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5\")\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "FAIL",
+          "reference": "FAIL",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": false,
+        "scope_pass": true,
+        "functional": true,
+        "strict": false
+      },
+      "grading_s": 0.844,
+      "wall_s": 152.281
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 43.06,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 1034,
+      "model_steps": 4,
+      "tokens": {
+        "input": 6506,
+        "output": 1340,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 20435
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 590,
+          "timestamp": 1797647758836,
+          "time": {
+            "start": 1797647758657,
+            "end": 1797647758833
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 368,
+          "timestamp": 1797647771709,
+          "time": {
+            "start": 1797647771524,
+            "end": 1797647771707
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797647777165,
+          "time": {
+            "start": 1797647776241,
+            "end": 1797647777163
+          }
+        }
+      ],
+      "prompt_sha256": "c7faa80609067f9202a9e36544374f779089b53e0ccc5f00c471b38b63f084bd",
+      "ticket": "pagination",
+      "setup_s": 0.281,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from operator import itemgetter\n\nkey = itemgetter('created', 'id')\n\n\ndef page(rows, cursor, limit):\n    ordered = sorted(rows, key=key)\n    if cursor is not None:\n        ordered = [row for row in ordered if key(row) > cursor]\n    return ordered[:limit]\n",
+        "tests": "import unittest\n\nfrom orders import page\n\n\nclass Regression(unittest.TestCase):\n    def test_sorts_ascending_by_created_then_id(self):\n        rows = [\n            {'created': 2, 'id': 'b'},\n            {'created': 1, 'id': 'c'},\n            {'created': 1, 'id': 'a'},\n        ]\n        result = page(rows, None, 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(1, 'a'), (1, 'c'), (2, 'b')],\n        )\n\n    def test_equal_timestamps_tie_break_on_id(self):\n        rows = [\n            {'created': 5, 'id': 'z'},\n            {'created': 5, 'id': 'a'},\n            {'created': 5, 'id': 'm'},\n        ]\n        result = page(rows, None, 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(5, 'a'), (5, 'm'), (5, 'z')],\n        )\n\n    def test_cursor_filters_strictly_after(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n            {'created': 3, 'id': 'c'},\n        ]\n        result = page(rows, (2, 'b'), 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(3, 'c')],\n        )\n\n    def test_cursor_with_equal_timestamp_uses_id(self):\n        rows = [\n            {'created': 2, 'id': 'a'},\n            {'created': 2, 'id': 'b'},\n            {'created': 2, 'id': 'c'},\n        ]\n        result = page(rows, (2, 'b'), 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(2, 'c')],\n        )\n\n    def test_cursor_absent_from_rows(self):\n        rows = [\n            {'created': 1, 'id': 'a'},\n            {'created': 3, 'id': 'c'},\n        ]\n        result = page(rows, (2, 'x'), 10)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(3, 'c')],\n        )\n\n    def test_respects_limit(self):\n        rows = [\n            {'created': i, 'id': str(i)} for i in range(10)\n        ]\n        result = page(rows, None, 3)\n        self.assertEqual(len(result), 3)\n        self.assertEqual(\n            [(r['created'], r['id']) for r in result],\n            [(0, '0'), (1, '1'), (2, '2')],\n        )\n\n    def test_does_not_mutate_input(self):\n        rows = [\n            {'created': 2, 'id': 'b'},\n            {'created': 1, 'id': 'a'},\n        ]\n        original = [dict(r) for r in rows]\n        page(rows, None, 10)\n        self.assertEqual(rows, original)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.782,
+      "wall_s": 44.984
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 45.56,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2065,
+      "model_steps": 5,
+      "tokens": {
+        "input": 6909,
+        "output": 1290,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 27694
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 646,
+          "timestamp": 1797647804714,
+          "time": {
+            "start": 1797647804525,
+            "end": 1797647804712
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 1279,
+          "timestamp": 1797647813303,
+          "time": {
+            "start": 1797647813110,
+            "end": 1797647813301
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797647819668,
+          "time": {
+            "start": 1797647818957,
+            "end": 1797647819665
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797647822259,
+          "time": {
+            "start": 1797647822238,
+            "end": 1797647822258
+          }
+        }
+      ],
+      "prompt_sha256": "672ccdb89c083bd9a3451c6cfd55a776328aca9c34d2238d9c799972d8de9ddd",
+      "ticket": "billing",
+      "setup_s": 0.265,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "import decimal\nfrom decimal import Decimal, InvalidOperation\n\n\ndef cents(raw):\n    try:\n        value = Decimal(raw)\n    except InvalidOperation as exc:\n        raise ValueError(raw) from exc\n    if not value.is_finite():\n        raise ValueError(raw)\n    scaled = value * 100\n    return int(scaled.to_integral_value(rounding=decimal.ROUND_HALF_UP))\n",
+        "tests": "import unittest\n\nfrom billing import cents\n\n\nclass Regression(unittest.TestCase):\n    def test_signed_ties_round_half_away_from_zero(self):\n        self.assertEqual(cents(\"0.125\"), 13)\n        self.assertEqual(cents(\"-0.125\"), -13)\n        self.assertEqual(cents(\"0.135\"), 14)\n        self.assertEqual(cents(\"-0.135\"), -14)\n\n    def test_near_ties_do_not_round_up(self):\n        self.assertEqual(cents(\"0.124999999999999999999\"), 12)\n        self.assertEqual(cents(\"-0.124999999999999999999\"), -12)\n        self.assertEqual(cents(\"0.125000000000000000001\"), 13)\n        self.assertEqual(cents(\"-0.125000000000000000001\"), -13)\n\n    def test_large_amount_is_exact(self):\n        self.assertEqual(cents(\"12345678901234567.89\"), 1234567890123456789)\n        self.assertEqual(cents(\"-12345678901234567.89\"), -1234567890123456789)\n\n    def test_malformed_input_raises_value_error(self):\n        with self.assertRaises(ValueError):\n            cents(\"not-a-number\")\n\n    def test_nonfinite_input_raises_value_error(self):\n        with self.assertRaises(ValueError):\n            cents(\"NaN\")\n        with self.assertRaises(ValueError):\n            cents(\"Infinity\")\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 2,
+        "total": 2,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 0.875,
+      "wall_s": 47.594
+    },
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 48.66,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "slopgate_inspect",
+          "error"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2843,
+      "model_steps": 8,
+      "tokens": {
+        "input": 7314,
+        "output": 1362,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 49209
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 924,
+          "timestamp": 1797647853324,
+          "time": {
+            "start": 1797647853103,
+            "end": 1797647853322
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 339,
+          "timestamp": 1797647855718,
+          "time": {
+            "start": 1797647855711,
+            "end": 1797647855715
+          }
+        },
+        {
+          "error_class": "permission",
+          "error_bytes": 361,
+          "tool": "bash",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647856188,
+          "time": {
+            "start": 1797647856146,
+            "end": 1797647856186
+          }
+        },
+        {
+          "error_class": "other",
+          "error_bytes": 76,
+          "tool": "slopgate_inspect",
+          "status": "error",
+          "output_bytes": 0,
+          "timestamp": 1797647858301,
+          "time": {
+            "start": 1797647858297,
+            "end": 1797647858299
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 124,
+          "timestamp": 1797647859527,
+          "time": {
+            "start": 1797647859522,
+            "end": 1797647859525
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 1316,
+          "timestamp": 1797647866685,
+          "time": {
+            "start": 1797647866485,
+            "end": 1797647866683
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797647873456,
+          "time": {
+            "start": 1797647872844,
+            "end": 1797647873453
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_finish_task",
+          "status": "completed",
+          "output_bytes": 64,
+          "timestamp": 1797647875982,
+          "time": {
+            "start": 1797647875954,
+            "end": 1797647875980
+          }
+        }
+      ],
+      "prompt_sha256": "cbfb45b2244ce15e3a29205ac834accb0b7d9b40b4d79332f35606eea4070b65",
+      "ticket": "cache",
+      "setup_s": 0.297,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "import copy\n\nfrom directory import normalize\n\n\nclass Search:\n    def __init__(self, backend, clock, ttl=30):\n        self.backend = backend\n        self.clock = clock\n        self.ttl = ttl\n        self.cache = {}\n\n    def find(self, tenant, query):\n        name = normalize(query)\n        now = self.clock()\n        key = (tenant, name)\n        if key not in self.cache or self.cache[key][0] <= now:\n            self.cache[key] = (now + self.ttl, self.backend.lookup(tenant, name))\n        return copy.deepcopy(self.cache[key][1])\n",
+        "tests": "import unittest\n\nfrom directory import Directory\nfrom search import Search\n\n\nclass Clock:\n    def __init__(self):\n        self.now = 0\n\n    def __call__(self):\n        return self.now\n\n\nclass Regression(unittest.TestCase):\n    def setUp(self):\n        self.clock = Clock()\n        self.backend = Directory({\n            (\"acme\", \"alice\"): [\"Alice A\"],\n            (\"acme\", \"bob\"): [\"Bob B\"],\n            (\"beta\", \"alice\"): [\"Alice B\"],\n        })\n        self.search = Search(self.backend, self.clock, ttl=10)\n\n    def test_tenant_isolation(self):\n        self.assertEqual(self.search.find(\"acme\", \"alice\"), [\"Alice A\"])\n        self.assertEqual(self.search.find(\"beta\", \"alice\"), [\"Alice B\"])\n        self.assertEqual(len(self.backend.calls), 2)\n\n    def test_normalized_query_keying(self):\n        self.assertEqual(self.search.find(\"acme\", \"  ALICE  \"), [\"Alice A\"])\n        self.assertEqual(self.search.find(\"acme\", \"alice\"), [\"Alice A\"])\n        self.assertEqual(len(self.backend.calls), 1)\n\n    def test_empty_result_cached(self):\n        self.assertEqual(self.search.find(\"acme\", \"nobody\"), [])\n        self.assertEqual(self.search.find(\"acme\", \"nobody\"), [])\n        self.assertEqual(len(self.backend.calls), 1)\n\n    def test_ttl_boundary_refresh(self):\n        self.assertEqual(self.search.find(\"acme\", \"alice\"), [\"Alice A\"])\n        self.clock.now = 10\n        self.assertEqual(self.search.find(\"acme\", \"alice\"), [\"Alice A\"])\n        self.assertEqual(len(self.backend.calls), 2)\n\n    def test_caller_mutation_isolated(self):\n        result = self.search.find(\"acme\", \"alice\")\n        result.append(\"Mallory\")\n        self.assertEqual(self.search.find(\"acme\", \"alice\"), [\"Alice A\"])\n        self.assertEqual(len(self.backend.calls), 1)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 1.0,
+      "wall_s": 51.484
+    }
+  ],
+  "summary": {
+    "attempts": 8,
+    "functional": 6,
+    "strict": 5,
+    "accepted": 6,
+    "killed": 18,
+    "mutants": 19,
+    "original_red": 8,
+    "timeouts": 1,
+    "steps": 91,
+    "calls": 90,
+    "errors": 8,
+    "tool_bytes": 44149,
+    "client_s": 519.44,
+    "setup_s": 2.34,
+    "grade_s": 7.74,
+    "wall_s": 537.67,
+    "median_s": 49.54,
+    "p95_s": 152.281,
+    "tokens": {
+      "input": 63846,
+      "output": 17754,
+      "cache_read": 811640,
+      "cache_write": 0,
+      "reasoning": 0
+    },
+    "uncached_io_per_strict": 16320.0,
+    "valid_detections": 14,
+    "strict_accepted": 5
+  },
+  "total_s": 555.66
+}

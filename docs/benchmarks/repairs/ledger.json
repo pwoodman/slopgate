@@ -1,0 +1,17 @@
+{
+  "binary_sha256": "2668ce185defc696be05af99f27e879eaf2e514419e7f8e2a22c229e601fbe24",
+  "artifacts": {
+    "automatic.json": "49c8ea6280ba9037697d32b327e1ad15a9bf5de55a6cbf50519dcbe8d7f92574",
+    "control.json": "754dba3889ff916dd6855abbbbd61a1767ede2ffe64bd238fa0323150338513d",
+    "paired.json": "4655b18ddf727cfc72f464b9660c3e8b5951ad2a12c49da68b2d3a06fb08855e",
+    "qwen-optional.json": "3e36d69c199ae0f7c0ecdde8e7cc458b86bec923951754daf54305bf5ebe78a1",
+    "recheck-native.json": "e5600ceb93caf6e7458566fd6d87bd6f34cb0018d3ac04df77b2db94baa3f697",
+    "recheck-negatives.json": "9bac0a44b264fb4dc1dcfb43efe526037955c6557398506d8e325f47c797cc67",
+    "recheck-workflow.json": "7a0d5bbc2c191abb210f11209f18bfe9b8bd6bc7f7bb6c970960839251980741",
+    "rust.json": "3b46031c967fa96d2a6a438a15fd23c10ee6984ae80aa5a6abcde05ae6c5159d",
+    "sensitivity.json": "09d9c45ef97baaa9c6511c552934e55b2e139e42d8ec8619208ed0fb5bfab8a4",
+    "tree.json": "80f9f37cfc7c9827542663d76b9c818d540092d84f84ccab69ed1373f4cc81db",
+    "validation.json": "e63304a28af8505b4c3a840dfc04881265d3d7fa5d0c29b6c4596e12602417f6",
+    "webhook-extension.json": "60ab720e80a690f736f2f4be75e71d4ab27f1b48460257f384ee068937de3873"
+  }
+}

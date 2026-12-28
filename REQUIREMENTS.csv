@@ -1,0 +1,108 @@
+id,requirement,location,test,result
+SG-TRANS-001,JSON-RPC stdio MCP dual-era transport,src/mcp.rs,tests/gates.rs::mcp_stdio_covers_legacy_modern_and_malformed_json,PASS
+SG-BASE-001,Git baseline without destructive commands,src/baseline.rs,baseline::tests::captures_dirty_untracked_and_does_not_mutate,PASS
+SG-PATCH-001,Exact guarded patch,src/patch.rs,patch::tests::unique_match_preserves_crlf_and_rejects_stale_hash,PASS
+SG-EXEC-001,Allowlisted process broker with tree kill,src/exec.rs,tests/gates.rs::process_tree_timeout_kills_the_grandchild,PASS
+SG-EVID-001,Evidence ledger and exit codes,src/evidence.rs,evidence::tests::tampered_status_fails_the_digest,PASS
+SG-GRAPH-001,Transitive impact graph,src/graph.rs,graph::tests::chain_diamond_cycle_and_unrelated,PASS
+SG-DOCS-001,Version-aware docs retrieval,src/docs.rs,docs::tests::strips_scripts_and_blocks_metadata_redirect,PASS
+SG-RULE-001,Unfinished stubs,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-002,Fake responses,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-003,Production mocks,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-004,Missing requirements,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-005,Incorrect conditions,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-006,Missing edge cases,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-007,Null handling,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-008,Off-by-one,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-009,Date or currency errors,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-010,Disconnected features,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-011,Missing behavioral tests,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-012,Tautologies,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-013,Always-pass tests,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-014,Deleted tests,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-015,Weakened assertions,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-016,Disabled tests,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-017,Excessive mocking,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-018,Happy-path only,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-019,Flaky tests,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-020,False test claims,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-021,Overengineering,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-022,Underengineering,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-023,Duplication,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-024,God classes,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-025,Cycles,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-026,Boundary violations,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-027,Unnecessary layers,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-028,Tight coupling,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-029,Dead code,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-030,Naming drift,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-031,Inert buttons,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-032,Broken routes,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-033,Broken forms,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-034,Missing states,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-035,Stale state,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-036,Async races,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-037,Responsive breakage,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-038,Accessibility,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-039,Workflow regression,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-040,Confusing UX,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-041,Secrets,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-042,Injection,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-043,Missing authentication,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-044,Missing authorization,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-045,Tenant leakage,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-046,XSS,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-047,Unsafe configuration,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-048,Disabled TLS verification,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-049,Traversal or SSRF,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-050,Sensitive output,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-051,Hallucinated APIs,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-052,Schema mismatch,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-053,Status codes,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-054,Input validation,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-055,Middleware order,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-056,Missing error headers,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-057,SOAP faults,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-058,Breaking contracts,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-059,Pagination,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-060,Idempotency,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-061,Destructive SQL,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-062,Transactions,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-063,Unsafe migrations,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-064,N+1,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-065,Indexes,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-066,Unbounded queries,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-067,Generated drift,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-068,Join cardinality,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-069,Cache invalidation,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-070,Lost updates,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-071,Swallowed errors,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-072,False success,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-073,Timeouts,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-074,Infinite retries,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-075,Retry storms,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-076,Races,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-077,Deadlocks,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-078,Resource leaks,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-079,Shutdown,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-080,Recovery,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-081,Blocking async I/O,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-082,Repeated network calls,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-083,Nested loops,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-084,Memory growth,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-085,Re-renders,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-086,Bundle size,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-087,Excess I/O,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-088,Stampedes,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-089,Unbounded concurrency,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-090,Regressions,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-091,Unneeded dependencies,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-092,Invalid packages,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-093,Deployment failure,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-094,Disabled checks,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-095,Unrelated overwrites,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-096,Incomplete refactors,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-097,Repair loops,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-098,Token waste,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-099,Documentation drift,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS
+SG-RULE-100,False completion,src/rules.rs,rules::tests::positive_negative_and_legacy_fixtures,PASS

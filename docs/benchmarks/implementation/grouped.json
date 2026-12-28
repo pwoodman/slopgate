@@ -1,0 +1,1142 @@
+{
+  "planned_arms": [
+    "grouped",
+    "plain"
+  ],
+  "planned_cases": [
+    "pagination",
+    "billing",
+    "webhooks",
+    "cache"
+  ],
+  "repeat": 3,
+  "binary_sha256": "f9f850cbbedabe695d2a868a69d22e5ba64ce0e6da285832eb86f520167f2708",
+  "grader_sha256": "4f5abc27df813feb460ffda8a0bc6448fbe4186b5447b5d19246751b14e1be07",
+  "previous_sha256": null,
+  "seed": 8675309,
+  "python": "3.12.10",
+  "opencode_version": "1.19.6",
+  "workflow_prompt": true,
+  "source_sha256": "2f36e056bc4a7f74ed82d4c8aed80a4daeb9de624f937c52cf8c6228d2de14ab",
+  "results": [
+    {
+      "case": "pagination",
+      "arm": "grouped",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "UNVERIFIED",
+      "exit": 1,
+      "problem": "timeout",
+      "prompt_sha256": "49e6119f2f1346e2de208a9244366098bc62fad4be7a4e5056439d7006132225",
+      "binary_sha256": "f9f850cbbedabe695d2a868a69d22e5ba64ce0e6da285832eb86f520167f2708",
+      "elapsed_s": 300.48,
+      "model_steps": 31,
+      "tokens": {
+        "input": 25611,
+        "output": 2186,
+        "reasoning": 9677,
+        "cache_write": 0,
+        "cache_read": 211456
+      },
+      "tool_output_bytes": 819,
+      "tools": [
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "sg_run_smart",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "grep",
+          "error"
+        ]
+      ],
+      "diff_sha256": null
+    },
+    {
+      "case": "pagination",
+      "arm": "plain",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "PASS",
+      "exit": 0,
+      "problem": null,
+      "prompt_sha256": "e1ffbd73ccacefefb9b0a6a5b8918a5f5b195b60e9df116bbd7f4325255e00d0",
+      "binary_sha256": null,
+      "elapsed_s": 79.61,
+      "model_steps": 9,
+      "tokens": {
+        "input": 5261,
+        "output": 899,
+        "reasoning": 2271,
+        "cache_write": 0,
+        "cache_read": 46592
+      },
+      "tool_output_bytes": 3402,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "quality_pass": true,
+      "diff_sha256": "8f6ac63ceaab12b1b5a1798b2ffb45aff61627aef5dfbc5068a5d366173398b8"
+    },
+    {
+      "case": "billing",
+      "arm": "plain",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "PASS",
+      "exit": 0,
+      "problem": null,
+      "prompt_sha256": "a39299c1ba354d45750264082afa72899e5e3df0228d91b8a898d59849f89b56",
+      "binary_sha256": null,
+      "elapsed_s": 101.19,
+      "model_steps": 8,
+      "tokens": {
+        "input": 14048,
+        "output": 936,
+        "reasoning": 4004,
+        "cache_write": 0,
+        "cache_read": 31744
+      },
+      "tool_output_bytes": 2784,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "quality_pass": true,
+      "diff_sha256": "70450a85ecd430936fb7797e53fa45289c0964850f61dace3360a1dc87075c54"
+    },
+    {
+      "case": "billing",
+      "arm": "grouped",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "FAIL",
+      "exit": 0,
+      "problem": null,
+      "prompt_sha256": "8ca377d1b5e2b496aef6cd9d150730642820c0f0b0e87066850f39c954c7822e",
+      "binary_sha256": "f9f850cbbedabe695d2a868a69d22e5ba64ce0e6da285832eb86f520167f2708",
+      "elapsed_s": 276.28,
+      "model_steps": 27,
+      "tokens": {
+        "input": 29173,
+        "output": 4409,
+        "reasoning": 7204,
+        "cache_write": 0,
+        "cache_read": 208384
+      },
+      "tool_output_bytes": 6198,
+      "tools": [
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "edit",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "scope_pass": true,
+      "mcp_accepted": false,
+      "quality_pass": true,
+      "diff_sha256": "ab4b796cc006930688f216f4453c250d31d1055f910b392b87d600e3b16090b9"
+    },
+    {
+      "case": "webhooks",
+      "arm": "grouped",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "PASS",
+      "exit": 0,
+      "problem": null,
+      "prompt_sha256": "a705b243b3a960f2da6208e4e5992399330ebcd6ff1c3158a377dbdfeaf2e231",
+      "binary_sha256": "f9f850cbbedabe695d2a868a69d22e5ba64ce0e6da285832eb86f520167f2708",
+      "elapsed_s": 218.61,
+      "model_steps": 14,
+      "tokens": {
+        "input": 21483,
+        "output": 3483,
+        "reasoning": 6376,
+        "cache_write": 0,
+        "cache_read": 103424
+      },
+      "tool_output_bytes": 10631,
+      "tools": [
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "quality_pass": true,
+      "diff_sha256": "94031e1739f7455e487fd1a2f19b427a024a57d6457f37f2966805bca2986042"
+    },
+    {
+      "case": "webhooks",
+      "arm": "plain",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "PASS",
+      "exit": 0,
+      "problem": null,
+      "prompt_sha256": "1f5731815969d1b5e0fdd279ced7bcd5823f16f47c6f4f2b65b4a83d6438e5e0",
+      "binary_sha256": null,
+      "elapsed_s": 122.48,
+      "model_steps": 8,
+      "tokens": {
+        "input": 8707,
+        "output": 1737,
+        "reasoning": 4054,
+        "cache_write": 0,
+        "cache_read": 41472
+      },
+      "tool_output_bytes": 3909,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "write",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "quality_pass": true,
+      "diff_sha256": "725899aff70bfcb69ea91ecdce77d7829cafaf51cc8415520ea366239f506d52"
+    },
+    {
+      "case": "cache",
+      "arm": "plain",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "PASS",
+      "exit": 0,
+      "problem": null,
+      "prompt_sha256": "a21c9be52179a013436199cf83c961cbda9f9f7a341551062be6ad5bf42519e4",
+      "binary_sha256": null,
+      "elapsed_s": 91.67,
+      "model_steps": 9,
+      "tokens": {
+        "input": 9175,
+        "output": 1413,
+        "reasoning": 2560,
+        "cache_write": 0,
+        "cache_read": 48128
+      },
+      "tool_output_bytes": 5022,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "quality_pass": true,
+      "diff_sha256": "e7882c3b96072c28caf7beadeb4c9cea16bee069de3e3dbbe751724a8fd18595"
+    },
+    {
+      "case": "cache",
+      "arm": "grouped",
+      "model": "opencode/iceman-free",
+      "trial": 1,
+      "status": "PASS",
+      "exit": 0,
+      "problem": null,
+      "prompt_sha256": "2ad46d465d15320adbc080d02174f252254443946674ade1b8a4e72c872a343d",
+      "binary_sha256": "f9f850cbbedabe695d2a868a69d22e5ba64ce0e6da285832eb86f520167f2708",
+      "elapsed_s": 71.14,
+      "model_steps": 6,
+      "tokens": {
+        "input": 5224,
+        "output": 1593,
+        "reasoning": 1545,
+        "cache_write": 0,
+        "cache_read": 34304
+      },
+      "tool_output_bytes": 2455,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ]
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "quality_pass": true,
+      "diff_sha256": "31543d14a7932403c42bbfc7d4be995c707531886eb9563fa57e60145ca2878f"
+    },
+    {
+      "case": "pagination",
+      "arm": "grouped",
+      "model": "opencode/iceman-free",
+      "trial": 2,
+      "status": "UNVERIFIED",
+      "exit": 1,
+      "problem": "provider_free_limit",
+      "prompt_sha256": "49e6119f2f1346e2de208a9244366098bc62fad4be7a4e5056439d7006132225",
+      "binary_sha256": "f9f850cbbedabe695d2a868a69d22e5ba64ce0e6da285832eb86f520167f2708",
+      "elapsed_s": 7.66,
+      "model_steps": 0,
+      "tokens": null,
+      "tool_output_bytes": 0,
+      "tools": [],
+      "diff_sha256": null
+    }
+  ],
+  "comparison": {
+    "complete_pairs": 3,
+    "excluded": [
+      [
+        "billing",
+        2
+      ],
+      [
+        "billing",
+        3
+      ],
+      [
+        "cache",
+        2
+      ],
+      [
+        "cache",
+        3
+      ],
+      [
+        "pagination",
+        1
+      ],
+      [
+        "pagination",
+        2
+      ],
+      [
+        "pagination",
+        3
+      ],
+      [
+        "webhooks",
+        2
+      ],
+      [
+        "webhooks",
+        3
+      ]
+    ],
+    "totals": {
+      "grouped": {
+        "runs": 3,
+        "hidden_pass": 3,
+        "scope_pass": 3,
+        "red_on_starter": 3,
+        "strict_pass": 2,
+        "mutants_caught": 7,
+        "mutants_assessed": 7,
+        "elapsed_s": 566.03,
+        "steps": 47,
+        "calls": 52,
+        "tool_errors": 18,
+        "tool_output_bytes": 19284,
+        "tokens": {
+          "input": 55880,
+          "output": 9485,
+          "reasoning": 15125,
+          "cache_read": 346112,
+          "cache_write": 0
+        },
+        "median_seconds": 218.61,
+        "p95_seconds": 276.28
+      },
+      "plain": {
+        "runs": 3,
+        "hidden_pass": 3,
+        "scope_pass": 3,
+        "red_on_starter": 3,
+        "strict_pass": 3,
+        "mutants_caught": 7,
+        "mutants_assessed": 7,
+        "elapsed_s": 315.34,
+        "steps": 25,
+        "calls": 38,
+        "tool_errors": 9,
+        "tool_output_bytes": 11715,
+        "tokens": {
+          "input": 31930,
+          "output": 4086,
+          "reasoning": 10618,
+          "cache_read": 121344,
+          "cache_write": 0
+        },
+        "median_seconds": 101.19,
+        "p95_seconds": 122.48
+      }
+    },
+    "intention_to_run": {
+      "grouped": {
+        "planned": 12,
+        "attempted": 5,
+        "missing": 7,
+        "strict_success": 2,
+        "unverified": 2,
+        "cost_per_strict_success": {
+          "seconds": 437.085,
+          "input": null,
+          "output": null,
+          "steps": 39.0,
+          "bytes": 10051.5
+        },
+        "elapsed_all_attempts_s": 874.17,
+        "errors_by_tool": {
+          "sg_begin_task": 8,
+          "sg_inspect": 7,
+          "read": 16,
+          "bash": 7,
+          "sg_run_smart": 1,
+          "glob": 1,
+          "grep": 1,
+          "sg_patch_exact": 5,
+          "edit": 1
+        },
+        "gate_accepted_but_quality_failed": 0,
+        "problems": {
+          "timeout": 1,
+          "provider_free_limit": 1
+        }
+      },
+      "plain": {
+        "planned": 12,
+        "attempted": 4,
+        "missing": 8,
+        "strict_success": 4,
+        "unverified": 0,
+        "cost_per_strict_success": {
+          "seconds": 98.737,
+          "input": 9297.75,
+          "output": 1246.25,
+          "steps": 8.5,
+          "bytes": 3779.25
+        },
+        "elapsed_all_attempts_s": 394.95,
+        "errors_by_tool": {
+          "bash": 11
+        },
+        "gate_accepted_but_quality_failed": 0,
+        "problems": {}
+      }
+    },
+    "ticket_clusters": 3,
+    "paired": {
+      "grouped_minus_plain": {
+        "seconds": {
+          "mean_difference": 83.563,
+          "median_difference": 96.13,
+          "cluster_ci95": [
+            -20.53,
+            175.09
+          ]
+        },
+        "steps": {
+          "mean_difference": 7.333,
+          "median_difference": 6,
+          "cluster_ci95": [
+            -3.0,
+            19.0
+          ]
+        },
+        "calls": {
+          "mean_difference": 4.667,
+          "median_difference": 0,
+          "cluster_ci95": [
+            -6.0,
+            20.0
+          ]
+        },
+        "bytes": {
+          "mean_difference": 2523,
+          "median_difference": 3414,
+          "cluster_ci95": [
+            -2567.0,
+            6722.0
+          ]
+        },
+        "errors": {
+          "mean_difference": 3,
+          "median_difference": 0,
+          "cluster_ci95": [
+            -3.0,
+            12.0
+          ]
+        },
+        "input": {
+          "mean_difference": 7983.333,
+          "median_difference": 12776,
+          "cluster_ci95": [
+            -3951.0,
+            15125.0
+          ]
+        },
+        "output": {
+          "mean_difference": 1799.667,
+          "median_difference": 1746,
+          "cluster_ci95": [
+            180.0,
+            3473.0
+          ]
+        },
+        "cache_read": {
+          "mean_difference": 74922.667,
+          "median_difference": 61952,
+          "cluster_ci95": [
+            -13824.0,
+            176640.0
+          ]
+        },
+        "reasoning": {
+          "mean_difference": 1502.333,
+          "median_difference": 2322,
+          "cluster_ci95": [
+            -1015.0,
+            3200.0
+          ]
+        },
+        "strict": {
+          "mean_difference": -0.333,
+          "median_difference": 0,
+          "cluster_ci95": [
+            -1.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "note": "Cluster bootstrap by ticket. A four-ticket study cannot establish release performance."
+  }
+}

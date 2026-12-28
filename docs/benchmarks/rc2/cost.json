@@ -1,0 +1,29 @@
+{
+  "candidate": {
+    "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+    "runs": [
+      {
+        "warm_probe_ms": 0.707,
+        "first_probe_ms": 36.076,
+        "warm_page_ms": 0.765,
+        "first_page_ms": 34.372,
+        "failure_bytes": [
+          1057,
+          405,
+          418
+        ]
+      },
+      {
+        "warm_probe_ms": 0.709,
+        "first_probe_ms": 40.289,
+        "warm_page_ms": 0.862,
+        "first_page_ms": 36.022,
+        "failure_bytes": [
+          1057,
+          405,
+          418
+        ]
+      }
+    ]
+  }
+}

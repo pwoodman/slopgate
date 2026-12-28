@@ -1,0 +1,11 @@
+{
+  "post_hoc": true,
+  "test": "import sqlite3\nfrom inbox import setup, receive\ndb = sqlite3.connect(':memory:')\nsetup(db)\ndb.execute('CREATE UNIQUE INDEX different_constraint ON inbox(body)')\nassert receive(db, 'a', '1', 'payload') is True\nassert receive(db, 'a', '1', 'changed') is False\nwith self.assertRaises(sqlite3.IntegrityError):\n    receive(db, 'a', '2', 'payload')\nassert db.execute('SELECT tenant, event, body FROM inbox').fetchall() == [('a','1','payload')]\ndb.close()\n",
+  "results": {
+    "reference": "PASS",
+    "broad_ignore": "FAIL",
+    "mcp": "PASS",
+    "plain": "FAIL"
+  },
+  "report_sha256": "630fc412de4d685685f17c47b5b08a91b3761799394649203756f4e964ae9c20"
+}

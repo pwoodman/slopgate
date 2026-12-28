@@ -1,0 +1,179 @@
+{
+  "results": [
+    {
+      "case": "pagination",
+      "status": "PASS",
+      "calls": [
+        {
+          "tool": "begin_task",
+          "seconds": 0.265,
+          "wire_bytes": 1998,
+          "text_bytes": 684
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 0.25,
+          "wire_bytes": 1116,
+          "text_bytes": 282
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 1.141,
+          "wire_bytes": 1353,
+          "text_bytes": 57
+        }
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true
+    },
+    {
+      "case": "billing",
+      "status": "PASS",
+      "calls": [
+        {
+          "tool": "begin_task",
+          "seconds": 0.266,
+          "wire_bytes": 1808,
+          "text_bytes": 590
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 0.25,
+          "wire_bytes": 1092,
+          "text_bytes": 270
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 0.828,
+          "wire_bytes": 1356,
+          "text_bytes": 57
+        }
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true
+    },
+    {
+      "case": "webhooks",
+      "status": "PASS",
+      "calls": [
+        {
+          "tool": "begin_task",
+          "seconds": 0.281,
+          "wire_bytes": 2126,
+          "text_bytes": 751
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 0.266,
+          "wire_bytes": 1128,
+          "text_bytes": 288
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 1.203,
+          "wire_bytes": 1352,
+          "text_bytes": 57
+        }
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true
+    },
+    {
+      "case": "cache",
+      "status": "PASS",
+      "calls": [
+        {
+          "tool": "begin_task",
+          "seconds": 0.265,
+          "wire_bytes": 2256,
+          "text_bytes": 808
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 0.235,
+          "wire_bytes": 1112,
+          "text_bytes": 280
+        },
+        {
+          "tool": "patch_exact",
+          "seconds": 0.75,
+          "wire_bytes": 1353,
+          "text_bytes": 57
+        }
+      ],
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true
+    }
+  ],
+  "repair_profile": false,
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7"
+}

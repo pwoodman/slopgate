@@ -1,0 +1,48 @@
+{
+  "previous": {
+    "binary_sha256": "c45874f3c6e9b46310ffb2288d96b7d2db26ed8e527c83956431b57a77f57e0b",
+    "runs": [
+      {
+        "warm_page_ms": 0.425,
+        "first_page_ms": 25.09,
+        "failure_bytes": [
+          1058,
+          501,
+          514
+        ]
+      },
+      {
+        "warm_page_ms": 0.549,
+        "first_page_ms": 31.737,
+        "failure_bytes": [
+          1058,
+          501,
+          514
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "binary_sha256": "88777e3b9b662ba616e565ae3efbfe6c1b3966913e28720d0bf2688e8d8caea5",
+    "runs": [
+      {
+        "warm_page_ms": 0.513,
+        "first_page_ms": 28.624,
+        "failure_bytes": [
+          1058,
+          501,
+          514
+        ]
+      },
+      {
+        "warm_page_ms": 0.461,
+        "first_page_ms": 24.702,
+        "failure_bytes": [
+          1058,
+          501,
+          514
+        ]
+      }
+    ]
+  }
+}

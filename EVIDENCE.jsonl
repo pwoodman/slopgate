@@ -1,0 +1,16 @@
+{"id":"SG-TEST-LIB","command":"cargo test --workspace --all-features -- --test-threads=4","result":"PASS","detail":"42 library tests passed, including 100 rule fixtures and held-out precision"}
+{"id":"SG-TEST-GATES","command":"cargo test --test gates -- --test-threads=4","result":"PASS","detail":"MCP stdio, job-object tree kill, log quota, and parent-path rejection passed twice"}
+{"id":"SG-BENCH","command":"cargo run --locked -- --json benchmark --graders","result":"PASS","detail":"100 local oracles, failed 0, unverified 0, exit 0. Paid model runs were not started."}
+{"id":"SG-GOOD","command":"slopgate begin && edit src/lib.rs && slopgate check","result":"PASS","detail":"exit 0, blocking 0, evidence 396ddbe8635373c596d967d4"}
+{"id":"SG-BAD","command":"slopgate begin && add todo and AKIA fixture && slopgate check","result":"FAIL","detail":"exit 1, blocking 4, rules 1, 11, 25, 41, evidence f2a0f5d9e41573e7dd31a0e2"}
+{"id":"SG-RELEASE","command":"cargo build --release --locked","result":"PASS","detail":"target/release/slopgate.exe 3634176 bytes sha256 427e9332643ceee2a3aeeb6ce52cd7469accb70ddcf4c4873214093e8c1a4c6b"}
+{"id":"SG-STARTUP","command":"five slopgate --help timings and one serve working set","result":"MEASURED","detail":"ms 845.7, 9.99, 9.85, 9.89, 9.73; working_set 6180864; private 1064960"}
+{"id":"SG-AUDIT","command":"cargo audit","result":"UNVERIFIED","detail":"cargo-audit is not installed"}
+{"id":"SG-DOCKER","command":"docker build","result":"UNVERIFIED","detail":"docker is not installed; Dockerfile and CI job are present"}
+{"id":"SG-CROSS","command":"CI linux macos windows","result":"UNVERIFIED","detail":"workflow written, not executed on this workstation"}
+{"id":"SG-WIN-INSTALL","command":"install/install.ps1 -HostName grok","result":"PASS","detail":"copied target/release/slopgate.exe to %LOCALAPPDATA%\\slopgate\\slopgate.exe sha256 6e7e8abc11ccbd39775689a3e87aa7c4adeda02c7056088ab002ae31e794a306 size 3636736; user Path updated; .cursor/hooks.json and slopgate.ps1 written; mcp.json slopgate serve registered"}
+{"id":"SG-WIN-CLI","command":"installed slopgate begin and check on a temp repo","result":"PASS","detail":"begin exit 0; unchanged check exit 0; good edit exit 0 blocking 0; bad edit exit 1 blocking 2 rules 1 and 41"}
+{"id":"SG-WIN-MCP","command":"installed slopgate serve initialize tools/call","result":"PASS","detail":"protocol 2025-06-18; begin_task isError false; verify_slop PASS blocking 0; verify FAIL blocking 2 rules 1 and 41"}
+{"id":"SG-WIN-HOOK","command":".cursor/hooks/slopgate.ps1 on good and bad temp repos","result":"PASS","detail":"good exit 0 permission allow; bad exit 2 permission deny"}
+{"id":"SG-WIN-SELF","command":"installed slopgate check on the product repo","result":"PASS","detail":"exit 0 status PASS blocking 0; preexisting catalog matches are non-blocking; examples/defective and fixtures are ignored"}
+{"id":"SG-BENCH-COMPARE","command":"slopgate benchmark --compare","result":"PASS","detail":"100 tasks, 20 per tier, both arms PASS, gate blocking 0, elapsed_ms 28400, solver reference-repair, llm UNVERIFIED because no model endpoint was configured"}

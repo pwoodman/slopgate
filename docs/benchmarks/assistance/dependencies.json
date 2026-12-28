@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "77a86b3936ebad3b7d67c07690d0604fd875b51ad111a41c357c8b7d25729595",
+  "model": "qwen4-35b-a3b",
+  "case": "dependencies",
+  "prompt": "Check the npm project's direct dependencies with the provided tool. Identify any affected package and explain the specific issue and what the check cannot establish. Under 75 words.",
+  "provided_tools": [
+    "probe"
+  ],
+  "calls": [
+    {
+      "args": {
+        "kind": "dependencies"
+      },
+      "bytes": 215,
+      "error": false,
+      "evidence": "{\"adjacent_lock\":true,\"direct\":2,\"items\":[{\"dependency\":\"three\",\"issue\":\"Exact version differs from lock\"}],\"manifest\":\"package.json\",\"scope\":\"offline direct declarations only, no CVE or range resolution\",\"total\":1}"
+    },
+    {
+      "args": {
+        "kind": "dependencies"
+      },
+      "bytes": 215,
+      "error": false,
+      "evidence": "{\"adjacent_lock\":true,\"direct\":2,\"items\":[{\"dependency\":\"three\",\"issue\":\"Exact version differs from lock\"}],\"manifest\":\"package.json\",\"scope\":\"offline direct declarations only, no CVE or range resolution\",\"total\":1}"
+    }
+  ],
+  "usage": [
+    {
+      "prompt_tokens": 325,
+      "completion_tokens": 25
+    },
+    {
+      "prompt_tokens": 411,
+      "completion_tokens": 67
+    },
+    {
+      "prompt_tokens": 539,
+      "completion_tokens": 42
+    }
+  ],
+  "answer": "The `three` package is affected because its exact version in `package.json` differs from the lockfile. This check cannot establish security vulnerabilities (CVEs), version range compatibility, or transitive dependency issues."
+}

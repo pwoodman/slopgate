@@ -1,0 +1,68 @@
+{
+  "binary_sha256": "a10836ff7fe189d32e771c22da45b3d33275214ad1d45235805452622d15c89b",
+  "planned": [
+    "self-test",
+    "protocol",
+    "install",
+    "tree",
+    "grader",
+    "controls",
+    "workflow",
+    "profile"
+  ],
+  "results": [
+    {
+      "name": "self-test",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 0.94
+    },
+    {
+      "name": "protocol",
+      "status": "PASS",
+      "exit": 0,
+      "counts": {
+        "PASS": 5
+      },
+      "seconds": 1.19
+    },
+    {
+      "name": "install",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 24.38
+    },
+    {
+      "name": "tree",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 4.5
+    },
+    {
+      "name": "grader",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 2.39
+    },
+    {
+      "name": "controls",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 46.72
+    },
+    {
+      "name": "workflow",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 13.03
+    },
+    {
+      "name": "profile",
+      "status": "PASS",
+      "exit": 0,
+      "seconds": 14.42
+    }
+  ],
+  "complete": true,
+  "status": "PASS"
+}

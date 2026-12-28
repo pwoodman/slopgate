@@ -1,0 +1,387 @@
+{
+  "binary_sha256": "96246442ab970d3501a0f22d6c1fb308a5d2f842d615afef37295e01111f639a",
+  "inputs": {
+    "tests/live/route_trial.py": "caa9793c3c0ac392b2039ca12e29aed187e967e37ca03b6b400e949fb46285b0",
+    "tests/live/repair_benchmark.py": "778ea466e4c8293e6d8ec37d0dc1776876e356477752fb15cc62bfac944b643f",
+    "tests/live/bench.py": "5172975b8ca2f1ef69ae9410d41ff299e7cc969f0477e9d76dbcd595945b1208",
+    "install/opencode.py": "492b912197c5e1553690fb91c17ce125fd7503a24c61d950d264468803385a9d",
+    "install/slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a",
+    "install/repair.mjs": "4c5e0a33fd299e8ddcdf32dae0fc5fb492365e4cc5cf1218a6f62727f94cb634",
+    "tests/live/cases.py": "4995606322a2e493726f37ef2a0c72ddb30df72ddef182e99ed6bebfe6840b73",
+    "tests/live/fresh.py": "89ac4ad141e1754c6e0bde340f27890885f56843721d7db40fa2c049cb13f4cc",
+    "tests/live/hard_cases.py": "091aee6256874c44af7639812e41c70a017f5d958ed9fcba6eeb6bec4028488b"
+  },
+  "controls": {
+    "pagination": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "billing": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "webhooks": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "cache": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    },
+    "retry_after": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "signed_query": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true
+    },
+    "inventory": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    },
+    "intervals": {
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true
+    }
+  },
+  "model": "local/qwen4-35b-a3b",
+  "seed": 20261219,
+  "plan": [
+    [
+      "cache",
+      "mcp"
+    ],
+    [
+      "cache",
+      "plain"
+    ],
+    [
+      "billing",
+      "plain"
+    ],
+    [
+      "billing",
+      "mcp"
+    ],
+    [
+      "inventory",
+      "mcp"
+    ],
+    [
+      "inventory",
+      "plain"
+    ],
+    [
+      "intervals",
+      "plain"
+    ],
+    [
+      "intervals",
+      "mcp"
+    ],
+    [
+      "webhooks",
+      "mcp"
+    ],
+    [
+      "webhooks",
+      "plain"
+    ],
+    [
+      "pagination",
+      "plain"
+    ],
+    [
+      "pagination",
+      "mcp"
+    ],
+    [
+      "signed_query",
+      "mcp"
+    ],
+    [
+      "signed_query",
+      "plain"
+    ],
+    [
+      "retry_after",
+      "plain"
+    ],
+    [
+      "retry_after",
+      "mcp"
+    ]
+  ],
+  "timeout": 150,
+  "rows": [
+    {
+      "model": "local/qwen4-35b-a3b",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 47.06,
+      "tools": [
+        [
+          "slopgate_begin_task",
+          "completed"
+        ],
+        [
+          "slopgate_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ],
+        [
+          "slopgate_patch_exact",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2339,
+      "model_steps": 6,
+      "tokens": {
+        "input": 6957,
+        "output": 1326,
+        "reasoning": 0,
+        "cache_write": 0,
+        "cache_read": 33186
+      },
+      "measurements": [
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_begin_task",
+          "status": "completed",
+          "output_bytes": 714,
+          "timestamp": 1797644383323,
+          "time": {
+            "start": 1797644383138,
+            "end": 1797644383320
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_inspect",
+          "status": "completed",
+          "output_bytes": 339,
+          "timestamp": 1797644385398,
+          "time": {
+            "start": 1797644385393,
+            "end": 1797644385397
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "bash",
+          "status": "completed",
+          "output_bytes": 103,
+          "timestamp": 1797644387717,
+          "time": {
+            "start": 1797644387289,
+            "end": 1797644387715
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 1107,
+          "timestamp": 1797644396152,
+          "time": {
+            "start": 1797644395160,
+            "end": 1797644396149
+          }
+        },
+        {
+          "error_class": null,
+          "error_bytes": 0,
+          "tool": "slopgate_patch_exact",
+          "status": "completed",
+          "output_bytes": 76,
+          "timestamp": 1797644402533,
+          "time": {
+            "start": 1797644401827,
+            "end": 1797644402531
+          }
+        }
+      ],
+      "prompt_sha256": "cbfb45b2244ce15e3a29205ac834accb0b7d9b40b4d79332f35606eea4070b65",
+      "ticket": "cache",
+      "setup_s": 0.297,
+      "profile": "repair",
+      "used": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "accepted": true,
+      "saved": {
+        "code": "from directory import normalize\n\n\nclass Search:\n    def __init__(self, backend, clock, ttl=30):\n        self.backend = backend\n        self.clock = clock\n        self.ttl = ttl\n        self.cache = {}\n\n    def find(self, tenant, query):\n        name = normalize(query)\n        now = self.clock()\n        key = (tenant, name)\n        if key not in self.cache or self.cache[key][0] <= now:\n            self.cache[key] = (now + self.ttl, self.backend.lookup(tenant, name))\n        return list(self.cache[key][1])\n",
+        "tests": "import unittest\n\nfrom directory import Directory\nfrom search import Search\n\n\nclass FakeClock:\n    def __init__(self):\n        self.now = 1000.0\n\n    def __call__(self):\n        return self.now\n\n    def advance(self, seconds):\n        self.now += seconds\n\n\nclass Regression(unittest.TestCase):\n    def setUp(self):\n        self.clock = FakeClock()\n        self.backend = Directory({\n            (\"acme\", \"alice\"): [\"alice@acme\"],\n            (\"acme\", \"bob\"): [\"bob@acme\"],\n            (\"globex\", \"alice\"): [\"alice@globex\"],\n        })\n        self.search = Search(self.backend, self.clock, ttl=30)\n\n    def test_tenant_isolation(self):\n        acme = self.search.find(\"acme\", \"alice\")\n        globex = self.search.find(\"globex\", \"alice\")\n        self.assertEqual(acme, [\"alice@acme\"])\n        self.assertEqual(globex, [\"alice@globex\"])\n        self.assertEqual(len(self.backend.calls), 2)\n\n    def test_query_normalization(self):\n        self.search.find(\"acme\", \"  ALICE  \")\n        self.search.find(\"acme\", \"alice\")\n        self.assertEqual(len(self.backend.calls), 1)\n\n    def test_empty_results_cached(self):\n        self.search.find(\"acme\", \"charlie\")\n        self.search.find(\"acme\", \"charlie\")\n        self.assertEqual(len(self.backend.calls), 1)\n\n    def test_ttl_boundary_refresh(self):\n        self.search.find(\"acme\", \"alice\")\n        self.clock.advance(29)\n        self.search.find(\"acme\", \"alice\")\n        self.assertEqual(len(self.backend.calls), 1)\n        self.clock.advance(1)\n        self.search.find(\"acme\", \"alice\")\n        self.assertEqual(len(self.backend.calls), 2)\n\n    def test_caller_mutation_isolation(self):\n        result = self.search.find(\"acme\", \"alice\")\n        result.append(\"hacker@evil\")\n        fresh = self.search.find(\"acme\", \"alice\")\n        self.assertEqual(fresh, [\"alice@acme\"])\n        self.assertEqual(len(self.backend.calls), 1)\n"
+      },
+      "grade": {
+        "checks": {
+          "public": "PASS",
+          "hidden": "PASS",
+          "candidate": "PASS",
+          "reference": "PASS",
+          "original": "FAIL"
+        },
+        "mutations": [
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ],
+        "killed": 3,
+        "total": 3,
+        "quality_pass": true,
+        "scope_pass": true,
+        "functional": true,
+        "strict": true
+      },
+      "grading_s": 1.156,
+      "wall_s": 49.64
+    }
+  ],
+  "stop": "in_progress",
+  "total_s": 70.7,
+  "summary": {
+    "mcp": {
+      "attempts": 1,
+      "functional": 1,
+      "strict": 1,
+      "accepted": 1,
+      "killed": 3,
+      "mutants": 3,
+      "original_red": 1,
+      "timeouts": 0,
+      "steps": 6,
+      "calls": 5,
+      "errors": 0,
+      "tool_bytes": 2339,
+      "client_s": 47.06,
+      "setup_s": 0.3,
+      "grade_s": 1.16,
+      "wall_s": 49.64,
+      "median_s": 49.64,
+      "p95_s": 49.64,
+      "tokens": {
+        "input": 6957,
+        "output": 1326,
+        "cache_read": 33186,
+        "cache_write": 0,
+        "reasoning": 0
+      },
+      "uncached_io_per_strict": 8283.0
+    }
+  },
+  "client": "1.19.6"
+}

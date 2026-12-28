@@ -1,0 +1,11 @@
+{
+  "binary_sha256": "c45874f3c6e9b46310ffb2288d96b7d2db26ed8e527c83956431b57a77f57e0b",
+  "calls": 45,
+  "root_manifest_inferred": true,
+  "review_files": 8,
+  "unused_files": 6,
+  "manifests": 4,
+  "expected_errors": 5,
+  "research_bytes": 1366,
+  "alternating_reads_and_edit_reset": true
+}

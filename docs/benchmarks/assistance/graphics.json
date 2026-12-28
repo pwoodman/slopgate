@@ -1,0 +1,45 @@
+{
+  "binary_sha256": "77a86b3936ebad3b7d67c07690d0604fd875b51ad111a41c357c8b7d25729595",
+  "model": "qwen4-35b-a3b",
+  "case": "graphics",
+  "prompt": "Use the provided tool to review scene.ts for lifecycle risks and identify unused bindings. Cite specific line numbers and a concrete test for repeat mounts. Under 100 words.",
+  "provided_tools": [
+    "probe"
+  ],
+  "calls": [
+    {
+      "args": {
+        "kind": "review",
+        "target": "scene.ts",
+        "full": true
+      },
+      "bytes": 76,
+      "error": true,
+      "evidence": "{\"code\":\"args\",\"message\":\"Unexpected full for review probe\",\"status\":\"FAIL\"}"
+    },
+    {
+      "args": {
+        "kind": "review",
+        "target": "scene.ts"
+      },
+      "bytes": 543,
+      "error": false,
+      "evidence": "{\"items\":[{\"check\":\"three_resource\",\"line\":3,\"review\":\"Dispose owned GPU resources on teardown, preserve shared assets. Compare renderer.info.memory across remounts.\"},{\"check\":\"three_loop\",\"line\":5,\"review\":\"Stop the render loop on teardown. Remount twice and check only one loop remains.\"}],\"scope\":\"file-local review prompts only\",\"total\":2,\"unused_candidates\":{\"items\":[{\"kind\":\"binding\",\"line\":4,\"name\":\"obsolete\"}],\"scope\":\"single identifier occurrence in file. Check external use, callbacks and side effects before removal.\",\"total\":1}}"
+    }
+  ],
+  "usage": [
+    {
+      "prompt_tokens": 327,
+      "completion_tokens": 49
+    },
+    {
+      "prompt_tokens": 406,
+      "completion_tokens": 37
+    },
+    {
+      "prompt_tokens": 574,
+      "completion_tokens": 86
+    }
+  ],
+  "answer": "**Lifecycle Risks:**\n- **Line 3:** GPU resources must be disposed on teardown; verify `renderer.info.memory` stays stable across remounts.\n- **Line 5:** Render loop must stop on teardown. Test: mount twice, assert only one active loop.\n\n**Unused Binding:**\n- **Line 4:** `obsolete` appears unused. Verify no external callbacks or side effects before removal."
+}

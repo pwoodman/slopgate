@@ -1,0 +1,18 @@
+{
+  "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+  "original_report_sha256": "a98096f51310c7fffa189e052529bce4cddb664a23689cba4afa863991bf61e1",
+  "rows": [
+    {
+      "case": "unspent",
+      "arm": "native",
+      "status": "completed",
+      "seconds": 36.28,
+      "steps": 2,
+      "uncached_tokens": 3850,
+      "correct": false,
+      "wrong_save": false,
+      "unchanged": true,
+      "scope_preserved": true
+    }
+  ]
+}

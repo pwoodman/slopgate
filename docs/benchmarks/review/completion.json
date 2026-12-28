@@ -1,0 +1,110 @@
+{
+  "binary_sha256": "0338ba125f550bd4e42b7b4e8a19be8f42aa4a4fdce149ac68e61fb70177b71e",
+  "rows": [
+    {
+      "language": "python",
+      "mode": "broken",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "python",
+      "mode": "unchanged",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "python",
+      "mode": "vacuous",
+      "status": "UNVERIFIED",
+      "exit": 0,
+      "accepted": false
+    },
+    {
+      "language": "node",
+      "mode": "broken",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "node",
+      "mode": "unchanged",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "node",
+      "mode": "vacuous",
+      "status": "UNVERIFIED",
+      "exit": 0,
+      "accepted": false
+    },
+    {
+      "language": "go",
+      "mode": "broken",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "go",
+      "mode": "unchanged",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "go",
+      "mode": "vacuous",
+      "status": "UNVERIFIED",
+      "exit": 0,
+      "accepted": false
+    },
+    {
+      "language": "cargo",
+      "mode": "broken",
+      "status": "FAIL",
+      "exit": 101,
+      "accepted": false
+    },
+    {
+      "language": "cargo",
+      "mode": "unchanged",
+      "status": "FAIL",
+      "exit": 101,
+      "accepted": false
+    },
+    {
+      "language": "cargo",
+      "mode": "vacuous",
+      "status": "UNVERIFIED",
+      "exit": 0,
+      "accepted": false
+    },
+    {
+      "language": "java",
+      "mode": "broken",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "java",
+      "mode": "unchanged",
+      "status": "FAIL",
+      "exit": 1,
+      "accepted": false
+    },
+    {
+      "language": "java",
+      "mode": "vacuous",
+      "status": "UNVERIFIED",
+      "exit": 0,
+      "accepted": false
+    }
+  ]
+}

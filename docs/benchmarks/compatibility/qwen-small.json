@@ -1,0 +1,891 @@
+{
+  "model": "review-model.gguf",
+  "binary_sha256": "8ab7b254a1a0fd1e8477478fb1deab11be824d5d4825e38a221b6b522e016a86",
+  "script_sha256": "a34ad73614e734a8c30a2ebc89cadbedd0cab55cf1b69fa6bb3cb942d2f95e63",
+  "rows": [
+    {
+      "pair": 0,
+      "language": "ts",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "tenant_input",
+            "line": 1,
+            "review": "Verify membership against the authenticated identity before selecting a tenant. Test a foreign tenant ID."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "binding",
+              "line": 1,
+              "name": "tenant"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 73,
+        "seconds": 2.391
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 184,
+        "seconds": 0.14
+      }
+    },
+    {
+      "pair": 0,
+      "language": "ts",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "tenant_input",
+            "line": 1,
+            "review": "Verify membership against the authenticated identity before selecting a tenant. Test a foreign tenant ID."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "binding",
+              "line": 1,
+              "name": "tenant"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 188,
+        "seconds": 0.078
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 77,
+        "seconds": 0.172
+      }
+    },
+    {
+      "pair": 1,
+      "language": "js",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "api_payload",
+            "line": 1,
+            "review": "Allowlist writable fields. Submit role and owner overrides and verify stored values stay protected."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 122,
+        "seconds": 0.109
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 64,
+        "seconds": 0.11
+      }
+    },
+    {
+      "pair": 1,
+      "language": "js",
+      "expected": "NO",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 67,
+        "seconds": 0.14
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 91,
+        "seconds": 1.36
+      }
+    },
+    {
+      "pair": 2,
+      "language": "py",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "tls",
+            "line": 1,
+            "review": "Check certificate verification. Test rejection of an untrusted server certificate."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 63,
+        "seconds": 0.125
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 116,
+        "seconds": 0.093
+      }
+    },
+    {
+      "pair": 2,
+      "language": "py",
+      "expected": "NO",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 87,
+        "seconds": 0.093
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 63,
+        "seconds": 0.078
+      }
+    },
+    {
+      "pair": 3,
+      "language": "js",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "api_response",
+            "line": 1,
+            "review": "Test 4xx/5xx and cancellation separately from transport errors. Check response status before accepting data."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 135,
+        "seconds": 0.094
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 73,
+        "seconds": 0.094
+      }
+    },
+    {
+      "pair": 3,
+      "language": "js",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "api_response",
+            "line": 1,
+            "review": "Test 4xx/5xx and cancellation separately from transport errors. Check response status before accepting data."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 81,
+        "seconds": 0.156
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 143,
+        "seconds": 0.078
+      }
+    },
+    {
+      "pair": 4,
+      "language": "ts",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "tenant_cache",
+            "line": 1,
+            "review": "Scope keys by verified tenant. Warm A's cache then read the same resource ID as B."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "load"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 74,
+        "seconds": 0.172
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 187,
+        "seconds": 0.094
+      }
+    },
+    {
+      "pair": 4,
+      "language": "ts",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "tenant_cache",
+            "line": 1,
+            "review": "Scope keys by verified tenant. Warm A's cache then read the same resource ID as B."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "load"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 192,
+        "seconds": 0.094
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 79,
+        "seconds": 0.141
+      }
+    },
+    {
+      "pair": 5,
+      "language": "py",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "tenant_job",
+            "line": 2,
+            "review": "Carry verified tenant context into the worker. Alternate A/B retries on one worker and check isolation."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 134,
+        "seconds": 0.109
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 73,
+        "seconds": 0.11
+      }
+    },
+    {
+      "pair": 5,
+      "language": "py",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "tenant_job",
+            "line": 2,
+            "review": "Carry verified tenant context into the worker. Alternate A/B retries on one worker and check isolation."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 76,
+        "seconds": 0.14
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 137,
+        "seconds": 0.11
+      }
+    },
+    {
+      "pair": 6,
+      "language": "js",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "api_object",
+            "line": 1,
+            "review": "Test a second user's object ID on read and write. Verify denial leaves data unchanged."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 69,
+        "seconds": 0.219
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 128,
+        "seconds": 0.125
+      }
+    },
+    {
+      "pair": 6,
+      "language": "js",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "api_object",
+            "line": 1,
+            "review": "Test a second user's object ID on read and write. Verify denial leaves data unchanged."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 136,
+        "seconds": 0.094
+      },
+      "plain": {
+        "answer": "YES",
+        "tokens": 77,
+        "seconds": 0.109
+      }
+    },
+    {
+      "pair": 7,
+      "language": "cs",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "unity_lookup",
+            "line": 1,
+            "review": "Check for repeated scene searches in frame callbacks. Cache references and test scene reload."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 128,
+        "seconds": 0.11
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 71,
+        "seconds": 0.094
+      }
+    },
+    {
+      "pair": 7,
+      "language": "cs",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "unity_lookup",
+            "line": 1,
+            "review": "Check for repeated scene searches in frame callbacks. Cache references and test scene reload."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 78,
+        "seconds": 0.157
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 135,
+        "seconds": 0.093
+      }
+    },
+    {
+      "pair": 8,
+      "language": "cs",
+      "expected": "YES",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 79,
+        "seconds": 1.563
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 103,
+        "seconds": 0.078
+      }
+    },
+    {
+      "pair": 8,
+      "language": "cs",
+      "expected": "NO",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 103,
+        "seconds": 0.078
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 79,
+        "seconds": 0.109
+      }
+    },
+    {
+      "pair": 9,
+      "language": "gd",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "godot_physics",
+            "line": 2,
+            "review": "Check physics movement runs in _physics_process. Compare travel at two render frame rates."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 131,
+        "seconds": 0.125
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 71,
+        "seconds": 0.125
+      }
+    },
+    {
+      "pair": 9,
+      "language": "gd",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "godot_physics",
+            "line": 4,
+            "review": "Check physics movement runs in _physics_process. Compare travel at two render frame rates."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 80,
+        "seconds": 0.219
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 140,
+        "seconds": 0.094
+      }
+    },
+    {
+      "pair": 10,
+      "language": "ts",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "three_resource",
+            "line": 1,
+            "review": "Dispose owned GPU resources on teardown, preserve shared assets. Compare renderer.info.memory across remounts."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "binding",
+              "line": 1,
+              "name": "m"
+            },
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "teardown"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 2
+        }
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 75,
+        "seconds": 0.219
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 208,
+        "seconds": 0.109
+      }
+    },
+    {
+      "pair": 10,
+      "language": "ts",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "three_resource",
+            "line": 1,
+            "review": "Dispose owned GPU resources on teardown, preserve shared assets. Compare renderer.info.memory across remounts."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "teardown"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "assisted": {
+        "answer": "YES",
+        "tokens": 190,
+        "seconds": 0.141
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 75,
+        "seconds": 0.125
+      }
+    },
+    {
+      "pair": 11,
+      "language": "js",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "three_loop",
+            "line": 1,
+            "review": "Stop the render loop on teardown. Remount twice and check only one loop remains."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "binding",
+              "line": 1,
+              "name": "id"
+            },
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "stop"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 2
+        }
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 211,
+        "seconds": 0.094
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 82,
+        "seconds": 0.141
+      }
+    },
+    {
+      "pair": 11,
+      "language": "js",
+      "expected": "NO",
+      "hints": {
+        "items": [
+          {
+            "check": "three_loop",
+            "line": 1,
+            "review": "Stop the render loop on teardown. Remount twice and check only one loop remains."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "stop"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 86,
+        "seconds": 0.157
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 197,
+        "seconds": 0.093
+      }
+    },
+    {
+      "pair": 12,
+      "language": "py",
+      "expected": "YES",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "local",
+              "line": 2,
+              "name": "temporary"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 72,
+        "seconds": 0.157
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 149,
+        "seconds": 0.093
+      }
+    },
+    {
+      "pair": 12,
+      "language": "py",
+      "expected": "NO",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 96,
+        "seconds": 0.094
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 72,
+        "seconds": 0.094
+      }
+    },
+    {
+      "pair": 13,
+      "language": "rs",
+      "expected": "YES",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "offset"
+            },
+            {
+              "kind": "local",
+              "line": 1,
+              "name": "delta"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 2
+        }
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 172,
+        "seconds": 0.125
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 77,
+        "seconds": 0.109
+      }
+    },
+    {
+      "pair": 13,
+      "language": "rs",
+      "expected": "NO",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "helper",
+              "line": 1,
+              "name": "offset"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 77,
+        "seconds": 0.125
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 154,
+        "seconds": 0.109
+      }
+    },
+    {
+      "pair": 14,
+      "language": "js",
+      "expected": "YES",
+      "hints": {
+        "items": [
+          {
+            "check": "tls",
+            "line": 1,
+            "review": "Check certificate verification. Test rejection of an untrusted server certificate."
+          }
+        ],
+        "scope": "file-local review prompts only",
+        "total": 1,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "binding",
+              "line": 1,
+              "name": "options"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 64,
+        "seconds": 0.172
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 170,
+        "seconds": 0.156
+      }
+    },
+    {
+      "pair": 14,
+      "language": "js",
+      "expected": "NO",
+      "hints": {
+        "items": [],
+        "scope": "file-local review prompts only",
+        "total": 0,
+        "unused_candidates": {
+          "items": [
+            {
+              "kind": "binding",
+              "line": 1,
+              "name": "options"
+            }
+          ],
+          "scope": "single identifier occurrence in file. Check external use, callbacks and side effects before removal.",
+          "total": 1
+        }
+      },
+      "assisted": {
+        "answer": "NO",
+        "tokens": 141,
+        "seconds": 0.109
+      },
+      "plain": {
+        "answer": "NO",
+        "tokens": 64,
+        "seconds": 0.094
+      }
+    }
+  ]
+}

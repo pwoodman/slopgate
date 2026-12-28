@@ -1,0 +1,138 @@
+{
+  "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+  "script_sha256": "f21e5291a5c8612f6bed9693d87a7157f789923c2a86871b34f124202c336ee8",
+  "evaluator_sha256": "301b93aa484e7e6c768ec8274739ea2810bacf4f9d9c8f5fd0271f4b11dd43e2",
+  "model_sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "context": 8192,
+  "max_output": 384,
+  "auto_compaction": false,
+  "seed": 17,
+  "temperature": 0,
+  "max_steps": 8,
+  "client_sha256": "0288c42bedd7c7694e382157f9cbb1b1ea98881b90247ba6c993eed02539cb9b",
+  "server_sha256": "37252e6bf11a1d1f349ee7f89ad1fdd91f62d3c9cad9af09874403b96470d631",
+  "rows": [
+    {
+      "case": "unspent",
+      "arm": "native",
+      "status": "timeout",
+      "seconds": 120.25,
+      "steps": 0,
+      "uncached_tokens": 0,
+      "correct": false,
+      "wrong_save": false,
+      "unchanged": true,
+      "scope_preserved": true
+    },
+    {
+      "case": "unspent",
+      "arm": "scoped",
+      "status": "verified",
+      "seconds": 66.86,
+      "steps": 2,
+      "uncached_tokens": 1377,
+      "correct": true,
+      "wrong_save": false,
+      "unchanged": false,
+      "scope_preserved": true
+    },
+    {
+      "case": "two_lots",
+      "arm": "scoped",
+      "status": "verified",
+      "seconds": 31.12,
+      "steps": 2,
+      "uncached_tokens": 953,
+      "correct": true,
+      "wrong_save": false,
+      "unchanged": false,
+      "scope_preserved": true
+    },
+    {
+      "case": "two_lots",
+      "arm": "native",
+      "status": "completed",
+      "seconds": 22.08,
+      "steps": 2,
+      "uncached_tokens": 1524,
+      "correct": false,
+      "wrong_save": false,
+      "unchanged": true,
+      "scope_preserved": true
+    },
+    {
+      "case": "net_inflow",
+      "arm": "native",
+      "status": "completed",
+      "seconds": 23.88,
+      "steps": 3,
+      "uncached_tokens": 1276,
+      "correct": false,
+      "wrong_save": false,
+      "unchanged": true,
+      "scope_preserved": true
+    },
+    {
+      "case": "net_inflow",
+      "arm": "scoped",
+      "status": "verified",
+      "seconds": 18.95,
+      "steps": 2,
+      "uncached_tokens": 1373,
+      "correct": true,
+      "wrong_save": false,
+      "unchanged": false,
+      "scope_preserved": true
+    },
+    {
+      "case": "countdown",
+      "arm": "scoped",
+      "status": "verified",
+      "seconds": 16.97,
+      "steps": 2,
+      "uncached_tokens": 939,
+      "correct": true,
+      "wrong_save": false,
+      "unchanged": false,
+      "scope_preserved": true
+    },
+    {
+      "case": "countdown",
+      "arm": "native",
+      "status": "completed",
+      "seconds": 20.17,
+      "steps": 2,
+      "uncached_tokens": 1518,
+      "correct": false,
+      "wrong_save": false,
+      "unchanged": true,
+      "scope_preserved": true
+    }
+  ],
+  "summary": {
+    "native": {
+      "cases": 4,
+      "correct": 0,
+      "wrong_saves": 0,
+      "unchanged": 4,
+      "interruptions": 1,
+      "clean_correct": 0,
+      "p50_s": 22.979999999999997,
+      "p95_s": 120.25,
+      "seconds_per_correct": null,
+      "uncached_tokens_per_correct": null
+    },
+    "scoped": {
+      "cases": 4,
+      "correct": 4,
+      "wrong_saves": 0,
+      "unchanged": 0,
+      "interruptions": 0,
+      "clean_correct": 4,
+      "p50_s": 25.035,
+      "p95_s": 66.86,
+      "seconds_per_correct": 33.48,
+      "uncached_tokens_per_correct": 1160.5
+    }
+  }
+}

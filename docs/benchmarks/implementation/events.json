@@ -1,0 +1,78 @@
+{
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "previous_sha256": "b7c2e9e39a339ce050b7722339eaa9dfec28ceee38fc50b695c922d9113da91b",
+  "results": [
+    {
+      "build": "previous",
+      "cold_ms": 189.052,
+      "warm": {
+        "runs": 30,
+        "median_ms": 38.793,
+        "p95_ms": 43.281,
+        "max_ms": 50.661
+      },
+      "after_change_ms": [
+        95.966,
+        39.082,
+        86.663,
+        82.968,
+        80.482,
+        258.363
+      ]
+    },
+    {
+      "build": "binary",
+      "cold_ms": 193.96,
+      "warm": {
+        "runs": 30,
+        "median_ms": 0.979,
+        "p95_ms": 1.242,
+        "max_ms": 1.258
+      },
+      "after_change_ms": [
+        76.257,
+        34.318,
+        75.431,
+        75.88,
+        77.394,
+        212.507
+      ]
+    },
+    {
+      "build": "binary",
+      "cold_ms": 178.252,
+      "warm": {
+        "runs": 30,
+        "median_ms": 1.05,
+        "p95_ms": 1.274,
+        "max_ms": 1.482
+      },
+      "after_change_ms": [
+        80.412,
+        35.296,
+        83.116,
+        81.582,
+        77.097,
+        208.354
+      ]
+    },
+    {
+      "build": "previous",
+      "cold_ms": 196.567,
+      "warm": {
+        "runs": 30,
+        "median_ms": 37.198,
+        "p95_ms": 41.515,
+        "max_ms": 44.032
+      },
+      "after_change_ms": [
+        94.105,
+        40.656,
+        80.475,
+        84.268,
+        83.028,
+        234.088
+      ]
+    }
+  ]
+}

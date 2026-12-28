@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "2668ce185defc696be05af99f27e879eaf2e514419e7f8e2a22c229e601fbe24",
+  "checks": {
+    "projects": "PASS",
+    "node": "PASS",
+    "go": "PASS",
+    "cargo": "PASS",
+    "java": "PASS"
+  }
+}

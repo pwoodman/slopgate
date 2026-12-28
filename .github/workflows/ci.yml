@@ -1,0 +1,283 @@
+name: ci
+
+permissions:
+  contents: read
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: "Run 10k latency and up to 100k file cache parity on each OS"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: format
+        run: cargo fmt --all -- --check
+      - name: Production panic safety
+        run: cargo clippy --locked --lib --bins -- -D clippy::unwrap_used
+      - name: clippy
+        run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - name: test
+        run: cargo test --workspace --all-features --locked
+      - name: release
+        run: cargo build --release --locked
+      - name: Installer lifecycle
+        run: python tests/installation.py
+      - name: Confirm two live descendants stop at timeout
+        run: python tests/tree_timeout.py --repeat 1 --out target/tree.json
+      - name: Automatic client selection and three-call repairs
+        run: python tests/live/automatic.py --out target/automatic.json
+      - name: Review, dependency and research assistance
+        run: python tests/assistance.py --out target/assistance.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+          cache: false
+      - name: Native replay, project discovery and recovery
+        shell: bash
+        run: |
+          python -m pip install pytest
+          exe=target/release/slopgate
+          if [[ "$RUNNER_OS" == "Windows" ]]; then exe="$exe.exe"; fi
+          python tests/automation.py --binary "$exe" --out target/automation.json
+          python tests/behavior.py --binary "$exe" --out target/behavior.json
+          python tests/specialists.py --binary "$exe" --out target/specialists.json
+          python tests/live/test_paired.py
+          python tests/project_assistance.py --binary "$exe" --out target/project-assistance.json
+          python tests/assistance_cost.py --binary "$exe" --out target/assistance-cost.json
+          python tests/replay_negatives.py --binary "$exe" --out target/negatives.json
+          python tests/completion_controls.py --binary "$exe" --out target/completion.json
+          python tests/live/bench.py --automatic --fresh --binary "$exe" --out target/fresh.json
+      - name: Check duplicate reads and calibrate paired repairs
+        shell: bash
+        run: |
+          node --test tests/compact_reads.mjs tests/retry_loop.mjs tests/opencode_v2.mjs tests/opencode_scoped.mjs
+          exe=target/release/slopgate
+          if [[ "$RUNNER_OS" == "Windows" ]]; then exe="$exe.exe"; fi
+          python tests/test_scoped_repairs.py "$exe"
+          python tests/symbol_navigation.py "$exe"
+          python tests/test_upgrade.py --binary "$exe"
+          python tests/test_rc2.py --binary "$exe"
+          python tests/test_generalization.py --binary "$exe"
+          python tests/test_mcp_recovery.py --binary "$exe"
+          python tests/test_public_bridge.py
+          python tests/test_public_suggestions.py
+          python tests/scale.py --binary "$exe" --size 300 --out target/cache-check.json
+          python tests/staging_latency.py --binary "$exe" --size 100 --repeats 2 --out target/staging-check.json
+          python tests/live/test_routing.py
+          python tests/live/test_repair_guidance.py
+          python tests/live/repair_benchmark.py --out target/paired-controls.json
+      - name: Check independent grader
+        run: python tests/live/test_benchmark.py
+      - name: Calibrate benchmark with real MCP calls (offline)
+        run: python tests/live/bench.py --out target/benchmark-controls.json
+
+      - name: Install pytest for strict replay
+        run: python -m pip install pytest
+      - name: Verify strict workflow and real protocol
+        shell: bash
+        run: |
+          python tests/live/workflow_controls.py --out target/workflow.json
+          python tests/live/workflow_controls.py --repair-profile --out target/repair.json
+          python tests/matrix/run.py --area protocol --case protocol --case cancellation --case pagination --case logs --case freshness --case node --case pytest --case pytest_replay --out target/protocol.json
+      - name: Measure latency
+        if: github.event_name == 'workflow_dispatch' && inputs.scale
+        shell: bash
+        run: |
+          exe=target/release/slopgate
+          if [ "$RUNNER_OS" = "Windows" ]; then exe="$exe.exe"; fi
+          python tests/latency.py --binary "$exe" --out target/latency.json
+          python tests/scale.py --binary "$exe" --out target/scale.json
+          python tests/staging_latency.py --binary "$exe" --out target/staging.json
+      - name: Record capabilities
+        run: cargo run --locked -- --json report --kind capabilities > target/capabilities.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checks-${{ matrix.os }}
+          path: |
+            target/benchmark-controls.json
+            target/workflow.json
+            target/repair.json
+            target/protocol.json
+            target/tree.json
+            target/automatic.json
+            target/assistance.json
+            target/behavior.json
+            target/specialists.json
+            target/project-assistance.json
+            target/assistance-cost.json
+            target/completion.json
+            target/latency.json
+            target/scale.json
+            target/cache-check.json
+            target/staging-check.json
+            target/staging.json
+            target/capabilities.json
+
+  adapters:
+    name: adapter evidence (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Linux shell and language tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fish zsh lua5.4 nasm sbcl r-base ghc elixir ruby php-cli nix-bin
+      - name: Local dependencies
+        shell: bash
+        run: |
+          python -m pip install -r tests/matrix/requirements.txt pytest
+          python tests/matrix/jvm.py
+          npm ci --prefix tests/matrix/postgres --ignore-scripts
+          python -m playwright install --with-deps chromium firefox webkit
+          cargo build --locked --release
+      - name: Native and browser checks
+        shell: bash
+        run: |
+          result=0
+          python tests/matrix/run.py --out target/native.json || result=$?
+          if [ "$result" -eq 2 ] && [ -s target/native.json ]; then
+            echo "::warning::Some adapter profiles are unverified. Inspect native.json."
+          else
+            exit "$result"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-${{ matrix.os }}
+          path: target/native.json
+
+  container:
+    name: container smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build image
+        run: docker build -t slopgate:ci .
+      - name: help
+        run: docker run --rm slopgate:ci --help
+      - name: Validate the unprivileged image
+        run: docker run --rm --network none slopgate:ci --json self-test
+
+  windows-gnu:
+    runs-on: windows-latest
+    env:
+      RUSTUP_TOOLCHAIN: 1.100.1-x86_64-pc-windows-gnu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: rustup toolchain install 1.100.1-x86_64-pc-windows-gnu --profile minimal
+      - run: cargo test --locked --all-features --workspace
+
+  databases:
+    name: Fixed query tests on disposable services
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        ports: [5432]
+        env:
+          POSTGRES_USER: sg_fixture
+          POSTGRES_PASSWORD: local_ci_only
+          POSTGRES_DB: sg_fixture
+        options: --health-cmd "pg_isready -U sg_fixture" --health-interval 5s --health-timeout 5s --health-retries 20
+      mysql:
+        image: mysql:8.4
+        ports: [3306]
+        env:
+          MYSQL_USER: sg_fixture
+          MYSQL_PASSWORD: local_ci_only
+          MYSQL_DATABASE: sg_fixture
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1" --health-interval 5s --health-timeout 5s --health-retries 30
+      mariadb:
+        image: mariadb:11.4
+        ports: [3306]
+        env:
+          MARIADB_USER: sg_fixture
+          MARIADB_PASSWORD: local_ci_only
+          MARIADB_DATABASE: sg_fixture
+          MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
+        options: --health-cmd "healthcheck.sh --connect --innodb_initialized" --health-interval 5s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "psycopg[binary]==3.3.10" "PyMySQL[rsa]==1.2.4"
+      - run: cargo build --locked --release
+      - name: Require all three native services
+        env:
+          SG_FIXTURE_PASSWORD: local_ci_only
+          SG_FIXTURE_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
+          SG_FIXTURE_MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+          SG_FIXTURE_MARIADB_PORT: ${{ job.services.mariadb.ports[3306] }}
+        run: python tests/matrix/run.py --area database --case postgres --case mysql --case mariadb --out target/database.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: service-tests
+          path: target/database.json

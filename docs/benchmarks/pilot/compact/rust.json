@@ -1,0 +1,9 @@
+{
+  "command": "cargo test --locked --workspace --all-features --no-fail-fast",
+  "final": {
+    "passed": 111,
+    "failed": [],
+    "ignored": 0,
+    "missing_pid": false
+  }
+}

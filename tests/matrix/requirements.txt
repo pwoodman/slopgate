@@ -1,0 +1,20 @@
+dockerfile-parse==2.0.1
+duckdb==2.0.1
+graphql-core==3.3.2
+grpcio-tools==1.86.1
+jsonschema==4.26.0
+lxml==6.2.1
+playwright==1.66.1
+psycopg[binary]==3.3.10
+PyMySQL[rsa]==1.2.4
+pywinpty==3.1.2; sys_platform == 'win32'
+PyYAML==6.0.5
+ziglang==0.13.0; sys_platform == 'win32'
+ipykernel==7.4.0
+jupyter_client==8.10.0
+markdown-it-py==4.4.0
+nbclient==0.11.0
+nbformat==5.11.1
+openapi-spec-validator==0.9.0
+websockets==17.4
+zeep==5.0.0

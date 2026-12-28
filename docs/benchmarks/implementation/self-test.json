@@ -1,0 +1,280 @@
+{
+  "doctor": {
+    "adversarial": false,
+    "git": "git version 2.56.1.windows.1",
+    "policy_source": "builtin",
+    "policy_trusted": false,
+    "same_user_state": "Local evidence is integrity-checked but not tamper-proof against the same user.",
+    "shell": false,
+    "tools": [
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "Rscript",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "bash",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "cargo",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "clang",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "cmake",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "cmd",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "dart",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "dotnet",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "excel",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "fish",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "g++",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "gcc",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "ghc",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "go",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "godot",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "groovy",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "javac",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "kotlinc",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "lua",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "matlab",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "mix",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "mvn",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "nasm",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "nix",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "node",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "perl",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "php",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "powershell",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "pwsh",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "pytest",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "python",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "ruby",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "ruff",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "rustc",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "sbcl",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "scala",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "sh",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "shellcheck",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "sqlite3",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "swift",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "terraform",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "tsc",
+        "version": null
+      },
+      {
+        "capability": "detected",
+        "installed": true,
+        "name": "zig",
+        "version": null
+      },
+      {
+        "capability": "unavailable",
+        "installed": false,
+        "name": "zsh",
+        "version": null
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "rules": 101,
+  "status": "PASS",
+  "tasks": 224
+}

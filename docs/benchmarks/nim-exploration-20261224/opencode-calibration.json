@@ -1,0 +1,17 @@
+{
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "returned_model": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "finish": "tool_calls",
+  "tool_call_correct": true,
+  "usage": {
+    "prompt_tokens": 269,
+    "completion_tokens": 24,
+    "total_tokens": 293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  }
+}

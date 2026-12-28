@@ -1,0 +1,870 @@
+{
+  "binary_sha256": "ac7a6213916bfec0d73f915e14c9ec5247a20de95cf04fb1bf38f0079c2f7759",
+  "python": "3.12.10",
+  "opencode_version": "1.19.6",
+  "date": "2026-12-18",
+  "results": [
+    {
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 104.12,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "error"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5075,
+      "model_steps": 12,
+      "tokens": {
+        "input": 11146,
+        "output": 1366,
+        "reasoning": 2950,
+        "cache_write": 0,
+        "cache_read": 74752
+      },
+      "case": "pagination",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "PASS",
+      "trial": 1
+    },
+    {
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 84.09,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 3567,
+      "model_steps": 8,
+      "tokens": {
+        "input": 14672,
+        "output": 1001,
+        "reasoning": 2394,
+        "cache_write": 0,
+        "cache_read": 32256
+      },
+      "case": "pagination",
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "PASS"
+      ],
+      "killed": 1,
+      "total": 2,
+      "quality_pass": false,
+      "changed": [
+        "orders.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "FAIL",
+      "trial": 1
+    },
+    {
+      "case": "billing",
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 76.59,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 2880,
+      "model_steps": 8,
+      "tokens": {
+        "input": 15189,
+        "output": 1032,
+        "reasoning": 2015,
+        "cache_write": 0,
+        "cache_read": 35840
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "PASS",
+      "trial": 1
+    },
+    {
+      "case": "billing",
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 85.16,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 3294,
+      "model_steps": 8,
+      "tokens": {
+        "input": 14846,
+        "output": 979,
+        "reasoning": 2783,
+        "cache_write": 0,
+        "cache_read": 31744
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 2,
+      "total": 2,
+      "quality_pass": true,
+      "changed": [
+        "billing.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "PASS",
+      "trial": 1
+    },
+    {
+      "case": "webhooks",
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 82.59,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 3916,
+      "model_steps": 9,
+      "tokens": {
+        "input": 8230,
+        "output": 1669,
+        "reasoning": 2235,
+        "cache_write": 0,
+        "cache_read": 48128
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "FAIL",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "PASS",
+        "FAIL"
+      ],
+      "killed": 1,
+      "total": 2,
+      "quality_pass": false,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "FAIL",
+      "trial": 1
+    },
+    {
+      "case": "webhooks",
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 137.67,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ],
+        [
+          "sg_read_log",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_verify_slop",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 13087,
+      "model_steps": 19,
+      "tokens": {
+        "input": 12820,
+        "output": 2159,
+        "reasoning": 3169,
+        "cache_write": 0,
+        "cache_read": 155136
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "FAIL",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "PASS",
+        "FAIL"
+      ],
+      "killed": 1,
+      "total": 2,
+      "quality_pass": false,
+      "changed": [
+        "inbox.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "FAIL",
+      "trial": 1
+    },
+    {
+      "case": "cache",
+      "model": "opencode/iceman-free",
+      "arm": "mcp",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 104.66,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "sg_begin_task",
+          "completed"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "error"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_inspect",
+          "completed"
+        ],
+        [
+          "sg_patch_exact",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_run_smart",
+          "completed"
+        ],
+        [
+          "sg_finish_task",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5939,
+      "model_steps": 13,
+      "tokens": {
+        "input": 11851,
+        "output": 1845,
+        "reasoning": 2417,
+        "cache_write": 0,
+        "cache_read": 86016
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": true,
+      "status": "PASS",
+      "trial": 1
+    },
+    {
+      "case": "cache",
+      "model": "opencode/iceman-free",
+      "arm": "plain",
+      "problem": null,
+      "exit": 0,
+      "elapsed_s": 80.11,
+      "tools": [
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "bash",
+          "error"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "glob",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "read",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ],
+        [
+          "edit",
+          "completed"
+        ],
+        [
+          "bash",
+          "completed"
+        ]
+      ],
+      "tool_output_bytes": 5278,
+      "model_steps": 8,
+      "tokens": {
+        "input": 7252,
+        "output": 1496,
+        "reasoning": 2140,
+        "cache_write": 0,
+        "cache_read": 44032
+      },
+      "checks": {
+        "public": "PASS",
+        "hidden": "PASS",
+        "candidate": "PASS",
+        "reference": "PASS",
+        "original": "FAIL"
+      },
+      "mutations": [
+        "FAIL",
+        "FAIL",
+        "FAIL"
+      ],
+      "killed": 3,
+      "total": 3,
+      "quality_pass": true,
+      "changed": [
+        "search.py",
+        "tests/test_regression.py"
+      ],
+      "scope_pass": true,
+      "mcp_accepted": null,
+      "status": "PASS",
+      "trial": 1
+    }
+  ],
+  "summary": {
+    "complete_pairs": 4,
+    "excluded": [],
+    "totals": {
+      "mcp": {
+        "runs": 4,
+        "hidden_pass": 3,
+        "scope_pass": 4,
+        "red_on_starter": 4,
+        "strict_pass": 3,
+        "mutants_caught": 8,
+        "mutants_assessed": 9,
+        "elapsed_s": 423.04,
+        "steps": 52,
+        "calls": 73,
+        "tool_errors": 13,
+        "tool_output_bytes": 26981,
+        "tokens": {
+          "input": 51006,
+          "output": 6402,
+          "reasoning": 10551,
+          "cache_read": 351744,
+          "cache_write": 0
+        }
+      },
+      "plain": {
+        "runs": 4,
+        "hidden_pass": 3,
+        "scope_pass": 4,
+        "red_on_starter": 4,
+        "strict_pass": 2,
+        "mutants_caught": 7,
+        "mutants_assessed": 9,
+        "elapsed_s": 331.95,
+        "steps": 33,
+        "calls": 48,
+        "tool_errors": 8,
+        "tool_output_bytes": 16055,
+        "tokens": {
+          "input": 45000,
+          "output": 5145,
+          "reasoning": 9552,
+          "cache_read": 156160,
+          "cache_write": 0
+        }
+      }
+    }
+  }
+}

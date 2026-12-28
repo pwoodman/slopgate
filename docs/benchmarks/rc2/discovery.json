@@ -1,0 +1,15 @@
+{
+  "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+  "clients": {
+    "OpenCode": {
+      "tools": 10,
+      "bytes": 10062,
+      "patch_bytes": 3386
+    },
+    "Codex": {
+      "tools": 10,
+      "bytes": 10935,
+      "patch_bytes": 3499
+    }
+  }
+}

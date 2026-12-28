@@ -1,0 +1,37 @@
+{
+  "binary_sha256": "69958b6a4d3d0f8f71437493cc1fce286934b617bd5d4e207648fb9878b74d10",
+  "trial_binary_sha256": "a10836ff7fe189d32e771c22da45b3d33275214ad1d45235805452622d15c89b",
+  "launcher_sha256": {
+    "loop.mjs": "61f3df859be7398c9ee4cd73a77178d62b5f214af1f09ac7c602f94bca111ff0",
+    "OpenCode.cmd": "52ed11991f104390df15b7c27fedac3e44695587baa9813d23ab57ff628ea3c2",
+    "opencode.py": "492b912197c5e1553690fb91c17ce125fd7503a24c61d950d264468803385a9d",
+    "repair-base.mjs": "4c5e0a33fd299e8ddcdf32dae0fc5fb492365e4cc5cf1218a6f62727f94cb634",
+    "repair-recovery.mjs": "43bba0100db7ffe634cb908c8b844bbfbb4a65cb927c34050d1e83b6124c2294",
+    "repair.mjs": "c34ce1e4713c885e3eba8ec9a1f70d5794598acd42b3020e7950261e736013fd",
+    "slopgate.mjs": "c068b6e0c4b6d8968af62f46088846b3abff67568e6418fdbe4bcf50f7e4e54a"
+  },
+  "artifacts": {
+    "auto.json": "2e9f3f95e943a3593e6e60025d63964e22b45ee4fcec68cd1c9489a9c865f37e",
+    "boundaries.json": "9505d05817b44e9f0358973a2e7fc7c0218f8c6d9521a788febab9fd81aca322",
+    "checks.json": "338f9f31f9f7c3f1511aafb2422248ae21e992ea45a1bb919713d2dbb8dcd48c",
+    "final-auto.json": "f634e538df907a3acfd83c35aada54e72b90312e3cfbdfad4d38151bd8becf84",
+    "final-checks.json": "7ba2d0d2efc8401834a25799e2cf0322173cfcb422a85cc69af08479546d1611",
+    "final-native.json": "b7f940abc0080191e98188d0772acc6eaabe9dba8149e0af80468657c3aa0761",
+    "final-negatives.json": "98c8090fab3865e9270c35ac67e71ee5650bb95c3b7186bdf8001513ad4a0e39",
+    "final-rust.json": "43720132f9993514c6901b62755cbf299ef52ac25591a457c07b96d68218d115",
+    "final-validation.json": "3100422dbc34ca54cda8eeb9c3e02d9ba90435e252d4cf221ec18dc47a4e43ee",
+    "fixture-diagnostic.json": "14aab9abc41b0c282db93afde18c6fc7d9b162d1f2e51e8903f929f58ee2ed56",
+    "fixture.json": "f94f6aaff31392d6e7423dcc02c5f0ca992bfd349078db0627b08588ce7f8a77",
+    "followup.json": "440c8acb5e218b21fef6dbccedcdb14f5b4f769d300b0cecb2cf563714b3a653",
+    "interrupted.json": "86448636a7d6656b8fa01af6cbc2c84c874c07efffed6220a8cc0959ce885ac8",
+    "native.json": "530a78b3d8ebf799323a0002132466524efdaf58144a63249aa5dc2143ed8ee8",
+    "negatives.json": "a3cf79faf87a708bcc037db8593024dc1287670dc6b147b79cf47b7c69120a7d",
+    "paired.json": "630fc412de4d685685f17c47b5b08a91b3761799394649203756f4e964ae9c20",
+    "retry.json": "c98279a143cf7d25990cce4dd297255c9a6691088fcdaaa4ead2b78caab32b98",
+    "rust.json": "4a170f1707e434a082cb75b0d2d78a7f78db2f35f53b1a4792d09c51e0685ebc",
+    "sensitivity.json": "891d3592c3d18f3b51aac929948cd2b03d732318d1fb1c13d43422a018591b1b",
+    "standalone.json": "422cbe8264de558ffbbd426943b6c2164c4dda70c058082d650c21a039b10eb9",
+    "validation.json": "a35daf937f9169b1c481049be3dc670ef42cf08a5a5b24a6e7885cce20be70d7",
+    "webhook-extension.json": "f8b109d512292712e66adbe7485e4ab907eee80cb1f6d17c39605a052afe7ceb"
+  }
+}

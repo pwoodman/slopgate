@@ -1,0 +1,2673 @@
+{
+  "reference_assisted": true,
+  "model_calls": 0,
+  "binary_sha256": "d6b8ffa133b3f9ecf4838728b078fc29bb6e59322f0ddc822ff88ed64064d9f2",
+  "previous_sha256": "aad51c96ccc6969589cb5d69a611b8a9b72fe20c97799f231c597e5a87ffd1b0",
+  "planned": 72,
+  "results": [
+    {
+      "case": "pagination",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "pagination",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.7566,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1351,
+      "tool_response": 5500,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1451,
+          "text": 529
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1092,
+          "text": 373
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "pagination",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.7946,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1406,
+      "tool_response": 5043,
+      "request_bytes": 1775,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 628,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 734,
+          "received": 1628,
+          "text": 563
+        },
+        {
+          "name": "patch_exact",
+          "sent": 413,
+          "received": 1417,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.8186,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1458,
+      "tool_response": 5882,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1686,
+          "text": 635
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1244,
+          "text": 446
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.8822,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1406,
+      "tool_response": 5121,
+      "request_bytes": 1750,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 615,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 735,
+          "received": 1667,
+          "text": 563
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 1456,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "billing",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.8891,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1341,
+      "tool_response": 5648,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1496,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1196,
+          "text": 422
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 551,
+          "text": 102
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 794,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.774,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1340,
+      "tool_response": 5482,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1477,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1044,
+          "text": 349
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 551,
+          "text": 102
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 727,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.8751,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1289,
+      "tool_response": 4809,
+      "request_bytes": 1790,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 602,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 732,
+          "received": 1580,
+          "text": 539
+        },
+        {
+          "name": "patch_exact",
+          "sent": 456,
+          "received": 1421,
+          "text": 160
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "billing",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "billing",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.4592,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1289,
+      "tool_response": 4887,
+      "request_bytes": 1764,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 588,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 733,
+          "received": 1619,
+          "text": 539
+        },
+        {
+          "name": "patch_exact",
+          "sent": 443,
+          "received": 1460,
+          "text": 160
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "webhooks",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.8015,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1534,
+      "tool_response": 5864,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1795,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1114,
+          "text": 384
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 547,
+          "text": 100
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "webhooks",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.7171,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1535,
+      "tool_response": 6030,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1814,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1266,
+          "text": 457
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 547,
+          "text": 100
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.676,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1483,
+      "tool_response": 5191,
+      "request_bytes": 2152,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 663,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1004,
+          "received": 1650,
+          "text": 574
+        },
+        {
+          "name": "patch_exact",
+          "sent": 485,
+          "received": 1415,
+          "text": 158
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 1.5656,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1483,
+      "tool_response": 5269,
+      "request_bytes": 2128,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 651,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1005,
+          "received": 1689,
+          "text": 574
+        },
+        {
+          "name": "patch_exact",
+          "sent": 472,
+          "received": 1454,
+          "text": 158
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "cache",
+      "mode": "repair_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "cache",
+      "mode": "batched_text",
+      "iteration": 0,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "cache",
+      "mode": "previous",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.497,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1576,
+      "tool_response": 5964,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1925,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1082,
+          "text": 368
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "mode": "repair",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.8766,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1525,
+      "tool_response": 5369,
+      "request_bytes": 2488,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 695,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1037,
+          "received": 1657,
+          "text": 558
+        },
+        {
+          "name": "patch_exact",
+          "sent": 756,
+          "received": 1456,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "cache",
+      "mode": "batched",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.5916,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1525,
+      "tool_response": 5291,
+      "request_bytes": 2513,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 708,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1036,
+          "received": 1618,
+          "text": 558
+        },
+        {
+          "name": "patch_exact",
+          "sent": 769,
+          "received": 1417,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "mode": "separate",
+      "iteration": 0,
+      "status": "PASS",
+      "seconds": 0.6611,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1577,
+      "tool_response": 6130,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1944,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1234,
+          "text": 441
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "separate",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5326,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1458,
+      "tool_response": 5882,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1686,
+          "text": 635
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1244,
+          "text": 446
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "batched",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.6005,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1406,
+      "tool_response": 5043,
+      "request_bytes": 1775,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 628,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 734,
+          "received": 1628,
+          "text": 563
+        },
+        {
+          "name": "patch_exact",
+          "sent": 413,
+          "received": 1417,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "repair_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "pagination",
+      "mode": "batched_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "pagination",
+      "mode": "repair",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 1.2469,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1406,
+      "tool_response": 5121,
+      "request_bytes": 1750,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 615,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 735,
+          "received": 1667,
+          "text": 563
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 1456,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "pagination",
+      "mode": "previous",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5073,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1351,
+      "tool_response": 5500,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1451,
+          "text": 529
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1092,
+          "text": 373
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "repair",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.9855,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1289,
+      "tool_response": 4887,
+      "request_bytes": 1764,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 588,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 733,
+          "received": 1619,
+          "text": 539
+        },
+        {
+          "name": "patch_exact",
+          "sent": 443,
+          "received": 1460,
+          "text": 160
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "billing",
+      "mode": "repair_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "billing",
+      "mode": "separate",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5928,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1341,
+      "tool_response": 5648,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1496,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1196,
+          "text": 422
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 551,
+          "text": 102
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 794,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "batched_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "billing",
+      "mode": "batched",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.6182,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1289,
+      "tool_response": 4809,
+      "request_bytes": 1790,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 602,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 732,
+          "received": 1580,
+          "text": 539
+        },
+        {
+          "name": "patch_exact",
+          "sent": 456,
+          "received": 1421,
+          "text": 160
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "previous",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5143,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1340,
+      "tool_response": 5482,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1477,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1044,
+          "text": 349
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 551,
+          "text": 102
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 727,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "webhooks",
+      "mode": "previous",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5059,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1534,
+      "tool_response": 5864,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1795,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1114,
+          "text": 384
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 547,
+          "text": 100
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 1.0256,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1483,
+      "tool_response": 5269,
+      "request_bytes": 2128,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 651,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1005,
+          "received": 1689,
+          "text": 574
+        },
+        {
+          "name": "patch_exact",
+          "sent": 472,
+          "received": 1454,
+          "text": 158
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5763,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1483,
+      "tool_response": 5191,
+      "request_bytes": 2152,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 663,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1004,
+          "received": 1650,
+          "text": 574
+        },
+        {
+          "name": "patch_exact",
+          "sent": 485,
+          "received": 1415,
+          "text": 158
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "separate",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5297,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1535,
+      "tool_response": 6030,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1814,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1266,
+          "text": 457
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 547,
+          "text": 100
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "mode": "batched_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "cache",
+      "mode": "repair_text",
+      "iteration": 1,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "cache",
+      "mode": "separate",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5233,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1577,
+      "tool_response": 6130,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1944,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1234,
+          "text": 441
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "mode": "repair",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.8961,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1525,
+      "tool_response": 5369,
+      "request_bytes": 2488,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 695,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1037,
+          "received": 1657,
+          "text": 558
+        },
+        {
+          "name": "patch_exact",
+          "sent": 756,
+          "received": 1456,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "cache",
+      "mode": "batched",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.55,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1525,
+      "tool_response": 5291,
+      "request_bytes": 2513,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 708,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1036,
+          "received": 1618,
+          "text": 558
+        },
+        {
+          "name": "patch_exact",
+          "sent": 769,
+          "received": 1417,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "mode": "previous",
+      "iteration": 1,
+      "status": "PASS",
+      "seconds": 0.5474,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1576,
+      "tool_response": 5964,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1925,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1082,
+          "text": 368
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "previous",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.4935,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1351,
+      "tool_response": 5500,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1451,
+          "text": 529
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1092,
+          "text": 373
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "separate",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5249,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1458,
+      "tool_response": 5882,
+      "request_bytes": 2395,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 580,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1686,
+          "text": 635
+        },
+        {
+          "name": "patch_exact",
+          "sent": 677,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1244,
+          "text": 446
+        },
+        {
+          "name": "patch_exact",
+          "sent": 328,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "pagination",
+      "mode": "repair_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "pagination",
+      "mode": "repair",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 1.1769,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1406,
+      "tool_response": 5121,
+      "request_bytes": 1750,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 615,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 735,
+          "received": 1667,
+          "text": 563
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 1456,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "pagination",
+      "mode": "batched_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "pagination",
+      "mode": "batched",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5362,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1406,
+      "tool_response": 5043,
+      "request_bytes": 1775,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 628,
+          "received": 1998,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 734,
+          "received": 1628,
+          "text": 563
+        },
+        {
+          "name": "patch_exact",
+          "sent": 413,
+          "received": 1417,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "batched_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "billing",
+      "mode": "previous",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.48,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1340,
+      "tool_response": 5482,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1477,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1044,
+          "text": 349
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 551,
+          "text": 102
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 727,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "repair",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.9496,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1289,
+      "tool_response": 4887,
+      "request_bytes": 1764,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 588,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 733,
+          "received": 1619,
+          "text": 539
+        },
+        {
+          "name": "patch_exact",
+          "sent": 443,
+          "received": 1460,
+          "text": 160
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "billing",
+      "mode": "repair_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "billing",
+      "mode": "separate",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5522,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1341,
+      "tool_response": 5648,
+      "request_bytes": 2410,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 553,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 210,
+          "received": 1496,
+          "text": 541
+        },
+        {
+          "name": "patch_exact",
+          "sent": 675,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1196,
+          "text": 422
+        },
+        {
+          "name": "patch_exact",
+          "sent": 371,
+          "received": 551,
+          "text": 102
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 794,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "mode": "batched",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5406,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1289,
+      "tool_response": 4809,
+      "request_bytes": 1790,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 602,
+          "received": 1808,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 732,
+          "received": 1580,
+          "text": 539
+        },
+        {
+          "name": "patch_exact",
+          "sent": 456,
+          "received": 1421,
+          "text": 160
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "separate",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5446,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1535,
+      "tool_response": 6030,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1814,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1266,
+          "text": 457
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 547,
+          "text": 100
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "previous",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5112,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1534,
+      "tool_response": 5864,
+      "request_bytes": 2772,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 616,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 208,
+          "received": 1795,
+          "text": 702
+        },
+        {
+          "name": "patch_exact",
+          "sent": 947,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1114,
+          "text": 384
+        },
+        {
+          "name": "patch_exact",
+          "sent": 400,
+          "received": 547,
+          "text": 100
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.578,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1483,
+      "tool_response": 5191,
+      "request_bytes": 2152,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 663,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1004,
+          "received": 1650,
+          "text": 574
+        },
+        {
+          "name": "patch_exact",
+          "sent": 485,
+          "received": 1415,
+          "text": 158
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "mode": "batched_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "webhooks",
+      "mode": "repair",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 1.0885,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1483,
+      "tool_response": 5269,
+      "request_bytes": 2128,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 651,
+          "received": 2126,
+          "text": 751
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1005,
+          "received": 1689,
+          "text": 574
+        },
+        {
+          "name": "patch_exact",
+          "sent": 472,
+          "received": 1454,
+          "text": 158
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "cache",
+      "mode": "repair_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "cache",
+      "mode": "previous",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5299,
+      "discovery_response": 5470,
+      "tool_calls": 7,
+      "tool_text": 1576,
+      "tool_response": 5964,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 5470,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 545,
+          "text": 120
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1925,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1082,
+          "text": 368
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 725,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "mode": "batched",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.582,
+      "discovery_response": 4822,
+      "tool_calls": 3,
+      "tool_text": 1525,
+      "tool_response": 5291,
+      "request_bytes": 2513,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 4822,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 708,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1036,
+          "received": 1618,
+          "text": 558
+        },
+        {
+          "name": "patch_exact",
+          "sent": 769,
+          "received": 1417,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "mode": "batched_text",
+      "iteration": 2,
+      "status": "FAIL",
+      "reason": "ValueError unverified acceptance"
+    },
+    {
+      "case": "cache",
+      "mode": "repair",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.9317,
+      "discovery_response": 2496,
+      "tool_calls": 3,
+      "tool_text": 1525,
+      "tool_response": 5369,
+      "request_bytes": 2488,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 2496,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 695,
+          "received": 2256,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 1037,
+          "received": 1657,
+          "text": 558
+        },
+        {
+          "name": "patch_exact",
+          "sent": 756,
+          "received": 1456,
+          "text": 159
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 2
+    },
+    {
+      "case": "cache",
+      "mode": "separate",
+      "iteration": 2,
+      "status": "PASS",
+      "seconds": 0.5418,
+      "discovery_response": 7163,
+      "tool_calls": 7,
+      "tool_text": 1577,
+      "tool_response": 6130,
+      "request_bytes": 3133,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 123,
+          "received": 7163,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 660,
+          "received": 473,
+          "text": 48
+        },
+        {
+          "name": "inspect",
+          "sent": 209,
+          "received": 1944,
+          "text": 759
+        },
+        {
+          "name": "patch_exact",
+          "sent": 979,
+          "received": 579,
+          "text": 116
+        },
+        {
+          "name": "run_smart",
+          "sent": 214,
+          "received": 1234,
+          "text": 441
+        },
+        {
+          "name": "patch_exact",
+          "sent": 684,
+          "received": 549,
+          "text": 101
+        },
+        {
+          "name": "run_smart",
+          "sent": 228,
+          "received": 792,
+          "text": 48
+        },
+        {
+          "name": "finish_task",
+          "sent": 159,
+          "received": 559,
+          "text": 64
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    }
+  ]
+}

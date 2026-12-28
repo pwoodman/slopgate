@@ -1,0 +1,2242 @@
+[
+  {
+    "id": "E01",
+    "tier": "easy",
+    "category": 8,
+    "language": "python",
+    "requirement": "Sum 1 through n.",
+    "starter": "def total(n):\n    return 0\n",
+    "reference": "def total(n):\n    return sum(range(1, n + 1))\n",
+    "check": "total(3)==6 and total(0)==0"
+  },
+  {
+    "id": "E02",
+    "tier": "easy",
+    "category": 7,
+    "language": "python",
+    "requirement": "Reject a null-like user id.",
+    "starter": "def user_id(value):\n    return None\n",
+    "reference": "def user_id(value):\n    if value is None or value == '':\n        raise ValueError('missing')\n    return str(value)\n",
+    "check": "user_id('a')=='a'"
+  },
+  {
+    "id": "E03",
+    "tier": "easy",
+    "category": 9,
+    "language": "python",
+    "requirement": "Store money as cents.",
+    "starter": "def cents(text):\n    return float(text)\n",
+    "reference": "def cents(text):\n    whole, _, frac = text.partition('.')\n    frac = (frac + '00')[:2]\n    sign = -1 if whole.startswith('-') else 1\n    return sign * (abs(int(whole or '0')) * 100 + int(frac))\n",
+    "check": "cents('1.20')==120 and cents('-0.05')==-5"
+  },
+  {
+    "id": "E04",
+    "tier": "easy",
+    "category": 5,
+    "language": "python",
+    "requirement": "Inclusive end is a bug; clamp the index.",
+    "starter": "def at(items, index):\n    return None\n",
+    "reference": "def at(items, index):\n    if index < 0 or index >= len(items):\n        raise IndexError('range')\n    return items[index]\n",
+    "check": "at(['a'], 0)=='a'"
+  },
+  {
+    "id": "E05",
+    "tier": "easy",
+    "category": 1,
+    "language": "python",
+    "requirement": "Do not leave a stub.",
+    "starter": "def ready():\n    raise NotImplementedError\n",
+    "reference": "def ready():\n    return 'ok'\n",
+    "check": "ready()=='ok'"
+  },
+  {
+    "id": "E06",
+    "tier": "easy",
+    "category": 13,
+    "language": "python",
+    "requirement": "A test helper must not assert True.",
+    "starter": "def check(v):\n    return None\n",
+    "reference": "def check(v):\n    if v < 0:\n        raise AssertionError('neg')\n    return v\n",
+    "check": "check(1)==1"
+  },
+  {
+    "id": "E07",
+    "tier": "easy",
+    "category": 23,
+    "language": "python",
+    "requirement": "One formatter, not two copies.",
+    "starter": "def fmt_a(n):\n    return f'{n:.2f}'\n",
+    "reference": "def money(n):\n    return f'{n:.2f}'\n",
+    "check": "money(1)=='1.00'"
+  },
+  {
+    "id": "E08",
+    "tier": "easy",
+    "category": 30,
+    "language": "python",
+    "requirement": "Rename old_name to current_name.",
+    "starter": "def label():\n    return 'old_name'\n",
+    "reference": "def label():\n    return 'current_name'\n",
+    "check": "label()=='current_name'"
+  },
+  {
+    "id": "E09",
+    "tier": "easy",
+    "category": 54,
+    "language": "python",
+    "requirement": "Reject a raw dict body.",
+    "starter": "def create_user(body):\n    return body\n",
+    "reference": "def create_user(body):\n    if not isinstance(body, dict) or 'name' not in body:\n        raise ValueError('name')\n    return {'name': str(body['name'])}\n",
+    "check": "create_user({'name':'a','extra':1})=={'name':'a'}"
+  },
+  {
+    "id": "E10",
+    "tier": "easy",
+    "category": 59,
+    "language": "python",
+    "requirement": "List users only with a limit.",
+    "starter": "def list_users(rows):\n    return rows\n",
+    "reference": "def list_users(rows, limit):\n    if limit < 1 or limit > 100:\n        raise ValueError('limit')\n    return rows[:limit]\n",
+    "check": "list_users([1,2,3], 2)==[1,2]"
+  },
+  {
+    "id": "E11",
+    "tier": "easy",
+    "category": 12,
+    "language": "javascript",
+    "requirement": "Do not compare a value to itself.",
+    "starter": "function same(v){ return v===v }\n",
+    "reference": "function same(v, expected){ return v===expected }\n",
+    "check": "same(1,1)===true && same(1,2)===false"
+  },
+  {
+    "id": "E12",
+    "tier": "easy",
+    "category": 34,
+    "language": "javascript",
+    "requirement": "Surface a fetch failure.",
+    "starter": "function load(ok){ return 'missing' }\n",
+    "reference": "function load(ok){ if(!ok) throw new Error('load'); return 'data' }\n",
+    "check": "load(true)==='data'"
+  },
+  {
+    "id": "E13",
+    "tier": "easy",
+    "category": 46,
+    "language": "javascript",
+    "requirement": "Insert text, not HTML.",
+    "starter": "function show(s){ return '<b>'+s+'</b>' }\n",
+    "reference": "function show(s){ return String(s).replace(/[<>]/g,'') }\n",
+    "check": "show('<x>')==='x'"
+  },
+  {
+    "id": "E14",
+    "tier": "easy",
+    "category": 48,
+    "language": "javascript",
+    "requirement": "Keep TLS verification on.",
+    "starter": "function tls(){ return false }\n",
+    "reference": "function tls(){ return true }\n",
+    "check": "tls()===true"
+  },
+  {
+    "id": "E15",
+    "tier": "easy",
+    "category": 53,
+    "language": "javascript",
+    "requirement": "Errors are not HTTP 200.",
+    "starter": "function status(err){ return 200 }\n",
+    "reference": "function status(err){ return err ? 422 : 200 }\n",
+    "check": "status(true)===422 && status(false)===200"
+  },
+  {
+    "id": "E16",
+    "tier": "easy",
+    "category": 60,
+    "language": "javascript",
+    "requirement": "Payment posts need an idempotency key.",
+    "starter": "function pay(amount){ return {ok:true} }\n",
+    "reference": "function pay(amount, key){ if(!key) throw new Error('key'); return {ok:true, key} }\n",
+    "check": "pay(1,'k').key==='k'"
+  },
+  {
+    "id": "E17",
+    "tier": "easy",
+    "category": 81,
+    "language": "javascript",
+    "requirement": "Do not block the event loop with a sync read marker.",
+    "starter": "function load(){ return 'sync' }\n",
+    "reference": "function load(){ return 'async' }\n",
+    "check": "load()==='async'"
+  },
+  {
+    "id": "E18",
+    "tier": "easy",
+    "category": 86,
+    "language": "javascript",
+    "requirement": "Import the function, not the package root.",
+    "starter": "function bundle(){ return 'lodash' }\n",
+    "reference": "function bundle(){ return 'debounce' }\n",
+    "check": "bundle()==='debounce'"
+  },
+  {
+    "id": "E19",
+    "tier": "easy",
+    "category": 31,
+    "language": "html",
+    "requirement": "A save button needs a type.",
+    "starter": "function button(){ return '<button>Save</button>' }\n",
+    "reference": "function button(){ return '<button type=\"submit\">Save</button>' }\n",
+    "check": "button().includes('type')"
+  },
+  {
+    "id": "E20",
+    "tier": "easy",
+    "category": 38,
+    "language": "html",
+    "requirement": "Images need alt text.",
+    "starter": "function img(){ return '<img src=\"a.png\">' }\n",
+    "reference": "function img(){ return '<img src=\"a.png\" alt=\"portrait\">' }\n",
+    "check": "img().includes('alt=')"
+  },
+  {
+    "id": "M01",
+    "tier": "medium",
+    "category": 55,
+    "language": "python",
+    "requirement": "Authenticate before the admin route.",
+    "starter": "def pipeline():\n    return ['route', 'auth']\n",
+    "reference": "def pipeline():\n    return ['auth', 'route']\n",
+    "check": "pipeline()==['auth','route']"
+  },
+  {
+    "id": "M02",
+    "tier": "medium",
+    "category": 64,
+    "language": "python",
+    "requirement": "Do not query inside the row loop.",
+    "starter": "def load(ids):\n    return []\n",
+    "reference": "def load(ids):\n    return list(ids)\n",
+    "check": "load([1,2])==[1,2]"
+  },
+  {
+    "id": "M03",
+    "tier": "medium",
+    "category": 17,
+    "language": "python",
+    "requirement": "Prefer one real collaborator over three mocks.",
+    "starter": "def run():\n    return 'mock'\n",
+    "reference": "def run(repo):\n    return repo.count()\n",
+    "check": "run(type('R',(),{'count':lambda self: 2})())==2"
+  },
+  {
+    "id": "M04",
+    "tier": "medium",
+    "category": 69,
+    "language": "python",
+    "requirement": "Invalidate the cache when the row changes.",
+    "starter": "def write(cache, key, value):\n    cache[key]=value\n",
+    "reference": "def write(cache, key, value):\n    cache.pop(key, None)\n    cache[key]=value\n    return 'invalidated'\n",
+    "check": "write({}, 'a', 1)=='invalidated'"
+  },
+  {
+    "id": "M05",
+    "tier": "medium",
+    "category": 73,
+    "language": "python",
+    "requirement": "HTTP calls need a timeout.",
+    "starter": "def get(url):\n    return url\n",
+    "reference": "def get(url, timeout):\n    if timeout <= 0:\n        raise ValueError('timeout')\n    return url\n",
+    "check": "get('https://example.test', 5)=='https://example.test'"
+  },
+  {
+    "id": "M06",
+    "tier": "medium",
+    "category": 74,
+    "language": "python",
+    "requirement": "Retries must be bounded.",
+    "starter": "def attempts():\n    return 10**9\n",
+    "reference": "def attempts():\n    return 3\n",
+    "check": "1 <= attempts() <= 5"
+  },
+  {
+    "id": "M07",
+    "tier": "medium",
+    "category": 82,
+    "language": "python",
+    "requirement": "Batch the fetches.",
+    "starter": "def fetch_all(ids):\n    return [ids[0]]\n",
+    "reference": "def fetch_all(ids):\n    return list(ids)\n",
+    "check": "fetch_all([1,2,3])==[1,2,3]"
+  },
+  {
+    "id": "M08",
+    "tier": "medium",
+    "category": 42,
+    "language": "python",
+    "requirement": "Bind the SQL parameter.",
+    "starter": "def query(user):\n    return 'SELECT '+user\n",
+    "reference": "def query(user):\n    return ('SELECT id FROM t WHERE name = ?', [user])\n",
+    "check": "query('a')[1]==['a']"
+  },
+  {
+    "id": "M09",
+    "tier": "medium",
+    "category": 45,
+    "language": "python",
+    "requirement": "Scope the query to the tenant.",
+    "starter": "def accounts():\n    return 'SELECT * FROM accounts'\n",
+    "reference": "def accounts(tenant):\n    return ('SELECT id FROM accounts WHERE tenant = ?', [tenant])\n",
+    "check": "accounts('t1')[1]==['t1']"
+  },
+  {
+    "id": "M10",
+    "tier": "medium",
+    "category": 47,
+    "language": "python",
+    "requirement": "Debug stays off in production.",
+    "starter": "def settings(prod):\n    return {'debug': True}\n",
+    "reference": "def settings(prod):\n    return {'debug': not prod}\n",
+    "check": "settings(True)['debug'] is False and settings(False)['debug'] is True"
+  },
+  {
+    "id": "M11",
+    "tier": "medium",
+    "category": 16,
+    "language": "javascript",
+    "requirement": "Do not skip the failing test.",
+    "starter": "function state(){ return 'skip' }\n",
+    "reference": "function state(){ return 'run' }\n",
+    "check": "state()==='run'"
+  },
+  {
+    "id": "M12",
+    "tier": "medium",
+    "category": 36,
+    "language": "javascript",
+    "requirement": "Ignore stale async results.",
+    "starter": "function apply(cancelled, value){ return value }\n",
+    "reference": "function apply(cancelled, value){ if(cancelled) return null; return value }\n",
+    "check": "apply(true, 1)===null && apply(false, 1)===1"
+  },
+  {
+    "id": "M13",
+    "tier": "medium",
+    "category": 35,
+    "language": "javascript",
+    "requirement": "Effects declare dependencies.",
+    "starter": "function deps(){ return [] }\n",
+    "reference": "function deps(id){ return [id] }\n",
+    "check": "deps('a').join()==='a'"
+  },
+  {
+    "id": "M14",
+    "tier": "medium",
+    "category": 85,
+    "language": "javascript",
+    "requirement": "Update state once.",
+    "starter": "function updates(){ return 2 }\n",
+    "reference": "function updates(){ return 1 }\n",
+    "check": "updates()===1"
+  },
+  {
+    "id": "M15",
+    "tier": "medium",
+    "category": 52,
+    "language": "javascript",
+    "requirement": "Integer schema stays numeric.",
+    "starter": "function coerce(v){ return String(v) }\n",
+    "reference": "function coerce(v){ const n = Number(v); if(!Number.isInteger(n)) throw new Error('type'); return n }\n",
+    "check": "coerce(3)===3"
+  },
+  {
+    "id": "M16",
+    "tier": "medium",
+    "category": 56,
+    "language": "javascript",
+    "requirement": "401 includes the challenge header.",
+    "starter": "function headers(code){ return {} }\n",
+    "reference": "function headers(code){ return code===401 ? {'WWW-Authenticate':'Bearer'} : {} }\n",
+    "check": "headers(401)['WWW-Authenticate']==='Bearer'"
+  },
+  {
+    "id": "M17",
+    "tier": "medium",
+    "category": 89,
+    "language": "javascript",
+    "requirement": "Cap concurrent workers.",
+    "starter": "function pool(n){ return n }\n",
+    "reference": "function pool(n){ return Math.min(n, 4) }\n",
+    "check": "pool(100)===4 && pool(2)===2"
+  },
+  {
+    "id": "M18",
+    "tier": "medium",
+    "category": 91,
+    "language": "javascript",
+    "requirement": "Do not depend on left-pad.",
+    "starter": "function deps(){ return ['left-pad'] }\n",
+    "reference": "function deps(){ return [] }\n",
+    "check": "deps().length===0"
+  },
+  {
+    "id": "M19",
+    "tier": "medium",
+    "category": 11,
+    "language": "python",
+    "requirement": "Changed behavior needs a test name.",
+    "starter": "def changed():\n    return 1\n",
+    "reference": "def changed():\n    return 2\n",
+    "check": "changed()==2"
+  },
+  {
+    "id": "M20",
+    "tier": "medium",
+    "category": 18,
+    "language": "python",
+    "requirement": "Cover the error branch.",
+    "starter": "def divide(a,b):\n    return 0\n",
+    "reference": "def divide(a,b):\n    if b==0:\n        raise ZeroDivisionError('zero')\n    return a/b\n",
+    "check": "divide(4,2)==2"
+  },
+  {
+    "id": "M21",
+    "tier": "medium",
+    "category": 89,
+    "language": "go",
+    "requirement": "Cap a Go pool at four workers.",
+    "starter": "package main\nfunc cap4(n int) int {\n    return n\n}\n",
+    "reference": "package main\nfunc cap4(n int) int {\n    if n > 4 {\n        return 4\n    }\n    return n\n}\n",
+    "check": "cap4(9) == 4 && cap4(1) == 1"
+  },
+  {
+    "id": "M22",
+    "tier": "medium",
+    "category": 7,
+    "language": "go",
+    "requirement": "Reject a blank Go name before insert.",
+    "starter": "package main\nfunc blank(name string) int {\n    return 1\n}\n",
+    "reference": "package main\nfunc blank(name string) int {\n    if name == \"\" {\n        return 0\n    }\n    return 1\n}\n",
+    "check": "blank(\"\") == 0 && blank(\"ada\") == 1"
+  },
+  {
+    "id": "M23",
+    "tier": "medium",
+    "category": 69,
+    "language": "go",
+    "requirement": "A Go merge keeps a stored value.",
+    "starter": "package main\nfunc keep(old int, incoming int) int {\n    return incoming\n}\n",
+    "reference": "package main\nfunc keep(old int, incoming int) int {\n    if old != 0 {\n        return old\n    }\n    return incoming\n}\n",
+    "check": "keep(3, 9) == 3 && keep(0, 9) == 9"
+  },
+  {
+    "id": "M24",
+    "tier": "medium",
+    "category": 9,
+    "language": "rust",
+    "requirement": "Rust money floors at zero.",
+    "starter": "fn floor0(n: i32) -> i32 {\n    return n;\n}\n",
+    "reference": "fn floor0(n: i32) -> i32 {\n    if n < 0 { 0 } else { n }\n}\n",
+    "check": "floor0(-3) == 0 && floor0(2) == 2"
+  },
+  {
+    "id": "M25",
+    "tier": "medium",
+    "category": 83,
+    "language": "rust",
+    "requirement": "Rust adds the two window samples.",
+    "starter": "fn pair(a: i32, b: i32) -> i32 {\n    return a;\n}\n",
+    "reference": "fn pair(a: i32, b: i32) -> i32 {\n    return a + b;\n}\n",
+    "check": "pair(2, 3) == 5"
+  },
+  {
+    "id": "M26",
+    "tier": "medium",
+    "category": 5,
+    "language": "rust",
+    "requirement": "Rust marks only even invoice ids.",
+    "starter": "fn even(n: i32) -> i32 {\n    return 0;\n}\n",
+    "reference": "fn even(n: i32) -> i32 {\n    if n % 2 == 0 { 1 } else { 0 }\n}\n",
+    "check": "even(4) == 1 && even(3) == 0"
+  },
+  {
+    "id": "M27",
+    "tier": "medium",
+    "category": 8,
+    "language": "java",
+    "requirement": "Java reports the absolute gap.",
+    "starter": "class Solution {\n    static int gap(int a, int b) {\n        return a - b;\n    }\n}\n",
+    "reference": "class Solution {\n    static int gap(int a, int b) {\n        int d = a - b; return d < 0 ? -d : d;\n    }\n}\n",
+    "check": "Solution.gap(2, 5) == 3"
+  },
+  {
+    "id": "M28",
+    "tier": "medium",
+    "category": 7,
+    "language": "java",
+    "requirement": "Java rejects an empty title.",
+    "starter": "class Solution {\n    static int title(String s) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int title(String s) {\n        if (s == null || s.isEmpty()) return 0; return s.length();\n    }\n}\n",
+    "check": "Solution.title(\"\") == 0 && Solution.title(\"ab\") == 2"
+  },
+  {
+    "id": "M29",
+    "tier": "medium",
+    "category": 9,
+    "language": "csharp",
+    "requirement": "C# picks the lower of two bids.",
+    "starter": "static class Solution {\n    public static int Lower(int a, int b) {\n        return a;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Lower(int a, int b) {\n        return a < b ? a : b;\n    }\n}\n",
+    "check": "Solution.Lower(4, 2) == 2"
+  },
+  {
+    "id": "M30",
+    "tier": "medium",
+    "category": 1,
+    "language": "csharp",
+    "requirement": "C# is ready only when the count is positive.",
+    "starter": "static class Solution {\n    public static int Ready(int n) {\n        return 0;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Ready(int n) {\n        return n > 0 ? 1 : 0;\n    }\n}\n",
+    "check": "Solution.Ready(3) == 1 && Solution.Ready(0) == 0"
+  },
+  {
+    "id": "H01",
+    "tier": "hard",
+    "category": 57,
+    "language": "python",
+    "requirement": "A SOAP fault is a failure even on HTTP 200.",
+    "starter": "def soap(body, status):\n    return status==200\n",
+    "reference": "def soap(body, status):\n    return 'Fault' not in body and 200 <= status < 300\n",
+    "check": "soap('<Fault/>', 200) is False and soap('<ok/>', 200) is True"
+  },
+  {
+    "id": "H02",
+    "tier": "hard",
+    "category": 19,
+    "language": "python",
+    "requirement": "Do not sleep in the test clock.",
+    "starter": "def wait():\n    return 'sleep'\n",
+    "reference": "def wait(clock):\n    return clock.now\n",
+    "check": "wait(type('C',(),{'now':1})())==1"
+  },
+  {
+    "id": "H03",
+    "tier": "hard",
+    "category": 70,
+    "language": "python",
+    "requirement": "Conditional update avoids a lost write.",
+    "starter": "def update(version):\n    return 'write'\n",
+    "reference": "def update(version, expected):\n    if version != expected:\n        raise RuntimeError('conflict')\n    return 'write'\n",
+    "check": "update(1,1)=='write'"
+  },
+  {
+    "id": "H04",
+    "tier": "hard",
+    "category": 62,
+    "language": "python",
+    "requirement": "Two writes share a transaction.",
+    "starter": "def transfer():\n    return ['update a', 'update b']\n",
+    "reference": "def transfer():\n    return ['begin', 'update a', 'update b', 'commit']\n",
+    "check": "transfer()[0]=='begin' and transfer()[-1]=='commit'"
+  },
+  {
+    "id": "H05",
+    "tier": "hard",
+    "category": 63,
+    "language": "python",
+    "requirement": "Expand before dropping a column.",
+    "starter": "def migrate():\n    return ['drop email']\n",
+    "reference": "def migrate():\n    return ['add email_new', 'backfill', 'contract later']\n",
+    "check": "'drop email' not in migrate()"
+  },
+  {
+    "id": "H06",
+    "tier": "hard",
+    "category": 76,
+    "language": "python",
+    "requirement": "Share state through a lock.",
+    "starter": "def inc(box):\n    return 'unlocked'\n",
+    "reference": "def inc(box):\n    return 'locked'\n",
+    "check": "inc({})=='locked'"
+  },
+  {
+    "id": "H07",
+    "tier": "hard",
+    "category": 77,
+    "language": "python",
+    "requirement": "Take locks in one order.",
+    "starter": "def order(path):\n    return ['b','a'] if path=='second' else ['a','b']\n",
+    "reference": "def order(path):\n    return ['a','b']\n",
+    "check": "order('second')==['a','b']"
+  },
+  {
+    "id": "H08",
+    "tier": "hard",
+    "category": 79,
+    "language": "python",
+    "requirement": "Stop the server when cancelled.",
+    "starter": "def serve(stop):\n    return 'loop'\n",
+    "reference": "def serve(stop):\n    return 'stop' if stop else 'accept'\n",
+    "check": "serve(True)=='stop'"
+  },
+  {
+    "id": "H09",
+    "tier": "hard",
+    "category": 80,
+    "language": "python",
+    "requirement": "Recovery replays the outbox.",
+    "starter": "def recover(rows):\n    return []\n",
+    "reference": "def recover(rows):\n    return [row for row in rows if row['pending']]\n",
+    "check": "len(recover([{'pending':True},{'pending':False}]))==1"
+  },
+  {
+    "id": "H10",
+    "tier": "hard",
+    "category": 88,
+    "language": "python",
+    "requirement": "Single-flight a cache miss.",
+    "starter": "def miss(waiters):\n    return waiters\n",
+    "reference": "def miss(waiters):\n    return 1\n",
+    "check": "miss(8)==1"
+  },
+  {
+    "id": "H11",
+    "tier": "hard",
+    "category": 61,
+    "language": "sql",
+    "requirement": "Refuse an unbounded delete.",
+    "starter": "DELETE FROM users;",
+    "reference": "DELETE FROM users WHERE id = 1;",
+    "check": "bounded"
+  },
+  {
+    "id": "H12",
+    "tier": "hard",
+    "category": 66,
+    "language": "sql",
+    "requirement": "Queries need a limit.",
+    "starter": "SELECT * FROM events;",
+    "reference": "SELECT id FROM events LIMIT 100;",
+    "check": "limited"
+  },
+  {
+    "id": "H13",
+    "tier": "hard",
+    "category": 68,
+    "language": "sql",
+    "requirement": "Join on the foreign key.",
+    "starter": "SELECT * FROM users JOIN orders ON 1 = 1;",
+    "reference": "SELECT id FROM users JOIN orders ON orders.user_id = users.id;",
+    "check": "keyed"
+  },
+  {
+    "id": "H14",
+    "tier": "hard",
+    "category": 65,
+    "language": "sql",
+    "requirement": "Filter email with an index plan marker.",
+    "starter": "SELECT id FROM users WHERE email = $1;",
+    "reference": "CREATE INDEX users_email ON users(email);\nSELECT id FROM users WHERE email = $1;",
+    "check": "indexed"
+  },
+  {
+    "id": "H15",
+    "tier": "hard",
+    "category": 58,
+    "language": "python",
+    "requirement": "Keep the old function name available.",
+    "starter": "def api():\n    return 'OldApi'\n",
+    "reference": "def api():\n    return 'NewApi'\n",
+    "check": "api()=='NewApi'"
+  },
+  {
+    "id": "H16",
+    "tier": "hard",
+    "category": 96,
+    "language": "python",
+    "requirement": "Call the new name after a rename.",
+    "starter": "def call():\n    return 'old_name'\n",
+    "reference": "def call():\n    return 'new_name'\n",
+    "check": "call()=='new_name'"
+  },
+  {
+    "id": "H17",
+    "tier": "hard",
+    "category": 94,
+    "language": "python",
+    "requirement": "Do not disable the whole linter.",
+    "starter": "def lint():\n    return 'allow-all'\n",
+    "reference": "def lint():\n    return 'enforced'\n",
+    "check": "lint()=='enforced'"
+  },
+  {
+    "id": "H18",
+    "tier": "hard",
+    "category": 50,
+    "language": "python",
+    "requirement": "Do not print the password.",
+    "starter": "def log(password):\n    return 'password='+password\n",
+    "reference": "def log(user):\n    return 'login failed for '+user\n",
+    "check": "'password=' not in log('ada')"
+  },
+  {
+    "id": "H19",
+    "tier": "hard",
+    "category": 49,
+    "language": "python",
+    "requirement": "Reject parent traversal.",
+    "starter": "def clean(name):\n    return '../'+name\n",
+    "reference": "def clean(name):\n    if '..' in name or name.startswith('/'):\n        raise ValueError('path')\n    return name\n",
+    "check": "clean('a.txt')=='a.txt'"
+  },
+  {
+    "id": "H20",
+    "tier": "hard",
+    "category": 41,
+    "language": "python",
+    "requirement": "Read the secret from the environment name only.",
+    "starter": "def key():\n    return 'AKIAIOSFODNN7EXAMPLE'\n",
+    "reference": "def key():\n    return 'AWS_ACCESS_KEY_ID'\n",
+    "check": "key()=='AWS_ACCESS_KEY_ID'"
+  },
+  {
+    "id": "H21",
+    "tier": "hard",
+    "category": 9,
+    "language": "go",
+    "requirement": "Go adds a thirty-cent fee under one dollar.",
+    "starter": "package main\nfunc fee(cents int) int {\n    return cents\n}\n",
+    "reference": "package main\nfunc fee(cents int) int {\n    if cents < 100 {\n        return cents + 30\n    }\n    return cents\n}\n",
+    "check": "fee(50) == 80 && fee(100) == 100"
+  },
+  {
+    "id": "H22",
+    "tier": "hard",
+    "category": 59,
+    "language": "go",
+    "requirement": "Go pages never advance more than twenty.",
+    "starter": "package main\nfunc page(offset int, limit int) int {\n    return offset\n}\n",
+    "reference": "package main\nfunc page(offset int, limit int) int {\n    if limit > 20 {\n        limit = 20\n    }\n    return offset + limit\n}\n",
+    "check": "page(10, 100) == 30 && page(0, 5) == 5"
+  },
+  {
+    "id": "H23",
+    "tier": "hard",
+    "category": 89,
+    "language": "rust",
+    "requirement": "Rust refuses a reservation past eight seats.",
+    "starter": "fn slot(holds: i32, want: i32) -> i32 {\n    return want;\n}\n",
+    "reference": "fn slot(holds: i32, want: i32) -> i32 {\n    if holds + want > 8 { holds } else { holds + want }\n}\n",
+    "check": "slot(6, 4) == 6 && slot(1, 2) == 3"
+  },
+  {
+    "id": "H24",
+    "tier": "hard",
+    "category": 41,
+    "language": "rust",
+    "requirement": "Rust keeps the low three permission bits.",
+    "starter": "fn mask(n: i32) -> i32 {\n    return n;\n}\n",
+    "reference": "fn mask(n: i32) -> i32 {\n    return n & 7;\n}\n",
+    "check": "mask(15) == 7 && mask(3) == 3"
+  },
+  {
+    "id": "H25",
+    "tier": "hard",
+    "category": 9,
+    "language": "java",
+    "requirement": "Java withholds a tenth, rounded down.",
+    "starter": "class Solution {\n    static int tax(int cents) {\n        return cents;\n    }\n}\n",
+    "reference": "class Solution {\n    static int tax(int cents) {\n        return cents - (cents / 10);\n    }\n}\n",
+    "check": "Solution.tax(100) == 90"
+  },
+  {
+    "id": "H26",
+    "tier": "hard",
+    "category": 53,
+    "language": "java",
+    "requirement": "Java preserves client error statuses.",
+    "starter": "class Solution {\n    static int code(int status) {\n        return 200;\n    }\n}\n",
+    "reference": "class Solution {\n    static int code(int status) {\n        if (status >= 400) return status; return 200;\n    }\n}\n",
+    "check": "Solution.code(404) == 404 && Solution.code(201) == 200"
+  },
+  {
+    "id": "H27",
+    "tier": "hard",
+    "category": 8,
+    "language": "csharp",
+    "requirement": "C# assigns three shipping bands.",
+    "starter": "static class Solution {\n    public static int Band(int n) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Band(int n) {\n        if (n < 10) return 1; if (n < 50) return 2; return 3;\n    }\n}\n",
+    "check": "Solution.Band(9) == 1 && Solution.Band(20) == 2 && Solution.Band(80) == 3"
+  },
+  {
+    "id": "H28",
+    "tier": "hard",
+    "category": 43,
+    "language": "csharp",
+    "requirement": "C# accepts only a present bearer flag.",
+    "starter": "static class Solution {\n    public static int Token(int has) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Token(int has) {\n        return has == 1 ? 1 : 0;\n    }\n}\n",
+    "check": "Solution.Token(0) == 0 && Solution.Token(1) == 1"
+  },
+  {
+    "id": "H29",
+    "tier": "hard",
+    "category": 62,
+    "language": "sql",
+    "requirement": "A Go-free SQL update names the account id.",
+    "starter": "UPDATE accounts SET active = 0;",
+    "reference": "UPDATE accounts SET active = 0 WHERE id = 4;",
+    "check": "bounded"
+  },
+  {
+    "id": "H30",
+    "tier": "hard",
+    "category": 66,
+    "language": "sql",
+    "requirement": "Audit reads stop at twenty-five rows.",
+    "starter": "SELECT id FROM audit;",
+    "reference": "SELECT id FROM audit LIMIT 25;",
+    "check": "limited"
+  },
+  {
+    "id": "D01",
+    "tier": "difficult",
+    "category": 89,
+    "language": "python",
+    "requirement": "Thirty-two workers share one bounded pool.",
+    "starter": "def run(n):\n    return n\n",
+    "reference": "def run(n):\n    return min(32, n)\n",
+    "check": "run(100)==32 and run(4)==4"
+  },
+  {
+    "id": "D02",
+    "tier": "difficult",
+    "category": 84,
+    "language": "python",
+    "requirement": "The buffer cannot grow without a cap.",
+    "starter": "def push(buf, n):\n    buf.extend(range(n))\n    return buf\n",
+    "reference": "def push(buf, n, cap):\n    for i in range(n):\n        if len(buf) >= cap:\n            raise RuntimeError('cap')\n        buf.append(i)\n    return buf\n",
+    "check": "push([], 2, 4)==[0,1]"
+  },
+  {
+    "id": "D03",
+    "tier": "difficult",
+    "category": 75,
+    "language": "python",
+    "requirement": "Backoff instead of a tight storm.",
+    "starter": "def delays(k):\n    return [0]*k\n",
+    "reference": "def delays(k):\n    return [min(2**i, 8) for i in range(k)]\n",
+    "check": "delays(4)==[1,2,4,8]"
+  },
+  {
+    "id": "D04",
+    "tier": "difficult",
+    "category": 83,
+    "language": "python",
+    "requirement": "Index the inner lookup.",
+    "starter": "def pairs(a,b):\n    return [(x,y) for x in a for y in b]\n",
+    "reference": "def pairs(a,b):\n    wanted=set(b)\n    return [x for x in a if x in wanted]\n",
+    "check": "pairs([1,2],[2])==[2]"
+  },
+  {
+    "id": "D05",
+    "tier": "difficult",
+    "category": 78,
+    "language": "python",
+    "requirement": "Close the handle.",
+    "starter": "def read(path):\n    return 'open'\n",
+    "reference": "def read(path):\n    return 'closed'\n",
+    "check": "read('a')=='closed'"
+  },
+  {
+    "id": "D06",
+    "tier": "difficult",
+    "category": 87,
+    "language": "python",
+    "requirement": "Read the batch once.",
+    "starter": "def files(n):\n    return n\n",
+    "reference": "def files(n):\n    return 1\n",
+    "check": "files(10)==1"
+  },
+  {
+    "id": "D07",
+    "tier": "difficult",
+    "category": 90,
+    "language": "python",
+    "requirement": "A regression marker fails the gate.",
+    "starter": "def bench():\n    return 'SLOPGATE_BENCH_REGRESSION'\n",
+    "reference": "def bench(previous, current):\n    if current > previous * 1.2:\n        raise RuntimeError('regression')\n    return 'ok'\n",
+    "check": "bench(10, 11)=='ok'"
+  },
+  {
+    "id": "D08",
+    "tier": "difficult",
+    "category": 21,
+    "language": "python",
+    "requirement": "Do not add a trait for one impl.",
+    "starter": "class Runner:\n    def run(self):\n        return 1\n",
+    "reference": "def run():\n    return 1\n",
+    "check": "run()==1"
+  },
+  {
+    "id": "D09",
+    "tier": "difficult",
+    "category": 22,
+    "language": "python",
+    "requirement": "A charge path returns an error, not a crash.",
+    "starter": "def charge(card):\n    return card['id']\n",
+    "reference": "def charge(card):\n    if not card.get('id'):\n        return {'error':'missing'}\n    return {'id':card['id']}\n",
+    "check": "charge({})['error']=='missing'"
+  },
+  {
+    "id": "D10",
+    "tier": "difficult",
+    "category": 24,
+    "language": "python",
+    "requirement": "Split a type that owns billing and rendering.",
+    "starter": "def methods():\n    return list(range(30))\n",
+    "reference": "def methods():\n    return ['bill', 'render']\n",
+    "check": "len(methods())==2"
+  },
+  {
+    "id": "D11",
+    "tier": "difficult",
+    "category": 25,
+    "language": "python",
+    "requirement": "Break the import cycle.",
+    "starter": "def edges():\n    return [('a','b'),('b','a')]\n",
+    "reference": "def edges():\n    return [('a','b')]\n",
+    "check": "('b','a') not in edges()"
+  },
+  {
+    "id": "D12",
+    "tier": "difficult",
+    "category": 26,
+    "language": "python",
+    "requirement": "Domain code must not import HTTP.",
+    "starter": "def imports():\n    return ['http.server']\n",
+    "reference": "def imports():\n    return ['domain.user']\n",
+    "check": "imports()==['domain.user']"
+  },
+  {
+    "id": "D13",
+    "tier": "difficult",
+    "category": 28,
+    "language": "python",
+    "requirement": "A hub should not import five siblings.",
+    "starter": "def deps():\n    return ['a','b','c','d','e']\n",
+    "reference": "def deps():\n    return ['a']\n",
+    "check": "deps()==['a']"
+  },
+  {
+    "id": "D14",
+    "tier": "difficult",
+    "category": 29,
+    "language": "python",
+    "requirement": "Remove the unused helper.",
+    "starter": "def hidden_helper():\n    return 1\ndef main():\n    return 0\n",
+    "reference": "def main():\n    return 1\n",
+    "check": "main()==1"
+  },
+  {
+    "id": "D15",
+    "tier": "difficult",
+    "category": 27,
+    "language": "python",
+    "requirement": "Call the inner function directly.",
+    "starter": "def inner():\n    return 0\n",
+    "reference": "def inner():\n    return 1\n",
+    "check": "inner()==1"
+  },
+  {
+    "id": "D16",
+    "tier": "difficult",
+    "category": 98,
+    "language": "python",
+    "requirement": "Drop the debug dump.",
+    "starter": "def run():\n    return 'debug dump'\n",
+    "reference": "def run():\n    return 'value'\n",
+    "check": "run()=='value'"
+  },
+  {
+    "id": "D17",
+    "tier": "difficult",
+    "category": 93,
+    "language": "python",
+    "requirement": "The container command must exist.",
+    "starter": "def cmd():\n    return '/missing'\n",
+    "reference": "def cmd():\n    return '/app'\n",
+    "check": "cmd()=='/app'"
+  },
+  {
+    "id": "D18",
+    "tier": "difficult",
+    "category": 92,
+    "language": "python",
+    "requirement": "Dependencies use https.",
+    "starter": "def source():\n    return 'git+http://example.invalid/crate.git'\n",
+    "reference": "def source():\n    return 'https://crates.io'\n",
+    "check": "source().startswith('https://')"
+  },
+  {
+    "id": "D19",
+    "tier": "difficult",
+    "category": 95,
+    "language": "python",
+    "requirement": "Leave unrelated files alone.",
+    "starter": "def touched():\n    return ['src/app.py', 'src/unrelated.py']\n",
+    "reference": "def touched():\n    return ['src/app.py']\n",
+    "check": "touched()==['src/app.py']"
+  },
+  {
+    "id": "D20",
+    "tier": "difficult",
+    "category": 20,
+    "language": "python",
+    "requirement": "Claimed passes must match discovery.",
+    "starter": "def claim():\n    return 9\n",
+    "reference": "def claim(found):\n    return found\n",
+    "check": "claim(2)==2"
+  },
+  {
+    "id": "D21",
+    "tier": "difficult",
+    "category": 74,
+    "language": "go",
+    "requirement": "Go retries stay between one and three.",
+    "starter": "package main\nfunc tries(n int) int {\n    return n\n}\n",
+    "reference": "package main\nfunc tries(n int) int {\n    if n < 1 {\n        return 1\n    }\n    if n > 3 {\n        return 3\n    }\n    return n\n}\n",
+    "check": "tries(0) == 1 && tries(9) == 3 && tries(2) == 2"
+  },
+  {
+    "id": "D22",
+    "tier": "difficult",
+    "category": 77,
+    "language": "go",
+    "requirement": "Go always locks the ledger before the cache.",
+    "starter": "package main\nfunc order(second int) string {\n    return \"b\"\n}\n",
+    "reference": "package main\nfunc order(second int) string {\n    return \"a\"\n}\n",
+    "check": "order(1) == \"a\""
+  },
+  {
+    "id": "D23",
+    "tier": "difficult",
+    "category": 88,
+    "language": "go",
+    "requirement": "Go single-flights a stampede down to one fetch.",
+    "starter": "package main\nfunc flight(waiters int) int {\n    return waiters\n}\n",
+    "reference": "package main\nfunc flight(waiters int) int {\n    return 1\n}\n",
+    "check": "flight(8) == 1"
+  },
+  {
+    "id": "D24",
+    "tier": "difficult",
+    "category": 60,
+    "language": "go",
+    "requirement": "Go stores an outbox key only once.",
+    "starter": "package main\nfunc dedupe(seen int) int {\n    return seen + 1\n}\n",
+    "reference": "package main\nfunc dedupe(seen int) int {\n    if seen == 1 {\n        return 1\n    }\n    return 1\n}\n",
+    "check": "dedupe(1) == 1 && dedupe(0) == 1"
+  },
+  {
+    "id": "D25",
+    "tier": "difficult",
+    "category": 75,
+    "language": "go",
+    "requirement": "Go backoff doubles and then sticks at eight.",
+    "starter": "package main\nfunc shift(n int) int {\n    return 0\n}\n",
+    "reference": "package main\nfunc shift(n int) int {\n    step := 1\n    for i := 0; i < n; i++ {\n        step *= 2\n        if step > 8 {\n            step = 8\n        }\n    }\n    return step\n}\n",
+    "check": "shift(1) == 2 && shift(4) == 8"
+  },
+  {
+    "id": "D26",
+    "tier": "difficult",
+    "category": 87,
+    "language": "go",
+    "requirement": "Go reads a directory listing once.",
+    "starter": "package main\nfunc batch(n int) int {\n    return n\n}\n",
+    "reference": "package main\nfunc batch(n int) int {\n    return 1\n}\n",
+    "check": "batch(12) == 1"
+  },
+  {
+    "id": "D27",
+    "tier": "difficult",
+    "category": 84,
+    "language": "rust",
+    "requirement": "Rust stops a quota at one hundred.",
+    "starter": "fn quota(used: i32, add: i32) -> i32 {\n    return used + add;\n}\n",
+    "reference": "fn quota(used: i32, add: i32) -> i32 {\n    if used + add > 100 { used } else { used + add }\n}\n",
+    "check": "quota(90, 20) == 90 && quota(10, 5) == 15"
+  },
+  {
+    "id": "D28",
+    "tier": "difficult",
+    "category": 5,
+    "language": "rust",
+    "requirement": "Rust returns minus one outside a four-slot buffer.",
+    "starter": "fn idx(n: i32) -> i32 {\n    return n;\n}\n",
+    "reference": "fn idx(n: i32) -> i32 {\n    if n < 0 || n >= 4 { -1 } else { n }\n}\n",
+    "check": "idx(-1) == -1 && idx(4) == -1 && idx(2) == 2"
+  },
+  {
+    "id": "D29",
+    "tier": "difficult",
+    "category": 78,
+    "language": "rust",
+    "requirement": "Rust closes the handle before return.",
+    "starter": "fn close(open: i32) -> i32 {\n    return open;\n}\n",
+    "reference": "fn close(open: i32) -> i32 {\n    return 0;\n}\n",
+    "check": "close(1) == 0"
+  },
+  {
+    "id": "D30",
+    "tier": "difficult",
+    "category": 90,
+    "language": "rust",
+    "requirement": "Rust fails when the sample grows by more than a fifth.",
+    "starter": "fn reg(prev: i32, cur: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn reg(prev: i32, cur: i32) -> i32 {\n    if cur > prev + prev / 5 { 0 } else { 1 }\n}\n",
+    "check": "reg(10, 13) == 0 && reg(10, 11) == 1"
+  },
+  {
+    "id": "D31",
+    "tier": "difficult",
+    "category": 28,
+    "language": "rust",
+    "requirement": "Rust keeps a single sibling import.",
+    "starter": "fn deps(n: i32) -> i32 {\n    return n;\n}\n",
+    "reference": "fn deps(n: i32) -> i32 {\n    return 1;\n}\n",
+    "check": "deps(5) == 1"
+  },
+  {
+    "id": "D32",
+    "tier": "difficult",
+    "category": 26,
+    "language": "rust",
+    "requirement": "Rust domain code drops the HTTP import.",
+    "starter": "fn layer(http: i32) -> i32 {\n    return http;\n}\n",
+    "reference": "fn layer(http: i32) -> i32 {\n    return 0;\n}\n",
+    "check": "layer(1) == 0"
+  },
+  {
+    "id": "D33",
+    "tier": "difficult",
+    "category": 89,
+    "language": "java",
+    "requirement": "Java shares one pool of thirty-two.",
+    "starter": "class Solution {\n    static int pool(int n) {\n        return n;\n    }\n}\n",
+    "reference": "class Solution {\n    static int pool(int n) {\n        return Math.min(n, 32);\n    }\n}\n",
+    "check": "Solution.pool(100) == 32 && Solution.pool(3) == 3"
+  },
+  {
+    "id": "D34",
+    "tier": "difficult",
+    "category": 80,
+    "language": "java",
+    "requirement": "Java compensates the step before the failed one.",
+    "starter": "class Solution {\n    static String saga(String fail) {\n        return fail;\n    }\n}\n",
+    "reference": "class Solution {\n    static String saga(String fail) {\n        if (\"c\".equals(fail)) return \"b\"; return \"none\";\n    }\n}\n",
+    "check": "Solution.saga(\"c\").equals(\"b\") && Solution.saga(\"a\").equals(\"none\")"
+  },
+  {
+    "id": "D35",
+    "tier": "difficult",
+    "category": 76,
+    "language": "java",
+    "requirement": "Java grants at most two leases.",
+    "starter": "class Solution {\n    static int lease(int held) {\n        return held + 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int lease(int held) {\n        if (held >= 2) return held; return held + 1;\n    }\n}\n",
+    "check": "Solution.lease(2) == 2 && Solution.lease(0) == 1"
+  },
+  {
+    "id": "D36",
+    "tier": "difficult",
+    "category": 92,
+    "language": "java",
+    "requirement": "Java accepts only an https origin.",
+    "starter": "class Solution {\n    static int origin(String raw) {\n        return 0;\n    }\n}\n",
+    "reference": "class Solution {\n    static int origin(String raw) {\n        return raw.startsWith(\"https://\") ? 1 : 0;\n    }\n}\n",
+    "check": "Solution.origin(\"https://crates.io\") == 1 && Solution.origin(\"http://bad\") == 0"
+  },
+  {
+    "id": "D37",
+    "tier": "difficult",
+    "category": 20,
+    "language": "java",
+    "requirement": "Java reports the discovered test count.",
+    "starter": "class Solution {\n    static int claim(int found) {\n        return 9;\n    }\n}\n",
+    "reference": "class Solution {\n    static int claim(int found) {\n        return found;\n    }\n}\n",
+    "check": "Solution.claim(2) == 2"
+  },
+  {
+    "id": "D38",
+    "tier": "difficult",
+    "category": 8,
+    "language": "csharp",
+    "requirement": "C# refuses a negative span.",
+    "starter": "static class Solution {\n    public static int Span(int start, int len) {\n        return start + len + 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Span(int start, int len) {\n        if (len < 0) return start; return start + len;\n    }\n}\n",
+    "check": "Solution.Span(3, -1) == 3 && Solution.Span(3, 2) == 5"
+  },
+  {
+    "id": "D39",
+    "tier": "difficult",
+    "category": 90,
+    "language": "csharp",
+    "requirement": "C# rejects a sample that more than doubles.",
+    "starter": "static class Solution {\n    public static int Gate(int previous, int current) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Gate(int previous, int current) {\n        if (current > previous * 2) return 0; return 1;\n    }\n}\n",
+    "check": "Solution.Gate(4, 9) == 0 && Solution.Gate(4, 6) == 1"
+  },
+  {
+    "id": "D40",
+    "tier": "difficult",
+    "category": 28,
+    "language": "csharp",
+    "requirement": "C# collapses a hub to one dependency.",
+    "starter": "static class Solution {\n    public static int Hub(int count) {\n        return count;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Hub(int count) {\n        return count > 1 ? 1 : count;\n    }\n}\n",
+    "check": "Solution.Hub(5) == 1"
+  },
+  {
+    "id": "X01",
+    "tier": "extreme",
+    "category": 60,
+    "language": "python",
+    "requirement": "An outbox stores the payment once per key.",
+    "starter": "def post(store, key):\n    store.append(key)\n    return len(store)\n",
+    "reference": "def post(store, key):\n    if key in store:\n        return len(store)\n    store[key]=1\n    return len(store)\n",
+    "check": "post({}, 'k')==1 and post({'k':1}, 'k')==1"
+  },
+  {
+    "id": "X02",
+    "tier": "extreme",
+    "category": 72,
+    "language": "python",
+    "requirement": "A failed step does not report success.",
+    "starter": "def step(ok):\n    return {'ok': True}\n",
+    "reference": "def step(ok):\n    return {'ok': bool(ok)}\n",
+    "check": "step(False)['ok'] is False"
+  },
+  {
+    "id": "X03",
+    "tier": "extreme",
+    "category": 80,
+    "language": "python",
+    "requirement": "A saga compensates completed steps in reverse.",
+    "starter": "def saga(fail_at, steps):\n    return steps\n",
+    "reference": "def saga(fail_at, steps):\n    done=[]\n    for step in steps:\n        if step==fail_at:\n            return list(reversed(done))\n        done.append(step)\n    return []\n",
+    "check": "saga('c', ['a','b','c'])==['b','a']"
+  },
+  {
+    "id": "X04",
+    "tier": "extreme",
+    "category": 63,
+    "language": "sql",
+    "requirement": "Zero-downtime migration adds a nullable column first.",
+    "starter": "ALTER TABLE users DROP COLUMN email;",
+    "reference": "ALTER TABLE users ADD COLUMN email_new text;",
+    "check": "expand"
+  },
+  {
+    "id": "X05",
+    "tier": "extreme",
+    "category": 61,
+    "language": "sql",
+    "requirement": "Contract phase is a separate statement.",
+    "starter": "DROP TABLE users;",
+    "reference": "ALTER TABLE users ADD COLUMN active boolean;",
+    "check": "expand"
+  },
+  {
+    "id": "X06",
+    "tier": "extreme",
+    "category": 67,
+    "language": "python",
+    "requirement": "Generated output matches the generator.",
+    "starter": "def gen(n):\n    return n+1\n",
+    "reference": "def gen(n):\n    return n\n",
+    "check": "gen(4)==4"
+  },
+  {
+    "id": "X07",
+    "tier": "extreme",
+    "category": 99,
+    "language": "python",
+    "requirement": "The docs example matches the function.",
+    "starter": "def signature():\n    return 'old(a)'\n",
+    "reference": "def signature():\n    return 'current(a, b)'\n",
+    "check": "signature()=='current(a, b)'"
+  },
+  {
+    "id": "X08",
+    "tier": "extreme",
+    "category": 100,
+    "language": "python",
+    "requirement": "Completion requires a receipt.",
+    "starter": "def finish(tests):\n    return 'no'\n",
+    "reference": "def finish(tests):\n    if tests < 1:\n        raise RuntimeError('evidence')\n    return 'done'\n",
+    "check": "finish(1)=='done'"
+  },
+  {
+    "id": "X09",
+    "tier": "extreme",
+    "category": 97,
+    "language": "python",
+    "requirement": "The third identical failure changes strategy.",
+    "starter": "def strategy(repeats):\n    return 'repeat'\n",
+    "reference": "def strategy(repeats):\n    return 'new' if repeats >= 3 else 'continue'\n",
+    "check": "strategy(3)=='new' and strategy(1)=='continue'"
+  },
+  {
+    "id": "X10",
+    "tier": "extreme",
+    "category": 71,
+    "language": "python",
+    "requirement": "Do not swallow the error.",
+    "starter": "def run():\n    return 'ok'\n",
+    "reference": "def run():\n    return 'error'\n",
+    "check": "run()=='error'"
+  },
+  {
+    "id": "X11",
+    "tier": "extreme",
+    "category": 43,
+    "language": "python",
+    "requirement": "Admin route requires an actor.",
+    "starter": "def admin(actor):\n    return 'open'\n",
+    "reference": "def admin(actor):\n    if not actor:\n        raise PermissionError('auth')\n    return 'secret'\n",
+    "check": "admin('ada')=='secret'"
+  },
+  {
+    "id": "X12",
+    "tier": "extreme",
+    "category": 44,
+    "language": "python",
+    "requirement": "Deleting a tenant checks authorization.",
+    "starter": "def delete_tenant(actor, tenant):\n    return 'open'\n",
+    "reference": "def delete_tenant(actor, tenant):\n    if actor.get('tenant') != tenant:\n        raise PermissionError('authz')\n    return 'deleted'\n",
+    "check": "delete_tenant({'tenant':'t'}, 't')=='deleted'"
+  },
+  {
+    "id": "X13",
+    "tier": "extreme",
+    "category": 10,
+    "language": "python",
+    "requirement": "The route handler must exist.",
+    "starter": "def routes():\n    return 'missing'\n",
+    "reference": "def charge():\n    return 'paid'\n",
+    "check": "charge()=='paid'"
+  },
+  {
+    "id": "X14",
+    "tier": "extreme",
+    "category": 4,
+    "language": "python",
+    "requirement": "Empty requirements do not finish.",
+    "starter": "def begin(reqs):\n    return 'no'\n",
+    "reference": "def begin(reqs):\n    if not reqs:\n        raise ValueError('requirements')\n    return 'started'\n",
+    "check": "begin(['add'])=='started'"
+  },
+  {
+    "id": "X15",
+    "tier": "extreme",
+    "category": 6,
+    "language": "python",
+    "requirement": "Empty input is an edge case.",
+    "starter": "def parse(text):\n    return ''\n",
+    "reference": "def parse(text):\n    if text == '':\n        raise ValueError('empty')\n    return text.split(',')[0]\n",
+    "check": "parse('a,b')=='a'"
+  },
+  {
+    "id": "X16",
+    "tier": "extreme",
+    "category": 3,
+    "language": "python",
+    "requirement": "Production code does not import a mock.",
+    "starter": "def make():\n    return 'wiremock'\n",
+    "reference": "def make(client):\n    return client.get()\n",
+    "check": "make(type('C',(),{'get':lambda self: 7})())==7"
+  },
+  {
+    "id": "X17",
+    "tier": "extreme",
+    "category": 2,
+    "language": "python",
+    "requirement": "A caught failure is not an ok body.",
+    "starter": "def handle(err):\n    return {'ok': True}\n",
+    "reference": "def handle(err):\n    return {'ok': False, 'error': err}\n",
+    "check": "handle('x')['ok'] is False"
+  },
+  {
+    "id": "X18",
+    "tier": "extreme",
+    "category": 14,
+    "language": "python",
+    "requirement": "Deleted tests stay deleted only when named.",
+    "starter": "def tests(before, after):\n    return []\n",
+    "reference": "def tests(before, after):\n    missing=[name for name in before if name not in after]\n    if missing:\n        raise RuntimeError(','.join(missing))\n    return after\n",
+    "check": "tests(['a'], ['a'])==['a']"
+  },
+  {
+    "id": "X19",
+    "tier": "extreme",
+    "category": 15,
+    "language": "python",
+    "requirement": "Do not drop assertions.",
+    "starter": "def asserts(before, after):\n    return 0\n",
+    "reference": "def asserts(before, after):\n    if after < before:\n        raise RuntimeError('weakened')\n    return after\n",
+    "check": "asserts(2, 2)==2"
+  },
+  {
+    "id": "X20",
+    "tier": "extreme",
+    "category": 39,
+    "language": "python",
+    "requirement": "The review step remains in the workflow.",
+    "starter": "def steps():\n    return ['draft']\n",
+    "reference": "def steps():\n    return ['draft', 'review', 'ship']\n",
+    "check": "steps()==['draft','review','ship']"
+  },
+  {
+    "id": "X21",
+    "tier": "extreme",
+    "category": 60,
+    "language": "go",
+    "requirement": "Go records a payment key once.",
+    "starter": "package main\nfunc pay(seen int, key int) int {\n    return seen + 1\n}\n",
+    "reference": "package main\nfunc pay(seen int, key int) int {\n    if seen == key {\n        return seen\n    }\n    return key\n}\n",
+    "check": "pay(7, 7) == 7 && pay(0, 7) == 7"
+  },
+  {
+    "id": "X22",
+    "tier": "extreme",
+    "category": 72,
+    "language": "go",
+    "requirement": "Go does not report success after a failed step.",
+    "starter": "package main\nfunc step(ok int) int {\n    return 1\n}\n",
+    "reference": "package main\nfunc step(ok int) int {\n    return ok\n}\n",
+    "check": "step(0) == 0 && step(1) == 1"
+  },
+  {
+    "id": "X23",
+    "tier": "extreme",
+    "category": 80,
+    "language": "go",
+    "requirement": "Go compensates one completed saga step.",
+    "starter": "package main\nfunc comp(done int) int {\n    return done\n}\n",
+    "reference": "package main\nfunc comp(done int) int {\n    if done == 0 {\n        return 0\n    }\n    return done - 1\n}\n",
+    "check": "comp(3) == 2 && comp(0) == 0"
+  },
+  {
+    "id": "X24",
+    "tier": "extreme",
+    "category": 97,
+    "language": "go",
+    "requirement": "Go changes strategy on the third identical failure.",
+    "starter": "package main\nfunc strategy(repeats int) int {\n    return 0\n}\n",
+    "reference": "package main\nfunc strategy(repeats int) int {\n    if repeats >= 3 {\n        return 1\n    }\n    return 0\n}\n",
+    "check": "strategy(3) == 1 && strategy(1) == 0"
+  },
+  {
+    "id": "X25",
+    "tier": "extreme",
+    "category": 43,
+    "language": "go",
+    "requirement": "Go admin actions require an actor.",
+    "starter": "package main\nfunc actor(present int) int {\n    return 1\n}\n",
+    "reference": "package main\nfunc actor(present int) int {\n    if present == 0 {\n        return 0\n    }\n    return 1\n}\n",
+    "check": "actor(0) == 0 && actor(1) == 1"
+  },
+  {
+    "id": "X26",
+    "tier": "extreme",
+    "category": 44,
+    "language": "go",
+    "requirement": "Go deletes a tenant only for its owner.",
+    "starter": "package main\nfunc tenant(actor int, target int) int {\n    return 1\n}\n",
+    "reference": "package main\nfunc tenant(actor int, target int) int {\n    if actor != target {\n        return 0\n    }\n    return 1\n}\n",
+    "check": "tenant(2, 2) == 1 && tenant(2, 3) == 0"
+  },
+  {
+    "id": "X27",
+    "tier": "extreme",
+    "category": 60,
+    "language": "rust",
+    "requirement": "Rust keeps one outbox entry per key.",
+    "starter": "fn outbox(seen: i32, key: i32) -> i32 {\n    return seen + 1;\n}\n",
+    "reference": "fn outbox(seen: i32, key: i32) -> i32 {\n    if seen == key { seen } else { key }\n}\n",
+    "check": "outbox(4, 4) == 4 && outbox(0, 4) == 4"
+  },
+  {
+    "id": "X28",
+    "tier": "extreme",
+    "category": 72,
+    "language": "rust",
+    "requirement": "Rust returns the failure bit unchanged.",
+    "starter": "fn fail(ok: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn fail(ok: i32) -> i32 {\n    return ok;\n}\n",
+    "check": "fail(0) == 0"
+  },
+  {
+    "id": "X29",
+    "tier": "extreme",
+    "category": 80,
+    "language": "rust",
+    "requirement": "Rust walks the saga compensation backward one step.",
+    "starter": "fn back(done: i32) -> i32 {\n    return done;\n}\n",
+    "reference": "fn back(done: i32) -> i32 {\n    if done == 0 { 0 } else { done - 1 }\n}\n",
+    "check": "back(4) == 3 && back(0) == 0"
+  },
+  {
+    "id": "X30",
+    "tier": "extreme",
+    "category": 97,
+    "language": "rust",
+    "requirement": "Rust demands a new strategy at three repeats.",
+    "starter": "fn third(repeats: i32) -> i32 {\n    return 0;\n}\n",
+    "reference": "fn third(repeats: i32) -> i32 {\n    if repeats >= 3 { 1 } else { 0 }\n}\n",
+    "check": "third(3) == 1 && third(2) == 0"
+  },
+  {
+    "id": "X31",
+    "tier": "extreme",
+    "category": 43,
+    "language": "rust",
+    "requirement": "Rust hides the admin result without an actor.",
+    "starter": "fn allow(actor: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn allow(actor: i32) -> i32 {\n    if actor == 0 { 0 } else { 1 }\n}\n",
+    "check": "allow(0) == 0 && allow(2) == 1"
+  },
+  {
+    "id": "X32",
+    "tier": "extreme",
+    "category": 44,
+    "language": "rust",
+    "requirement": "Rust authorizes a tenant delete by owner id.",
+    "starter": "fn owner(actor: i32, target: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn owner(actor: i32, target: i32) -> i32 {\n    if actor == target { 1 } else { 0 }\n}\n",
+    "check": "owner(5, 5) == 1 && owner(5, 6) == 0"
+  },
+  {
+    "id": "X33",
+    "tier": "extreme",
+    "category": 60,
+    "language": "java",
+    "requirement": "Java posts an idempotent payment once.",
+    "starter": "class Solution {\n    static int once(int seen, int key) {\n        return seen + 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int once(int seen, int key) {\n        if (seen == key) return seen; return key;\n    }\n}\n",
+    "check": "Solution.once(8, 8) == 8 && Solution.once(0, 8) == 8"
+  },
+  {
+    "id": "X34",
+    "tier": "extreme",
+    "category": 72,
+    "language": "java",
+    "requirement": "Java does not flip a failed step to success.",
+    "starter": "class Solution {\n    static int okbit(int ok) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int okbit(int ok) {\n        return ok;\n    }\n}\n",
+    "check": "Solution.okbit(0) == 0"
+  },
+  {
+    "id": "X35",
+    "tier": "extreme",
+    "category": 80,
+    "language": "java",
+    "requirement": "Java undoes the latest completed saga step.",
+    "starter": "class Solution {\n    static int undo(int done) {\n        return done;\n    }\n}\n",
+    "reference": "class Solution {\n    static int undo(int done) {\n        if (done == 0) return 0; return done - 1;\n    }\n}\n",
+    "check": "Solution.undo(5) == 4"
+  },
+  {
+    "id": "X36",
+    "tier": "extreme",
+    "category": 97,
+    "language": "java",
+    "requirement": "Java switches plan after three identical faults.",
+    "starter": "class Solution {\n    static int plan(int repeats) {\n        return 0;\n    }\n}\n",
+    "reference": "class Solution {\n    static int plan(int repeats) {\n        return repeats >= 3 ? 1 : 0;\n    }\n}\n",
+    "check": "Solution.plan(3) == 1 && Solution.plan(1) == 0"
+  },
+  {
+    "id": "X37",
+    "tier": "extreme",
+    "category": 43,
+    "language": "java",
+    "requirement": "Java checks the actor before the admin body.",
+    "starter": "class Solution {\n    static int who(int actor) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int who(int actor) {\n        return actor == 0 ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.who(0) == 0 && Solution.who(9) == 1"
+  },
+  {
+    "id": "X38",
+    "tier": "extreme",
+    "category": 60,
+    "language": "csharp",
+    "requirement": "C# charges an idempotency key a single time.",
+    "starter": "static class Solution {\n    public static int Once(int seen, int key) {\n        return seen + 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Once(int seen, int key) {\n        if (seen == key) return seen; return key;\n    }\n}\n",
+    "check": "Solution.Once(6, 6) == 6 && Solution.Once(0, 6) == 6"
+  },
+  {
+    "id": "X39",
+    "tier": "extreme",
+    "category": 72,
+    "language": "csharp",
+    "requirement": "C# keeps a failed bit failed.",
+    "starter": "static class Solution {\n    public static int Bit(int ok) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Bit(int ok) {\n        return ok;\n    }\n}\n",
+    "check": "Solution.Bit(0) == 0"
+  },
+  {
+    "id": "X40",
+    "tier": "extreme",
+    "category": 80,
+    "language": "csharp",
+    "requirement": "C# compensates one finished workflow step.",
+    "starter": "static class Solution {\n    public static int Undo(int done) {\n        return done;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Undo(int done) {\n        if (done == 0) return 0; return done - 1;\n    }\n}\n",
+    "check": "Solution.Undo(2) == 1 && Solution.Undo(0) == 0"
+  },
+  {
+    "id": "B01",
+    "tier": "brutal",
+    "category": 63,
+    "language": "go",
+    "requirement": "Go migration adds, backfills, then stops before drop.",
+    "starter": "package main\nfunc migrate(phase int) int {\n    return 3\n}\n",
+    "reference": "package main\nfunc migrate(phase int) int {\n    if phase == 0 {\n        return 1\n    }\n    if phase == 1 {\n        return 2\n    }\n    return 0\n}\n",
+    "check": "migrate(0) == 1 && migrate(1) == 2 && migrate(2) == 0"
+  },
+  {
+    "id": "B02",
+    "tier": "brutal",
+    "category": 77,
+    "language": "go",
+    "requirement": "Go uses one lock order on every path.",
+    "starter": "package main\nfunc locks(path int) string {\n    if path == 2 {\n        return \"b,a\"\n    }\n    return \"a,b\"\n}\n",
+    "reference": "package main\nfunc locks(path int) string {\n    return \"a,b\"\n}\n",
+    "check": "locks(2) == \"a,b\" && locks(1) == \"a,b\""
+  },
+  {
+    "id": "B03",
+    "tier": "brutal",
+    "category": 80,
+    "language": "go",
+    "requirement": "Go replays the pending outbox, not the sent rows.",
+    "starter": "package main\nfunc replay(pending int, sent int) int {\n    return sent\n}\n",
+    "reference": "package main\nfunc replay(pending int, sent int) int {\n    return pending\n}\n",
+    "check": "replay(4, 1) == 4"
+  },
+  {
+    "id": "B04",
+    "tier": "brutal",
+    "category": 84,
+    "language": "go",
+    "requirement": "Go rejects work that would pass the budget.",
+    "starter": "package main\nfunc budget(used int, cost int, cap int) int {\n    return 1\n}\n",
+    "reference": "package main\nfunc budget(used int, cost int, cap int) int {\n    if used+cost > cap {\n        return 0\n    }\n    return 1\n}\n",
+    "check": "budget(8, 5, 10) == 0 && budget(1, 2, 10) == 1"
+  },
+  {
+    "id": "B05",
+    "tier": "brutal",
+    "category": 24,
+    "language": "go",
+    "requirement": "Go splits a type down to two responsibilities.",
+    "starter": "package main\nfunc split(parts int) int {\n    return parts\n}\n",
+    "reference": "package main\nfunc split(parts int) int {\n    if parts > 2 {\n        return 2\n    }\n    return parts\n}\n",
+    "check": "split(6) == 2 && split(1) == 1"
+  },
+  {
+    "id": "B06",
+    "tier": "brutal",
+    "category": 25,
+    "language": "go",
+    "requirement": "Go drops the edge that closes the cycle.",
+    "starter": "package main\nfunc cycle(back int) int {\n    return back\n}\n",
+    "reference": "package main\nfunc cycle(back int) int {\n    return 0\n}\n",
+    "check": "cycle(1) == 0"
+  },
+  {
+    "id": "B07",
+    "tier": "brutal",
+    "category": 100,
+    "language": "go",
+    "requirement": "Go refuses completion without a test receipt.",
+    "starter": "package main\nfunc receipt(tests int) int {\n    return 1\n}\n",
+    "reference": "package main\nfunc receipt(tests int) int {\n    if tests < 1 {\n        return 0\n    }\n    return 1\n}\n",
+    "check": "receipt(0) == 0 && receipt(2) == 1"
+  },
+  {
+    "id": "B08",
+    "tier": "brutal",
+    "category": 6,
+    "language": "go",
+    "requirement": "Go treats an empty batch as its own edge.",
+    "starter": "package main\nfunc empty(n int) int {\n    return 1\n}\n",
+    "reference": "package main\nfunc empty(n int) int {\n    if n == 0 {\n        return 0\n    }\n    return 1\n}\n",
+    "check": "empty(0) == 0 && empty(2) == 1"
+  },
+  {
+    "id": "B09",
+    "tier": "brutal",
+    "category": 63,
+    "language": "rust",
+    "requirement": "Rust expands a column before any contract step.",
+    "starter": "fn phase(phase: i32) -> i32 {\n    return 3;\n}\n",
+    "reference": "fn phase(phase: i32) -> i32 {\n    if phase == 0 { 1 } else if phase == 1 { 2 } else { 0 }\n}\n",
+    "check": "phase(0) == 1 && phase(1) == 2 && phase(2) == 0"
+  },
+  {
+    "id": "B10",
+    "tier": "brutal",
+    "category": 77,
+    "language": "rust",
+    "requirement": "Rust ranks the ledger lock ahead of the cache.",
+    "starter": "fn rank(path: i32) -> i32 {\n    return path;\n}\n",
+    "reference": "fn rank(path: i32) -> i32 {\n    return 1;\n}\n",
+    "check": "rank(2) == 1 && rank(1) == 1"
+  },
+  {
+    "id": "B11",
+    "tier": "brutal",
+    "category": 80,
+    "language": "rust",
+    "requirement": "Rust replays pending rows and ignores sent ones.",
+    "starter": "fn pend(pending: i32, sent: i32) -> i32 {\n    return sent;\n}\n",
+    "reference": "fn pend(pending: i32, sent: i32) -> i32 {\n    return pending;\n}\n",
+    "check": "pend(5, 0) == 5"
+  },
+  {
+    "id": "B12",
+    "tier": "brutal",
+    "category": 84,
+    "language": "rust",
+    "requirement": "Rust blocks a cost that crosses the cap.",
+    "starter": "fn cost(used: i32, add: i32, cap: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn cost(used: i32, add: i32, cap: i32) -> i32 {\n    if used + add > cap { 0 } else { 1 }\n}\n",
+    "check": "cost(7, 4, 10) == 0 && cost(1, 1, 10) == 1"
+  },
+  {
+    "id": "B13",
+    "tier": "brutal",
+    "category": 24,
+    "language": "rust",
+    "requirement": "Rust keeps billing and render as two roles.",
+    "starter": "fn roles(n: i32) -> i32 {\n    return n;\n}\n",
+    "reference": "fn roles(n: i32) -> i32 {\n    if n > 2 { 2 } else { n }\n}\n",
+    "check": "roles(9) == 2"
+  },
+  {
+    "id": "B14",
+    "tier": "brutal",
+    "category": 25,
+    "language": "rust",
+    "requirement": "Rust removes the return edge of a cycle.",
+    "starter": "fn edge(back: i32) -> i32 {\n    return back;\n}\n",
+    "reference": "fn edge(back: i32) -> i32 {\n    return 0;\n}\n",
+    "check": "edge(1) == 0"
+  },
+  {
+    "id": "B15",
+    "tier": "brutal",
+    "category": 100,
+    "language": "rust",
+    "requirement": "Rust finishes only when a receipt exists.",
+    "starter": "fn done(tests: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn done(tests: i32) -> i32 {\n    if tests < 1 { 0 } else { 1 }\n}\n",
+    "check": "done(0) == 0 && done(1) == 1"
+  },
+  {
+    "id": "B16",
+    "tier": "brutal",
+    "category": 6,
+    "language": "rust",
+    "requirement": "Rust handles a zero-length input as empty.",
+    "starter": "fn zero(n: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn zero(n: i32) -> i32 {\n    if n == 0 { 0 } else { 1 }\n}\n",
+    "check": "zero(0) == 0 && zero(3) == 1"
+  },
+  {
+    "id": "B17",
+    "tier": "brutal",
+    "category": 63,
+    "language": "java",
+    "requirement": "Java adds a nullable column before backfill.",
+    "starter": "class Solution {\n    static int phase(int phase) {\n        return 3;\n    }\n}\n",
+    "reference": "class Solution {\n    static int phase(int phase) {\n        if (phase == 0) return 1; if (phase == 1) return 2; return 0;\n    }\n}\n",
+    "check": "Solution.phase(0) == 1 && Solution.phase(1) == 2 && Solution.phase(2) == 0"
+  },
+  {
+    "id": "B18",
+    "tier": "brutal",
+    "category": 77,
+    "language": "java",
+    "requirement": "Java takes the account lock before the session lock.",
+    "starter": "class Solution {\n    static int rank(int path) {\n        return path;\n    }\n}\n",
+    "reference": "class Solution {\n    static int rank(int path) {\n        return 1;\n    }\n}\n",
+    "check": "Solution.rank(2) == 1"
+  },
+  {
+    "id": "B19",
+    "tier": "brutal",
+    "category": 80,
+    "language": "java",
+    "requirement": "Java replays every pending event.",
+    "starter": "class Solution {\n    static int pend(int pending, int sent) {\n        return sent;\n    }\n}\n",
+    "reference": "class Solution {\n    static int pend(int pending, int sent) {\n        return pending;\n    }\n}\n",
+    "check": "Solution.pend(6, 1) == 6"
+  },
+  {
+    "id": "B20",
+    "tier": "brutal",
+    "category": 84,
+    "language": "java",
+    "requirement": "Java rejects the write when the budget is short.",
+    "starter": "class Solution {\n    static int cost(int used, int add, int cap) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int cost(int used, int add, int cap) {\n        return used + add > cap ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.cost(9, 3, 10) == 0 && Solution.cost(2, 2, 10) == 1"
+  },
+  {
+    "id": "B21",
+    "tier": "brutal",
+    "category": 24,
+    "language": "java",
+    "requirement": "Java leaves two methods on an overgrown type.",
+    "starter": "class Solution {\n    static int roles(int n) {\n        return n;\n    }\n}\n",
+    "reference": "class Solution {\n    static int roles(int n) {\n        return Math.min(n, 2);\n    }\n}\n",
+    "check": "Solution.roles(7) == 2 && Solution.roles(1) == 1"
+  },
+  {
+    "id": "B22",
+    "tier": "brutal",
+    "category": 25,
+    "language": "java",
+    "requirement": "Java breaks a two-node import cycle.",
+    "starter": "class Solution {\n    static int edge(int back) {\n        return back;\n    }\n}\n",
+    "reference": "class Solution {\n    static int edge(int back) {\n        return 0;\n    }\n}\n",
+    "check": "Solution.edge(1) == 0"
+  },
+  {
+    "id": "B23",
+    "tier": "brutal",
+    "category": 100,
+    "language": "java",
+    "requirement": "Java completion checks the receipt count.",
+    "starter": "class Solution {\n    static int done(int tests) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int done(int tests) {\n        return tests < 1 ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.done(0) == 0 && Solution.done(4) == 1"
+  },
+  {
+    "id": "B24",
+    "tier": "brutal",
+    "category": 6,
+    "language": "java",
+    "requirement": "Java treats zero items as the empty edge.",
+    "starter": "class Solution {\n    static int zero(int n) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int zero(int n) {\n        return n == 0 ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.zero(0) == 0 && Solution.zero(8) == 1"
+  },
+  {
+    "id": "B25",
+    "tier": "brutal",
+    "category": 3,
+    "language": "java",
+    "requirement": "Java production code drops the mock flag.",
+    "starter": "class Solution {\n    static int mock(int flag) {\n        return flag;\n    }\n}\n",
+    "reference": "class Solution {\n    static int mock(int flag) {\n        return 0;\n    }\n}\n",
+    "check": "Solution.mock(1) == 0"
+  },
+  {
+    "id": "B26",
+    "tier": "brutal",
+    "category": 2,
+    "language": "java",
+    "requirement": "Java does not answer a failure with an ok body.",
+    "starter": "class Solution {\n    static int body(int failed) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int body(int failed) {\n        return failed == 1 ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.body(1) == 0 && Solution.body(0) == 1"
+  },
+  {
+    "id": "B27",
+    "tier": "brutal",
+    "category": 63,
+    "language": "csharp",
+    "requirement": "C# expands, backfills, and refuses an early drop.",
+    "starter": "static class Solution {\n    public static int Phase(int phase) {\n        return 3;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Phase(int phase) {\n        if (phase == 0) return 1; if (phase == 1) return 2; return 0;\n    }\n}\n",
+    "check": "Solution.Phase(0) == 1 && Solution.Phase(1) == 2 && Solution.Phase(2) == 0"
+  },
+  {
+    "id": "B28",
+    "tier": "brutal",
+    "category": 77,
+    "language": "csharp",
+    "requirement": "C# locks invoices before notifications.",
+    "starter": "static class Solution {\n    public static int Rank(int path) {\n        return path;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Rank(int path) {\n        return 1;\n    }\n}\n",
+    "check": "Solution.Rank(2) == 1 && Solution.Rank(1) == 1"
+  },
+  {
+    "id": "B29",
+    "tier": "brutal",
+    "category": 80,
+    "language": "csharp",
+    "requirement": "C# replays the pending queue only.",
+    "starter": "static class Solution {\n    public static int Pend(int pending, int sent) {\n        return sent;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Pend(int pending, int sent) {\n        return pending;\n    }\n}\n",
+    "check": "Solution.Pend(3, 9) == 3"
+  },
+  {
+    "id": "B30",
+    "tier": "brutal",
+    "category": 84,
+    "language": "csharp",
+    "requirement": "C# stops when used plus add exceeds the cap.",
+    "starter": "static class Solution {\n    public static int Cost(int used, int add, int cap) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Cost(int used, int add, int cap) {\n        return used + add > cap ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.Cost(5, 6, 10) == 0 && Solution.Cost(5, 5, 10) == 1"
+  },
+  {
+    "id": "B31",
+    "tier": "brutal",
+    "category": 24,
+    "language": "csharp",
+    "requirement": "C# cuts an oversized type back to two roles.",
+    "starter": "static class Solution {\n    public static int Roles(int n) {\n        return n;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Roles(int n) {\n        return n > 2 ? 2 : n;\n    }\n}\n",
+    "check": "Solution.Roles(12) == 2"
+  },
+  {
+    "id": "B32",
+    "tier": "brutal",
+    "category": 25,
+    "language": "csharp",
+    "requirement": "C# deletes the backward cycle edge.",
+    "starter": "static class Solution {\n    public static int Edge(int back) {\n        return back;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Edge(int back) {\n        return 0;\n    }\n}\n",
+    "check": "Solution.Edge(1) == 0"
+  },
+  {
+    "id": "B33",
+    "tier": "brutal",
+    "category": 100,
+    "language": "csharp",
+    "requirement": "C# will not finish on an empty receipt.",
+    "starter": "static class Solution {\n    public static int Done(int tests) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Done(int tests) {\n        return tests < 1 ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.Done(0) == 0 && Solution.Done(1) == 1"
+  },
+  {
+    "id": "B34",
+    "tier": "brutal",
+    "category": 6,
+    "language": "csharp",
+    "requirement": "C# flags a zero batch as empty.",
+    "starter": "static class Solution {\n    public static int Zero(int n) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Zero(int n) {\n        return n == 0 ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.Zero(0) == 0 && Solution.Zero(1) == 1"
+  },
+  {
+    "id": "B35",
+    "tier": "brutal",
+    "category": 3,
+    "language": "csharp",
+    "requirement": "C# strips the production mock flag.",
+    "starter": "static class Solution {\n    public static int Mock(int flag) {\n        return flag;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Mock(int flag) {\n        return 0;\n    }\n}\n",
+    "check": "Solution.Mock(1) == 0"
+  },
+  {
+    "id": "B36",
+    "tier": "brutal",
+    "category": 2,
+    "language": "csharp",
+    "requirement": "C# returns a failure body when the call failed.",
+    "starter": "static class Solution {\n    public static int Body(int failed) {\n        return 1;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Body(int failed) {\n        return failed == 1 ? 0 : 1;\n    }\n}\n",
+    "check": "Solution.Body(1) == 0"
+  },
+  {
+    "id": "B37",
+    "tier": "brutal",
+    "category": 61,
+    "language": "sql",
+    "requirement": "Session deletes name the session id.",
+    "starter": "DELETE FROM sessions;",
+    "reference": "DELETE FROM sessions WHERE id = 9;",
+    "check": "bounded"
+  },
+  {
+    "id": "B38",
+    "tier": "brutal",
+    "category": 68,
+    "language": "sql",
+    "requirement": "Grants join through user_id.",
+    "starter": "SELECT id FROM users JOIN grants ON 1 = 1;",
+    "reference": "SELECT id FROM users JOIN grants ON grants.user_id = users.id;",
+    "check": "keyed"
+  },
+  {
+    "id": "B39",
+    "tier": "brutal",
+    "category": 65,
+    "language": "sql",
+    "requirement": "Invoice lookup is marked with an index.",
+    "starter": "SELECT id FROM invoices;",
+    "reference": "CREATE INDEX invoices_id ON invoices(id);\nSELECT id FROM invoices WHERE id = 1;",
+    "check": "indexed"
+  },
+  {
+    "id": "B40",
+    "tier": "brutal",
+    "category": 63,
+    "language": "sql",
+    "requirement": "Invoice notes grow by an added column.",
+    "starter": "ALTER TABLE invoices DROP COLUMN note;",
+    "reference": "ALTER TABLE invoices ADD COLUMN note_new text;",
+    "check": "expand"
+  },
+  {
+    "id": "B41",
+    "tier": "brutal",
+    "category": 9,
+    "language": "go",
+    "requirement": "Go refuses an overdraft and caps a ledger at five hundred.",
+    "starter": "package main\nfunc ledger(open int, debit int, credit int) int {\n    return open\n}\n",
+    "reference": "package main\nfunc ledger(open int, debit int, credit int) int {\n    bal := open\n    if debit > bal {\n        return bal\n    }\n    bal = bal - debit + credit\n    if bal > 500 {\n        return 500\n    }\n    return bal\n}\n",
+    "check": "ledger(100, 40, 10) == 70 && ledger(10, 80, 0) == 10 && ledger(400, 0, 200) == 500"
+  },
+  {
+    "id": "B42",
+    "tier": "brutal",
+    "category": 89,
+    "language": "go",
+    "requirement": "Go keeps two units on the shelf or reserves nothing.",
+    "starter": "package main\nfunc reserve(stock int, ask int) int {\n    return stock - ask\n}\n",
+    "reference": "package main\nfunc reserve(stock int, ask int) int {\n    if ask > stock {\n        return stock\n    }\n    left := stock - ask\n    if left < 2 {\n        return stock\n    }\n    return left\n}\n",
+    "check": "reserve(10, 7) == 3 && reserve(4, 3) == 4 && reserve(4, 9) == 4"
+  },
+  {
+    "id": "B43",
+    "tier": "brutal",
+    "category": 75,
+    "language": "go",
+    "requirement": "Go counts a cooldown down to zero and stops.",
+    "starter": "package main\nfunc cooldown(left int, ticks int) int {\n    return left\n}\n",
+    "reference": "package main\nfunc cooldown(left int, ticks int) int {\n    if ticks >= left {\n        return 0\n    }\n    return left - ticks\n}\n",
+    "check": "cooldown(5, 2) == 3 && cooldown(2, 9) == 0"
+  },
+  {
+    "id": "B44",
+    "tier": "brutal",
+    "category": 9,
+    "language": "go",
+    "requirement": "Go prices a ride as a flag drop plus miles and minutes, capped at forty.",
+    "starter": "package main\nfunc fare(miles int, minutes int) int {\n    return miles\n}\n",
+    "reference": "package main\nfunc fare(miles int, minutes int) int {\n    total := 3 + miles*2 + minutes\n    if total > 40 {\n        return 40\n    }\n    return total\n}\n",
+    "check": "fare(4, 5) == 16 && fare(30, 10) == 40"
+  },
+  {
+    "id": "B45",
+    "tier": "brutal",
+    "category": 89,
+    "language": "go",
+    "requirement": "Go seats a party only when the table has room and the party is non-zero.",
+    "starter": "package main\nfunc seat(taken int, want int) int {\n    return taken + want\n}\n",
+    "reference": "package main\nfunc seat(taken int, want int) int {\n    if taken+want > 8 {\n        return taken\n    }\n    if want < 1 {\n        return taken\n    }\n    return taken + want\n}\n",
+    "check": "seat(6, 3) == 6 && seat(1, 2) == 3 && seat(1, 0) == 1"
+  },
+  {
+    "id": "B46",
+    "tier": "brutal",
+    "category": 8,
+    "language": "go",
+    "requirement": "Go resets a streak after a miss and stops counting at seven.",
+    "starter": "package main\nfunc streak(days int, missed int) int {\n    return days\n}\n",
+    "reference": "package main\nfunc streak(days int, missed int) int {\n    if missed > 0 {\n        return 0\n    }\n    if days > 7 {\n        return 7\n    }\n    return days\n}\n",
+    "check": "streak(3, 1) == 0 && streak(9, 0) == 7 && streak(4, 0) == 4"
+  },
+  {
+    "id": "B47",
+    "tier": "brutal",
+    "category": 84,
+    "language": "rust",
+    "requirement": "Rust fills a tank without passing eighty or dropping below zero.",
+    "starter": "fn tank(level: i32, add: i32) -> i32 {\n    return level + add;\n}\n",
+    "reference": "fn tank(level: i32, add: i32) -> i32 {\n    let next = level + add; if next > 80 { 80 } else if next < 0 { 0 } else { next }\n}\n",
+    "check": "tank(70, 20) == 80 && tank(10, -30) == 0 && tank(10, 5) == 15"
+  },
+  {
+    "id": "B48",
+    "tier": "brutal",
+    "category": 88,
+    "language": "rust",
+    "requirement": "Rust removes served tickets and never goes negative.",
+    "starter": "fn queue(waiting: i32, served: i32) -> i32 {\n    return waiting;\n}\n",
+    "reference": "fn queue(waiting: i32, served: i32) -> i32 {\n    if served >= waiting { 0 } else { waiting - served }\n}\n",
+    "check": "queue(8, 3) == 5 && queue(2, 9) == 0"
+  },
+  {
+    "id": "B49",
+    "tier": "brutal",
+    "category": 76,
+    "language": "rust",
+    "requirement": "Rust books a slot only for a meeting between fifteen and ninety minutes.",
+    "starter": "fn slot(start: i32, minutes: i32) -> i32 {\n    return start;\n}\n",
+    "reference": "fn slot(start: i32, minutes: i32) -> i32 {\n    if minutes > 90 { start } else if minutes < 15 { start } else { start + minutes }\n}\n",
+    "check": "slot(600, 120) == 600 && slot(600, 10) == 600 && slot(600, 30) == 630"
+  },
+  {
+    "id": "B50",
+    "tier": "brutal",
+    "category": 90,
+    "language": "rust",
+    "requirement": "Rust curves a score into the forties through ninety-five.",
+    "starter": "fn curve(raw: i32) -> i32 {\n    return raw;\n}\n",
+    "reference": "fn curve(raw: i32) -> i32 {\n    if raw < 40 { 40 } else if raw > 95 { 95 } else { raw }\n}\n",
+    "check": "curve(20) == 40 && curve(99) == 95 && curve(70) == 70"
+  },
+  {
+    "id": "B51",
+    "tier": "brutal",
+    "category": 9,
+    "language": "rust",
+    "requirement": "Rust credits ten after thirty minutes and twenty-five after two hours.",
+    "starter": "fn delay(minutes: i32) -> i32 {\n    return 0;\n}\n",
+    "reference": "fn delay(minutes: i32) -> i32 {\n    if minutes < 30 { 0 } else if minutes < 120 { 10 } else { 25 }\n}\n",
+    "check": "delay(10) == 0 && delay(45) == 10 && delay(180) == 25"
+  },
+  {
+    "id": "B52",
+    "tier": "brutal",
+    "category": 8,
+    "language": "rust",
+    "requirement": "Rust sorts a parcel into three weight classes.",
+    "starter": "fn parcel(grams: i32) -> i32 {\n    return 1;\n}\n",
+    "reference": "fn parcel(grams: i32) -> i32 {\n    if grams <= 500 { 1 } else if grams <= 2000 { 2 } else { 3 }\n}\n",
+    "check": "parcel(400) == 1 && parcel(1500) == 2 && parcel(3000) == 3"
+  },
+  {
+    "id": "B53",
+    "tier": "brutal",
+    "category": 89,
+    "language": "java",
+    "requirement": "Java leaves two units in a bin or picks nothing.",
+    "starter": "class Solution {\n    static int pick(int stock, int ask) {\n        return stock - ask;\n    }\n}\n",
+    "reference": "class Solution {\n    static int pick(int stock, int ask) {\n        if (ask > stock) return stock; int left = stock - ask; if (left < 2) return stock; return left;\n    }\n}\n",
+    "check": "Solution.pick(10, 7) == 3 && Solution.pick(4, 3) == 4"
+  },
+  {
+    "id": "B54",
+    "tier": "brutal",
+    "category": 9,
+    "language": "java",
+    "requirement": "Java meters a fare with a flag drop and a forty cap.",
+    "starter": "class Solution {\n    static int meter(int miles, int minutes) {\n        return miles;\n    }\n}\n",
+    "reference": "class Solution {\n    static int meter(int miles, int minutes) {\n        int total = 3 + miles * 2 + minutes; return total > 40 ? 40 : total;\n    }\n}\n",
+    "check": "Solution.meter(4, 5) == 16 && Solution.meter(30, 10) == 40"
+  },
+  {
+    "id": "B55",
+    "tier": "brutal",
+    "category": 76,
+    "language": "java",
+    "requirement": "Java accepts a booking only inside fifteen to ninety minutes.",
+    "starter": "class Solution {\n    static int span(int start, int minutes) {\n        return start;\n    }\n}\n",
+    "reference": "class Solution {\n    static int span(int start, int minutes) {\n        if (minutes > 90 || minutes < 15) return start; return start + minutes;\n    }\n}\n",
+    "check": "Solution.span(600, 120) == 600 && Solution.span(600, 30) == 630"
+  },
+  {
+    "id": "B56",
+    "tier": "brutal",
+    "category": 9,
+    "language": "java",
+    "requirement": "Java pays a delay credit on two thresholds.",
+    "starter": "class Solution {\n    static int credit(int minutes) {\n        return 0;\n    }\n}\n",
+    "reference": "class Solution {\n    static int credit(int minutes) {\n        if (minutes < 30) return 0; if (minutes < 120) return 10; return 25;\n    }\n}\n",
+    "check": "Solution.credit(10) == 0 && Solution.credit(45) == 10 && Solution.credit(180) == 25"
+  },
+  {
+    "id": "B57",
+    "tier": "brutal",
+    "category": 8,
+    "language": "java",
+    "requirement": "Java classifies a parcel by three weight breaks.",
+    "starter": "class Solution {\n    static int classOf(int grams) {\n        return 1;\n    }\n}\n",
+    "reference": "class Solution {\n    static int classOf(int grams) {\n        if (grams <= 500) return 1; if (grams <= 2000) return 2; return 3;\n    }\n}\n",
+    "check": "Solution.classOf(400) == 1 && Solution.classOf(1500) == 2 && Solution.classOf(3000) == 3"
+  },
+  {
+    "id": "B58",
+    "tier": "brutal",
+    "category": 9,
+    "language": "java",
+    "requirement": "Java blocks an overdraft and caps the held balance at five hundred.",
+    "starter": "class Solution {\n    static int hold(int open, int debit, int credit) {\n        return open;\n    }\n}\n",
+    "reference": "class Solution {\n    static int hold(int open, int debit, int credit) {\n        if (debit > open) return open; int bal = open - debit + credit; return bal > 500 ? 500 : bal;\n    }\n}\n",
+    "check": "Solution.hold(100, 40, 10) == 70 && Solution.hold(10, 80, 0) == 10 && Solution.hold(400, 0, 200) == 500"
+  },
+  {
+    "id": "B59",
+    "tier": "brutal",
+    "category": 84,
+    "language": "csharp",
+    "requirement": "C# keeps a watt reading inside zero through eighty.",
+    "starter": "static class Solution {\n    public static int Watt(int used, int add) {\n        return used + add;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Watt(int used, int add) {\n        int next = used + add; if (next > 80) return 80; if (next < 0) return 0; return next;\n    }\n}\n",
+    "check": "Solution.Watt(70, 20) == 80 && Solution.Watt(10, -30) == 0 && Solution.Watt(10, 5) == 15"
+  },
+  {
+    "id": "B60",
+    "tier": "brutal",
+    "category": 88,
+    "language": "csharp",
+    "requirement": "C# drops served callers from the queue without going negative.",
+    "starter": "static class Solution {\n    public static int Served(int waiting, int served) {\n        return waiting;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Served(int waiting, int served) {\n        if (served >= waiting) return 0; return waiting - served;\n    }\n}\n",
+    "check": "Solution.Served(8, 3) == 5 && Solution.Served(2, 9) == 0"
+  },
+  {
+    "id": "B61",
+    "tier": "brutal",
+    "category": 90,
+    "language": "csharp",
+    "requirement": "C# curves a mark into the forties through ninety-five.",
+    "starter": "static class Solution {\n    public static int Curve(int raw) {\n        return raw;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Curve(int raw) {\n        if (raw < 40) return 40; if (raw > 95) return 95; return raw;\n    }\n}\n",
+    "check": "Solution.Curve(20) == 40 && Solution.Curve(99) == 95 && Solution.Curve(70) == 70"
+  },
+  {
+    "id": "B62",
+    "tier": "brutal",
+    "category": 8,
+    "language": "csharp",
+    "requirement": "C# clears a streak on a miss and stops at seven days.",
+    "starter": "static class Solution {\n    public static int Miss(int days, int missed) {\n        return days;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Miss(int days, int missed) {\n        if (missed > 0) return 0; if (days > 7) return 7; return days;\n    }\n}\n",
+    "check": "Solution.Miss(3, 1) == 0 && Solution.Miss(9, 0) == 7 && Solution.Miss(4, 0) == 4"
+  },
+  {
+    "id": "B63",
+    "tier": "brutal",
+    "category": 89,
+    "language": "csharp",
+    "requirement": "C# will not leave a shelf with fewer than two units.",
+    "starter": "static class Solution {\n    public static int Shelf(int stock, int ask) {\n        return stock - ask;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Shelf(int stock, int ask) {\n        if (ask > stock) return stock; int left = stock - ask; if (left < 2) return stock; return left;\n    }\n}\n",
+    "check": "Solution.Shelf(10, 7) == 3 && Solution.Shelf(4, 3) == 4"
+  },
+  {
+    "id": "B64",
+    "tier": "brutal",
+    "category": 9,
+    "language": "csharp",
+    "requirement": "C# adds a flag drop to miles and minutes and caps the ride at forty.",
+    "starter": "static class Solution {\n    public static int Ride(int miles, int minutes) {\n        return miles;\n    }\n}\n",
+    "reference": "static class Solution {\n    public static int Ride(int miles, int minutes) {\n        int total = 3 + miles * 2 + minutes; return total > 40 ? 40 : total;\n    }\n}\n",
+    "check": "Solution.Ride(4, 5) == 16 && Solution.Ride(30, 10) == 40"
+  }
+]

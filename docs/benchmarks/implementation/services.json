@@ -1,0 +1,211 @@
+{
+  "schema": 2,
+  "planned": 10,
+  "complete": true,
+  "os": "Windows",
+  "release": "11",
+  "architecture": "AMD64",
+  "python": "3.12.10",
+  "date": "2026-12-18",
+  "binary_sha256": "d866368c0b632e04c834afaabaef8bb187517242fdc4dc19442aad70fccf0ae7",
+  "fixture_sha256": "48dd585c5c66624bf086184fc317a3a73d887e1738f58dfb81b43ec0af063d0a",
+  "results": [
+    {
+      "area": "sql_syntax",
+      "name": "postgres",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.078
+    },
+    {
+      "area": "sql_syntax",
+      "name": "mysql",
+      "status": "PASS",
+      "grammar": "dialect",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.062
+    },
+    {
+      "area": "sql_syntax",
+      "name": "mariadb",
+      "status": "PASS",
+      "grammar": "approximate",
+      "feature_parsed": true,
+      "native_status": "UNVERIFIED",
+      "controls": 4,
+      "seconds": 0.063
+    },
+    {
+      "area": "sql",
+      "name": "postgres",
+      "status": "PASS",
+      "version": "PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+      "checks": {
+        "missing_limit": {
+          "observed": 12,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "range_end": {
+          "observed": 1,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "nullable_count": {
+          "observed": 3,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "discount_order": {
+          "observed": 170,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "lost_duplicates": {
+          "observed": 149,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "dialect_feature": {
+          "observed": 7
+        }
+      },
+      "worker": "native",
+      "seconds": 1.062
+    },
+    {
+      "area": "sql",
+      "name": "mysql",
+      "status": "PASS",
+      "version": "8.4.11",
+      "checks": {
+        "missing_limit": {
+          "observed": 12,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "range_end": {
+          "observed": 1,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "nullable_count": {
+          "observed": 3,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "discount_order": {
+          "observed": 170,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "lost_duplicates": {
+          "observed": 149,
+          "grammar": "dialect",
+          "parsed": 1
+        },
+        "dialect_feature": {
+          "observed": "7"
+        }
+      },
+      "worker": "native",
+      "seconds": 0.672
+    },
+    {
+      "area": "sql",
+      "name": "mariadb",
+      "status": "PASS",
+      "version": "13.1.2-MariaDB",
+      "checks": {
+        "missing_limit": {
+          "observed": 12,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "range_end": {
+          "observed": 1,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "nullable_count": {
+          "observed": 3,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "discount_order": {
+          "observed": 170,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "lost_duplicates": {
+          "observed": 149,
+          "grammar": "approximate",
+          "parsed": 1
+        },
+        "dialect_feature": {
+          "observed": "7"
+        }
+      },
+      "worker": "native",
+      "seconds": 0.844
+    },
+    {
+      "area": "transaction",
+      "name": "postgres",
+      "status": "PASS",
+      "temporary": true,
+      "bindings": true,
+      "duplicate_rejected": true,
+      "rollback": true,
+      "migration_default": 1,
+      "committed_rows": 2,
+      "seconds": 0.094
+    },
+    {
+      "area": "transaction",
+      "name": "mariadb",
+      "status": "PASS",
+      "temporary": true,
+      "bindings": true,
+      "duplicate_rejected": true,
+      "rollback": true,
+      "migration_default": 1,
+      "committed_rows": 2,
+      "seconds": 0.062
+    },
+    {
+      "area": "transaction",
+      "name": "mysql",
+      "status": "PASS",
+      "temporary": true,
+      "bindings": true,
+      "duplicate_rejected": true,
+      "rollback": true,
+      "migration_default": 1,
+      "committed_rows": 2,
+      "seconds": 0.031
+    },
+    {
+      "area": "contract",
+      "name": "pg_api",
+      "status": "PASS",
+      "checks": [
+        "tenant isolation",
+        "order",
+        "tied pagination",
+        "400 propagation"
+      ],
+      "stack": [
+        "TypeScript",
+        "Python",
+        "PostgreSQL"
+      ],
+      "seconds": 1.532
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "binary_sha256": "c45874f3c6e9b46310ffb2288d96b7d2db26ed8e527c83956431b57a77f57e0b",
+  "profiles": [
+    {
+      "client": "opencode",
+      "tools": 10,
+      "structured": false,
+      "overrides": {},
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "OpenCode",
+      "tools": 10,
+      "structured": false,
+      "overrides": {},
+      "per_request": true,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "codex-mcp-client",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "cursor",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "claude-code",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "codex-mcp-client",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": true,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "cursor",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": true,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "claude-code",
+      "tools": 10,
+      "structured": true,
+      "overrides": {},
+      "per_request": true,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "opencode-plugin",
+      "tools": 20,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "",
+      "tools": 20,
+      "structured": true,
+      "overrides": {},
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "opencode",
+      "tools": 20,
+      "structured": true,
+      "overrides": {
+        "SLOPGATE_COMPACT": "0",
+        "SLOPGATE_TEXT_ONLY": "0"
+      },
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    },
+    {
+      "client": "opencode",
+      "tools": 6,
+      "structured": false,
+      "overrides": {
+        "SLOPGATE_PROFILE": "repair"
+      },
+      "per_request": false,
+      "discovery_and_resources": true,
+      "status": "PASS"
+    }
+  ],
+  "repairs": [
+    {
+      "case": "pagination",
+      "status": "PASS",
+      "seconds": 0.6963,
+      "discovery_response": 5246,
+      "tool_calls": 3,
+      "tool_text": 1107,
+      "tool_response": 1402,
+      "request_bytes": 1580,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 5246,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 563,
+          "received": 793,
+          "text": 684
+        },
+        {
+          "name": "patch_exact",
+          "sent": 669,
+          "received": 460,
+          "text": 366
+        },
+        {
+          "name": "patch_exact",
+          "sent": 348,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "billing",
+      "status": "PASS",
+      "seconds": 0.8884,
+      "discovery_response": 5246,
+      "tool_calls": 3,
+      "tool_text": 1001,
+      "tool_response": 1296,
+      "request_bytes": 1595,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 5246,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 537,
+          "received": 699,
+          "text": 590
+        },
+        {
+          "name": "patch_exact",
+          "sent": 667,
+          "received": 448,
+          "text": 354
+        },
+        {
+          "name": "patch_exact",
+          "sent": 391,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "webhooks",
+      "status": "PASS",
+      "seconds": 0.698,
+      "discovery_response": 5246,
+      "tool_calls": 3,
+      "tool_text": 1225,
+      "tool_response": 1517,
+      "request_bytes": 1957,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 5246,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 598,
+          "received": 902,
+          "text": 796
+        },
+        {
+          "name": "patch_exact",
+          "sent": 939,
+          "received": 466,
+          "text": 372
+        },
+        {
+          "name": "patch_exact",
+          "sent": 420,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 2,
+      "strict_reproductions": 0
+    },
+    {
+      "case": "cache",
+      "status": "PASS",
+      "seconds": 0.7572,
+      "discovery_response": 5246,
+      "tool_calls": 3,
+      "tool_text": 1229,
+      "tool_response": 1530,
+      "request_bytes": 2318,
+      "calls": [
+        {
+          "name": "tools/list",
+          "sent": 59,
+          "received": 5246,
+          "text": 0
+        },
+        {
+          "name": "begin_task",
+          "sent": 643,
+          "received": 923,
+          "text": 808
+        },
+        {
+          "name": "patch_exact",
+          "sent": 971,
+          "received": 458,
+          "text": 364
+        },
+        {
+          "name": "patch_exact",
+          "sent": 704,
+          "received": 149,
+          "text": 57
+        }
+      ],
+      "mutants_killed": 3,
+      "strict_reproductions": 0
+    }
+  ],
+  "model_calls": 0,
+  "reference_assisted": true
+}

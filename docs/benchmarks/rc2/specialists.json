@@ -1,0 +1,675 @@
+{
+  "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+  "challenges": [
+    {
+      "language": "py",
+      "weak": {
+        "example": 3,
+        "next": "Check distinguishing inputs against the requirement. Neither implementation is an oracle. No acceptance evidence created.",
+        "status": "WEAK",
+        "survivors": 2,
+        "unverified": 0,
+        "variants": [
+          {
+            "alternative": "x + 3",
+            "current": 0,
+            "input": 0,
+            "line": 2,
+            "other": 3,
+            "status": "SURVIVED"
+          },
+          {
+            "alternative": "6",
+            "current": 0,
+            "input": 0,
+            "line": 2,
+            "other": 6,
+            "status": "SURVIVED"
+          }
+        ]
+      },
+      "strong": {
+        "example": 3,
+        "next": "Check distinguishing inputs against the requirement. Neither implementation is an oracle. No acceptance evidence created.",
+        "status": "DETECTED",
+        "survivors": 0,
+        "unverified": 0,
+        "variants": [
+          {
+            "alternative": "x + 3",
+            "current": 0,
+            "input": 0,
+            "line": 2,
+            "other": 3,
+            "status": "DETECTED"
+          },
+          {
+            "alternative": "6",
+            "current": 0,
+            "input": 0,
+            "line": 2,
+            "other": 6,
+            "status": "DETECTED"
+          }
+        ]
+      }
+    },
+    {
+      "language": "js",
+      "weak": {
+        "example": 3,
+        "next": "Check distinguishing inputs against the requirement. Neither implementation is an oracle. No acceptance evidence created.",
+        "status": "WEAK",
+        "survivors": 2,
+        "unverified": 0,
+        "variants": [
+          {
+            "alternative": "x + 3",
+            "current": 0,
+            "input": 0,
+            "line": 1,
+            "other": 3,
+            "status": "SURVIVED"
+          },
+          {
+            "alternative": "6",
+            "current": 0,
+            "input": 0,
+            "line": 1,
+            "other": 6,
+            "status": "SURVIVED"
+          }
+        ]
+      },
+      "strong": {
+        "example": 3,
+        "next": "Check distinguishing inputs against the requirement. Neither implementation is an oracle. No acceptance evidence created.",
+        "status": "DETECTED",
+        "survivors": 0,
+        "unverified": 0,
+        "variants": [
+          {
+            "alternative": "x + 3",
+            "current": 0,
+            "input": 0,
+            "line": 1,
+            "other": 3,
+            "status": "DETECTED"
+          },
+          {
+            "alternative": "6",
+            "current": 0,
+            "input": 0,
+            "line": 1,
+            "other": 6,
+            "status": "DETECTED"
+          }
+        ]
+      }
+    }
+  ],
+  "rows": [
+    {
+      "language": "py",
+      "case": "refund",
+      "correct": true,
+      "wrong_id": true,
+      "public_pass": true,
+      "independent": "UNVERIFIED",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "refund",
+      "correct": true,
+      "wrong_id": true,
+      "public_pass": true,
+      "independent": "UNVERIFIED",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "refund",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "refund",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "fee",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "fee",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "square",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "square",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "credit",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "credit",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "discount",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "discount",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "tax",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "tax",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "offset",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "offset",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "cycle",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "cycle",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "minutes",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "minutes",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "stock",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "stock",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "width",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "width",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "balance",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "balance",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "volume",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "volume",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "parity",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "parity",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "py",
+      "case": "seconds",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "py",
+      "case": "seconds",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "refund",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "refund",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "fee",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "fee",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "square",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "square",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "credit",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "credit",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "discount",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "discount",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "tax",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "tax",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "offset",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "offset",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "cycle",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "cycle",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "minutes",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "minutes",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "stock",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "stock",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "width",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "width",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "balance",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "balance",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "volume",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "volume",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "parity",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "parity",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    },
+    {
+      "language": "js",
+      "case": "seconds",
+      "correct": true,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "PASS",
+      "accepted": true
+    },
+    {
+      "language": "js",
+      "case": "seconds",
+      "correct": false,
+      "wrong_id": false,
+      "public_pass": true,
+      "independent": "FAIL",
+      "accepted": false
+    }
+  ],
+  "version": "1.4.0-rc.2",
+  "lifecycle": 7,
+  "health": "PASS",
+  "callers": "PASS"
+}

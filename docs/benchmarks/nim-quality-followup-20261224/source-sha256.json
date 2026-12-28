@@ -1,0 +1,7 @@
+{
+  "install/opencode-v2/scoped.js": "f5d27f1d26eeae4712bc9577ebe324cf6fc0ca60f2c0876eddfc1206a5722dbd",
+  "tests/opencode_scoped.mjs": "ee6a1ba983c7f5696a588f6b17f04c9ec530c656ca2a34f6f7a5a61e19deb426",
+  "tests/live/paired/nvidia_scoped_holdout.py": "b8df7f23dde45c194c5e688f3af4c2002a2efc0b017f56511cc98ed8d2398637",
+  "tests/live/paired/test_nvidia_scoped_holdout.py": "dfb66ab0ca529a5c16bd2e010aba56c9ada8e32e4f3dbb225df85b55d088bc6d",
+  "tests/live/paired/test_opencode_malformed_tool.py": "293bfe5f91376eaa477db7e808b9c0ea666c3360b99f5207e2016db877856e10"
+}

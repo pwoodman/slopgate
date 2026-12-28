@@ -1,0 +1,41 @@
+{
+  "binary_sha256": "44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952",
+  "results": [
+    {
+      "files": 300,
+      "cold_s": 0.973,
+      "warm_s": 0.039,
+      "changed_s": 0.046,
+      "renamed_s": 0.04,
+      "rebuild_s": 0.044,
+      "repair_shard_s": 0.047,
+      "shards": 2,
+      "cache_bytes": 179326,
+      "parity": true
+    },
+    {
+      "files": 10000,
+      "cold_s": 6.623,
+      "warm_s": 0.39,
+      "changed_s": 0.412,
+      "renamed_s": 0.335,
+      "rebuild_s": 0.3,
+      "repair_shard_s": 0.319,
+      "shards": 40,
+      "cache_bytes": 5972810,
+      "parity": true
+    },
+    {
+      "files": 100000,
+      "cold_s": 76.651,
+      "warm_s": 3.496,
+      "changed_s": 3.616,
+      "renamed_s": 3.979,
+      "rebuild_s": 3.917,
+      "repair_shard_s": 3.598,
+      "shards": 160,
+      "cache_bytes": 59710970,
+      "parity": true
+    }
+  ]
+}
