@@ -8,6 +8,7 @@ import ast
 from contextlib import ExitStack
 import hashlib
 import json
+import os
 import sys
 import tempfile
 import time
@@ -16,13 +17,11 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from nvidia_trial import ENDPOINT, MODEL, TEMPLATE, read_nvidia_key, calibrate, runner
-from state import CachedJudge, evaluate, inputs, suite, structure
 from coordinated_cases import EXERCISES
 from automation import session
 
 ROOT = Path(__file__).resolve().parents[3]
-BINARY = ROOT / "target/release/slopgate.exe"
+BINARY = ROOT / "target/release" / ("slopgate.exe" if os.name == "nt" else "slopgate")
 PADDING = "\n" + "".join(f"\ndef padding_{n:03}(value):\n    return value + {n}\n" for n in range(160))
 SYSTEM = ("You repair a small Python module. Use the available tools to inspect and edit files. "
           "Only edit the named source file, preserve public signatures and unrelated code. "
@@ -58,6 +57,7 @@ MCP_TOOLS = [
 
 
 def cases():
+    from state import inputs, suite
     result = []
     for i, c in enumerate(suite, 24):
         files, _ = inputs(i)
@@ -77,6 +77,7 @@ def grade(judge, case, source):
     if source.endswith(PADDING):
         source = source[:-len(PADDING)]
     if case["kind"] == "state":
+        from state import evaluate
         graded = evaluate(judge, case["index"], source)
         return {"passed": graded["passed"], "narrow": graded["narrow"],
                 "public": graded["public"], "reserved": graded["extra"],
@@ -99,6 +100,7 @@ def grade(judge, case, source):
 
 
 def request(key, messages, tools):
+    from nvidia_trial import ENDPOINT, MODEL, TEMPLATE
     payload = {"model": MODEL, "messages": messages, "tools": tools, "tool_choice": "auto",
                "temperature": 0, "max_tokens": 1600, "chat_template_kwargs": TEMPLATE}
     request = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(),
@@ -322,6 +324,9 @@ def previous_attempts(folder, manifest, selected):
 
 
 def main():
+    # Only the live runner needs the separately prepared guest and provider.
+    from nvidia_trial import ENDPOINT, MODEL, read_nvidia_key, calibrate
+    from state import CachedJudge
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--limit", type=int, default=12)

@@ -2123,7 +2123,7 @@ fn call_tool(engine: &Engine, name: &str, args: &Value) -> Result<Value, SgError
                 primary["call_graph"] = crate::repair::call_graph::extract(&primary);
             }
             if !related.is_empty() {
-                let rows:Vec<Value>=related.iter().map(|other|engine.inspect_page(other,None,None,None,false,None,budget)
+                let rows:Vec<Value>=related.iter().map(|other|engine.inspect_page(other,None,None,None,args["full"]==true,None,budget)
                     .unwrap_or_else(|e|json!({"path":other,"status":e.class.as_str(),"code":e.code,"message":e.message}))).collect();
                 let links = if std::env::var_os("SLOPGATE_CALLER_LINKS").is_some_and(|v| v == "0") {
                     vec![]

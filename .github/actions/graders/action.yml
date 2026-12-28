@@ -1,0 +1,40 @@
+name: Install benchmark runtimes
+description: Install the native compilers and interpreters used by cargo test.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      with:
+        node-version: "22"
+    - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+      with:
+        go-version: stable
+        cache: false
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+      with:
+        distribution: temurin
+        java-version: "25"
+    - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+      with:
+        dotnet-version: "10.0.x"
+    - shell: bash
+      run: npm install --global --ignore-scripts typescript@5.9.3
+    - if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y lua5.4 php-cli
+    - if: runner.os == 'macOS'
+      shell: bash
+      run: brew install lua php
+    - if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        choco install lua -y --no-progress
+        if ($LASTEXITCODE) { exit $LASTEXITCODE }
+        if (-not (Get-Command lua -ErrorAction SilentlyContinue)) {
+          $lua = Get-ChildItem "$env:ChocolateyInstall/lib/lua" -Recurse -Filter lua.exe |
+            Select-Object -First 1
+          if (-not $lua) { throw 'lua.exe missing after installation' }
+          $lua.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+        }

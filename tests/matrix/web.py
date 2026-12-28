@@ -2,6 +2,7 @@
 
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import sys
 from threading import Thread
 from urllib.parse import parse_qs
 from core import bench, replace, verify
@@ -129,7 +130,15 @@ def exercise(root, browser):
                     verify(not state["attempt"], "invalid value submitted")
                     email.fill("saved+tag@example.test")
                     page.keyboard.press("Tab")
-                    expect(page.get_by_role("button")).to_be_focused()
+                    button = page.get_by_role("button")
+                    if browser == "webkit" and sys.platform == "darwin" and not button.evaluate(
+                        "e => document.activeElement === e"
+                    ):
+                        # macOS may restrict Tab to text fields. Option+Tab
+                        # includes controls. Never directly focus the button.
+                        email.focus()
+                        page.keyboard.press("Alt+Tab")
+                    expect(button).to_be_focused()
                     page.keyboard.press("Enter")
                     expect(page.get_by_role("status")).to_have_text("Try again")
                     page.keyboard.press("Enter")

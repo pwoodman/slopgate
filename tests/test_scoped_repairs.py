@@ -22,6 +22,9 @@ def check_read_cost(binary):
             again = call("inspect", path="a.py")
             assert "text" not in again and again["expected_hash"] == first["expected_hash"], again
             assert call("inspect", path="a.py", full=True)["text"] == first["text"]
+            call("inspect", path="a.py", also=["b.py"])
+            refreshed = call("inspect", path="a.py", also=["b.py"], full=True)
+            assert refreshed["related"][0]["text"] == "print('second')", refreshed
             assert call("inspect", path="a.py", start=2)["text"] == "    return 1"
             path.write_bytes(b"def f():\n    return 2\n")
             assert "return 2" in call("inspect", path="a.py")["text"]

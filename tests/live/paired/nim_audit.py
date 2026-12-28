@@ -131,7 +131,7 @@ def audit(folder, mode):
                 else p["pass"],
                 "fixture preflight failed",
             )
-    judge = exploration.CachedJudge()
+    judge = interactions.CachedJudge()
     pairs = {}
     initial = {}
     for row in data["results"]:

@@ -55,9 +55,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: "22"
+      - uses: ./.github/actions/graders
       - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: |
@@ -83,14 +81,6 @@ jobs:
         run: python tests/live/automatic.py --out target/automatic.json
       - name: Review, dependency and research assistance
         run: python tests/assistance.py --out target/assistance.json
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-        with:
-          distribution: temurin
-          java-version: "25"
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
-        with:
-          go-version: "stable"
-          cache: false
       - name: Native replay, project discovery and recovery
         shell: bash
         run: |
@@ -113,6 +103,7 @@ jobs:
           if [[ "$RUNNER_OS" == "Windows" ]]; then exe="$exe.exe"; fi
           python tests/test_scoped_repairs.py "$exe"
           node tests/scoped_roundtrip.mjs "$exe"
+          python tests/live/paired/test_exploration_trial.py
           python tests/symbol_navigation.py "$exe"
           python tests/test_upgrade.py --binary "$exe"
           python tests/test_rc2.py --binary "$exe"
@@ -268,6 +259,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: rustup toolchain install 1.100.1-x86_64-pc-windows-gnu --profile minimal
+      - uses: ./.github/actions/graders
       - run: cargo test --locked --all-features --workspace
 
   databases:

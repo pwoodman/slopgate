@@ -1252,6 +1252,16 @@ mod tests {
         let mut rows = Vec::new();
         let mut problems = Vec::new();
         for task in &tasks {
+            // cmd.exe is a Windows runtime. Keep these rows visible in
+            // other platforms' reports and require them on both Windows jobs.
+            if !cfg!(windows) && task.language == "batch" {
+                rows.push(json!({
+                    "id": task.id, "language": task.language,
+                    "starter": "UNVERIFIED", "fixed": "UNVERIFIED",
+                    "reason": "requires Windows cmd.exe"
+                }));
+                continue;
+            }
             let starter = execute(task, &task.starter);
             let starter_note = take_feedback();
             let fixed = execute(task, &task.reference);
