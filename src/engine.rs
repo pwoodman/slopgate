@@ -73,7 +73,7 @@ pub struct Engine {
     last_failure: std::sync::Mutex<Option<(String, u32)>>,
     probe_cache: crate::assist::ProbeCache,
     review_hints: std::sync::Mutex<BTreeMap<String, Vec<Value>>>,
-    reads: std::sync::Mutex<BTreeMap<String, u8>>,
+    reads: std::sync::Mutex<BTreeSet<String>>,
     pub(crate) edit_keys: std::sync::Mutex<crate::mcp::EditKeys>,
     pub(crate) cancel: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
     pub root: PathBuf,
@@ -462,6 +462,34 @@ impl Engine {
         self.inspect_page(rel, start_line, end_line, symbol, full, None, 3200)
     }
 
+    fn inspection_source(&self, rel: &str) -> Result<(PathBuf, String, String, String)> {
+        if rel
+            .replace('\\', "/")
+            .split('/')
+            .any(|s| matches!(s.to_ascii_lowercase().as_str(), ".git" | ".slopgate"))
+        {
+            return Err(SgError::fail(
+                "protected_path",
+                "Use read_log or trace for internal data.",
+            ));
+        }
+        let path = util::resolve_inside(&self.root, rel)?;
+        let bytes = util::read_bytes_limited(&path, self.policy.max_file_bytes)?;
+        if util::looks_binary(&bytes) {
+            return Err(SgError::fail("binary", "refusing to inspect a binary file"));
+        }
+        let hash = sha256_hex(&bytes);
+        let raw = String::from_utf8(bytes)
+            .map_err(|_| SgError::fail("encoding", "Expected UTF-8 source"))?;
+        let text = util::redact(&raw);
+        Ok((path, hash, raw, text))
+    }
+
+    pub(crate) fn inspect_version(&self, rel: &str) -> Result<Value> {
+        let (_, hash, raw, text) = self.inspection_source(rel)?;
+        Ok(json!({"path":rel, "expected_hash":hash, "redacted":text != raw}))
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn inspect_page(
         &self,
@@ -482,25 +510,8 @@ impl Engine {
                 "Select a symbol or a valid one-based inclusive range.",
             ));
         }
-        if rel
-            .replace('\\', "/")
-            .split('/')
-            .any(|s| matches!(s.to_ascii_lowercase().as_str(), ".git" | ".slopgate"))
-        {
-            return Err(SgError::fail(
-                "protected_path",
-                "Use read_log or trace for internal data.",
-            ));
-        }
-        let path = util::resolve_inside(&self.root, rel)?;
-        let bytes = util::read_bytes_limited(&path, self.policy.max_file_bytes)?;
-        let hash = sha256_hex(&bytes);
-        if util::looks_binary(&bytes) {
-            return Err(SgError::fail("binary", "refusing to inspect a binary file"));
-        }
-        let raw = std::str::from_utf8(&bytes)
-            .map_err(|_| SgError::fail("encoding", "Expected UTF-8 source"))?;
-        let text = util::redact(raw);
+        let (path, hash, source, text) = self.inspection_source(rel)?;
+        let raw = source.as_str();
         let parsed = (full || symbol.is_some()).then(|| parse::extract(&path, &text));
         let declarations = if symbol.is_some() || full && rel.ends_with(".py") {
             crate::repair::declarations(rel, &text).unwrap_or_default()
@@ -558,22 +569,6 @@ impl Engine {
         let key =
             sha256_hex(format!("{hash}:{rel:?}:{start_line:?}:{end_line:?}:{symbol:?}").as_bytes());
         let key = &key[..16];
-        // A previous client cannot suppress reads after a reconnect. Full is an explicit refresh.
-        if !full {
-            let mut reads = self.reads.lock().unwrap_or_else(|e| e.into_inner());
-            if reads.len() >= 256 {
-                reads.pop_first();
-            }
-            let count = reads
-                .entry(format!("{key}:{cursor:?}:{budget}"))
-                .or_default();
-            *count = count.saturating_add(1);
-            if *count > 2 {
-                return Ok(
-                    json!({"status":"UNVERIFIED","path":rel,"expected_hash":hash,"next":"Unchanged. Reuse prior content, request another range or set full=true to refresh."}),
-                );
-            }
-        }
         let (from, offset) = if let Some(token) = cursor {
             let invalid = || {
                 SgError::fail(
@@ -631,6 +626,22 @@ impl Engine {
             }
         }
         let truncated = next.is_some();
+        // Validate cursors first. Keep pagination available even on a repeat.
+        if !full {
+            let mut reads = self.reads.lock().unwrap_or_else(|e| e.into_inner());
+            let page = format!("{key}:{from}:{offset}:{budget}");
+            if reads.contains(&page) {
+                return Ok(json!({
+                    "status":"UNVERIFIED","path":rel,"expected_hash":hash,"from":from,"to":to,
+                    "truncated":truncated,"cursor":next.map(|(line,col)|format!("{key}:{line}:{col}")),
+                    "next":"Unchanged. Reuse prior content and this hash. Set full=true to refresh."
+                }));
+            }
+            if reads.len() >= 256 {
+                reads.pop_first();
+            }
+            reads.insert(page);
+        }
         let mut result = json!({
             "path": rel,
             "expected_hash": hash,"supported_probes":crate::assist::supported(rel),

@@ -1432,6 +1432,7 @@ fn edit_only_discovery(page: &mut Value, compact: bool) {
                 if let Some(o) = tool["inputSchema"]["properties"].as_object_mut() {
                     o.remove("full");
                     o.remove("call_graph");
+                    o.remove("versions_only");
                 }
             }
             Some("patch_exact") => {
@@ -1715,7 +1716,7 @@ fn tool_defs() -> Vec<Value> {
             json!({
                 "type": "object",
                 "additionalProperties": false,
-                "properties": {"call_graph":{"type":"boolean","description":"With full=true, include bounded static Python calls for a complete file."},"outline":{"type":"boolean","description":"Bounded declaration previews for path and also; may include same-line code. Use symbol or range for exact source and edit hash."},"cursor":string(),"also":{"type":"array","items":string(),"maxItems":2},"full":{"type":"boolean"}, "path": string(), "start": {"type": "integer"}, "end": {"type": "integer"}, "symbol": string()},
+                "properties": {"versions_only":{"type":"boolean","description":"With full=true, check current hashes and redaction for path and also without source."},"call_graph":{"type":"boolean","description":"With full=true, include bounded static Python calls for a complete file."},"outline":{"type":"boolean","description":"Bounded declaration previews for path and also; may include same-line code. Use symbol or range for exact source and edit hash."},"cursor":string(),"also":{"type":"array","items":string(),"maxItems":2},"full":{"type":"boolean"}, "path": string(), "start": {"type": "integer"}, "end": {"type": "integer"}, "symbol": string()},
                 "required": ["path"]
             }),
         ),
@@ -2062,6 +2063,27 @@ fn call_tool(engine: &Engine, name: &str, args: &Value) -> Result<Value, SgError
                     "args",
                     "also accepts up to two distinct additional paths",
                 ));
+            }
+            if args["versions_only"] == true {
+                if args["full"] != true
+                    || ["outline", "call_graph", "symbol", "cursor", "start", "end"]
+                        .iter()
+                        .any(|key| args.get(*key).is_some())
+                {
+                    return Err(SgError::fail(
+                        "args",
+                        "Use versions_only with full=true, path and optional also only.",
+                    ));
+                }
+                let mut primary = engine.inspect_version(path)?;
+                if !related.is_empty() {
+                    let rows = related
+                        .iter()
+                        .map(|name| engine.inspect_version(name))
+                        .collect::<Result<Vec<_>, _>>()?;
+                    primary["related"] = json!(rows);
+                }
+                return Ok(primary);
             }
             if args["outline"] == true {
                 let mut primary = engine.outline(path)?;

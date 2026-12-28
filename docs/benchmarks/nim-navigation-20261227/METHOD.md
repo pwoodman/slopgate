@@ -42,7 +42,7 @@ The original reports and traces remain in the local run directories. Completed a
 Use the existing prepared WASI fixture cache, OpenCode client, SlopGate release build and NVIDIA developer credential. The live commands below send synthetic tasks to NVIDIA. Use fresh output names. Run from the repository root.
 
 ```powershell
-python tests/live/paired/exploration_trial.py --out target/new-outline
+python tests/live/paired/exploration_trial.py --outline --out target/new-outline
 python tests/live/paired/exploration_trial.py --navigation --out target/new-navigation
 python tests/live/paired/nvidia_trial.py --group new-interactions
 python tests/live/paired/nvidia_scoped_holdout.py --out target/new-scoped

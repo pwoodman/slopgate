@@ -26,6 +26,16 @@ test("repeated complete native reads retain one copy",async()=>{
   assert.match(outputs[1],/Identical source already shown by read/)
   assert.ok(outputs.join("").includes(key))
 })
+test("real inspect probe metadata survives native read reuse in either order",async()=>{
+  for(const reversed of [false,true]){
+    const mcp=inspect()
+    mcp.state.output+="\nsupported_probes=syntax,health,auto"
+    const output=await run(...(reversed?[mcp,read()]:[read(),mcp]))
+    assert.equal(output.filter(s=>s.includes("same")).length,1)
+    assert.match(output.join(""),/supported_probes=syntax,health,auto/)
+    assert.ok(output.join("").includes(key))
+  }
+})
 test("user turns and unrecognized reads clear history",async()=>{
   const hooks = await SlopGate({directory})
   const first = read(), second = read()

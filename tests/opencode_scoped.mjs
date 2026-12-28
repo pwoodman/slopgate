@@ -25,13 +25,15 @@ test("prompt readiness waits for the complete scoped tool set without adding per
     {attempts:1,pause:async()=>{}})
 })
 
-async function project({verify,config={},stale=false,run,approved,overlap=false,branch=false,notes,pages,observe,native=!!pages,stageResult,directory,related}={}){
+async function project({verify,config={},stale=false,run,approved,overlap=false,branch=false,notes,pages,observe,native=!!pages,stageResult,directory,related,versions=false}={}){
   const calls=[],tools={},hooks={}
   let version=1
   const server=["inspect","probe","patch_exact","run_smart"].map(name=>({
-    id:"slopgate_"+name,input:native?{properties:{call_graph:{type:"boolean"},also:related?{maxItems:2}:undefined,scoped:{properties:{stage:{}}}}}:undefined,async execute(input){
+    id:"slopgate_"+name,input:native?{properties:{versions_only:versions?{type:"boolean"}:undefined,call_graph:{type:"boolean"},also:related?{maxItems:2}:undefined,scoped:{properties:{stage:{}}}}}:undefined,async execute(input){
       calls.push({name,input})
       const target=input.path==="src/code.py"
+      if(name==="inspect"&&input.versions_only)return {output:{path:input.path,expected_hash:String(version),redacted:false,
+        related:related(input.also)}}
       if(name==="inspect"&&target&&branch)return {output:{
         path:input.path,expected_hash:String(version),
         text:"def cost(x, active):\n    if active:\n        return x + 1\n    return x",
@@ -78,6 +80,47 @@ async function project({verify,config={},stale=false,run,approved,overlap=false,
 }
 
 const publicArgv=["python","-m","unittest"]
+
+test("automatic known-file repairs skip navigation and group fresh version checks without source",async()=>{
+  const config={stage:true,autoRepair:true,publicArgv}
+  const p=await project({config,native:true,versions:true,run:()=>pass,related:names=>names.map(path=>({path,expected_hash:"fixed",redacted:false}))})
+  const step=await p.step()
+  assert.equal(p.calls.some(c=>c.name==="probe"),false)
+  assert.deepEqual(p.calls.map(c=>c.name),["inspect","inspect","inspect"])
+  assert.equal(step.tools.read,undefined)
+  assert.doesNotMatch(step.system[0].text,/Static hints/)
+  assert.match(await p.invoke("patch_lines",{method:"C.put",body:"return 42"}),/Public checks passed/)
+  assert.ok(p.calls.some(c=>c.input.versions_only&&c.input.also?.length===2))
+  const q=await project({config:{...config,navigation:true},native:true,run:()=>pass})
+  await q.step()
+  assert.equal(q.calls.filter(c=>c.name==="probe").length,1)
+})
+
+test("a rejected change is reusable only by its current ID and must pass a fresh combined stage",async()=>{
+  const config={stage:true,autoRepair:true,publicArgv}
+  const p=await project({config,native:true,run:()=>pass,stageResult:input=>
+    input.scoped.edits.length===1?{status:"REJECTED",evaluation:{improved:false,reproduced:true,
+      remaining:["test_chain"],failure:"AssertionError: test_chain"}}:undefined})
+  await p.step()
+  const first=await p.invoke("patch_lines",{method:"C.put",body:"return 2"})
+  assert.match(first,/retryFrom.*1.*C.put/)
+  const next={method:"C.take",body:"return self.put()",reason:"Both methods must agree on the result"}
+  assert.match(await p.invoke("patch_lines",{...next,retryFrom:9}),/current rejected/)
+  assert.equal(p.writes().length,1)
+  assert.match(await p.invoke("patch_lines",{...next,retryFrom:1}),/Public checks passed/)
+  assert.deepEqual(p.writes()[1].scoped.edits.map(e=>e.symbol),["C.take","C.put"])
+  assert.match((await p.step()).system[0].text,/saved and the configured checks passed/)
+})
+
+test("ambiguous named linked edits get an exact retry without silently widening the write",async()=>{
+  const p=await project({config:{stage:true,autoRepair:true,publicArgv},native:true,run:()=>pass})
+  await p.step()
+  const input={method:"C.put",body:"return 2",also:[{method:"C.take",line:4,body:"return self.put()"}]}
+  assert.match(await p.invoke("patch_lines",input),/C.take.*remove line.*4.*5/i)
+  assert.equal(p.writes().length,0)
+  delete input.also[0].line
+  assert.match(await p.invoke("patch_lines",{...input,reason:"Apply the linked changes together"}),/Public checks passed/)
+})
 
 test("linked changes are staged as one bounded transaction with normal scope checks",async()=>{
   const config={stage:true,stepwise:true,linkedEdits:true,publicArgv,symbols:["C.take","C.put"]}
@@ -185,6 +228,10 @@ test("optional OpenCode reader rejects directories, other files, links and ambig
     await assert.rejects(read({path}),/named task files/)
   await assert.rejects(read({path:"API.md",filePath:"private"}),/one scoped file/)
   assert.equal((await (await project()).step()).tools.read,undefined)
+  const auto=await project({directory,native:true,config:{stage:true,autoRepair:true,nativeRead:true,publicArgv}})
+  assert.equal((await auto.step()).tools.read,undefined)
+  await auto.invoke("patch_lines",{method:"unknown",body:"return 1"})
+  assert.ok((await auto.step()).tools.read)
   assert.equal(p.writes().length,0)
 })
 

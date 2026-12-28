@@ -10,6 +10,35 @@ from pathlib import Path
 from automation import session
 
 
+def check_read_cost(binary):
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        path = root / "a.py"
+        path.write_bytes(b"def f():\n    return 1\n")
+        (root / "b.py").write_bytes(b"print('second')\n")
+        with session(binary, root, timeout=40) as (call, _, _):
+            first = call("inspect", path="a.py")
+            call("inspect", path="b.py")
+            again = call("inspect", path="a.py")
+            assert "text" not in again and again["expected_hash"] == first["expected_hash"], again
+            assert call("inspect", path="a.py", full=True)["text"] == first["text"]
+            assert call("inspect", path="a.py", start=2)["text"] == "    return 1"
+            path.write_bytes(b"def f():\n    return 2\n")
+            assert "return 2" in call("inspect", path="a.py")["text"]
+            versions = call("inspect", path="a.py", also=["b.py"], full=True, versions_only=True)
+            for entry, name in zip([versions, *versions["related"]], ["a.py", "b.py"], strict=True):
+                assert set(entry) - {"related"} == {"path", "expected_hash", "redacted"}, entry
+                assert entry["path"] == name and not entry["redacted"]
+                assert entry["expected_hash"] == hashlib.sha256((root / name).read_bytes()).hexdigest()
+            for extra in ({"start": 1}, {"also": [".slopgate/task.json"]}, {"also": ["../outside"]}):
+                call("inspect", path="a.py", full=True, versions_only=True, fail=True, **extra)
+            for _ in range(2):
+                call("inspect", path="a.py", cursor="invalid", fail=True)
+        with session(binary, root, timeout=40) as (call, _, _):
+            assert "return 2" in call("inspect", path="a.py")["text"]
+    print("PASS second-read reuse, explicit refresh and grouped hash-only checks")
+
+
 def check_graph(binary):
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
@@ -323,6 +352,7 @@ Interactions = interaction_suite(host=__name__, make=Box, initial=(None, False),
 
 
 if __name__ == "__main__":
+    check_read_cost(Path(sys.argv[1]).resolve())
     check_interactions(Path(sys.argv[1]).resolve())
     check_staging(Path(sys.argv[1]).resolve())
     check_graph(Path(sys.argv[1]).resolve())

@@ -96,7 +96,7 @@ def attempt(case, arm, directory, proxy_url, proxy_secret, judge):
             runner.oc.register(cfg, BINARY, root, "general", v2=True)
             cfg["mcp"]["servers"]["slopgate"]["environment"]["SLOPGATE_POLICY"] = str(policy)
             env["SLOPGATE_SCOPED_TASK"] = json.dumps({"target": "limits.py", "caller": "check_api.py",
-                "contract": "API.md", "stage": True, "autoRepair": True, "nativeRead": True,
+                "contract": "API.md", "stage": True, "autoRepair": True,
                 "behaviorModule": "check_interactions", "publicArgv": PUBLIC_ARGV})
         cfg["plugins"].append((BASE / "stepguard").as_posix())
         env["OPENCODE_CONFIG_CONTENT"] = json.dumps(cfg)

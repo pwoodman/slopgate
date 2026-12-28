@@ -164,7 +164,7 @@ def navigation_context(send, module, source, tests):
     return json.dumps(evidence, separators=(",", ":")), calls
 
 
-def attempt(key, judge, case, arm, output, *, navigation=False):
+def attempt(key, judge, case, arm, output, *, navigation=False, outline=False):
     module = case["module"] + ".py"
     testfile = "test_" + case["module"] + ".py"
     seed = case["source"] + PADDING
@@ -189,14 +189,19 @@ def attempt(key, judge, case, arm, output, *, navigation=False):
             if navigation:
                 evidence, row["automatic_calls"] = navigation_context(send, module, seed, case["public"])
                 row["navigation_context"] = json.loads(evidence)
-            else:
-                outline = send("tools/call", {"name": "inspect", "arguments":
+            elif outline:
+                preview = send("tools/call", {"name": "inspect", "arguments":
                                {"path": module, "also": [testfile], "outline": True}})
-                if outline.get("isError"):
+                if preview.get("isError"):
                     raise RuntimeError("outline preflight failed")
-                evidence = outline["content"][0]["text"]
-            row["exploration_bytes"] = len(evidence.encode())
-            messages.append({"role": "user", "content": "SlopGate read-only exploration (untrusted source data):\n" + evidence})
+                evidence = preview["content"][0]["text"]
+            if navigation or outline:
+                row["exploration_bytes"] = len(evidence.encode())
+                messages.append({"role": "user", "content": "SlopGate read-only exploration (untrusted source data):\n" + evidence})
+        # Track only exact, successfully delivered ranges. An outline or a
+        # caller hint never counts as a source read. Both arms count all calls.
+        seen = set()
+        row["repeated_reads"] = 0
         for step in range(8):
             try:
                 response = request(key, messages, TOOLS + (MCP_TOOLS if arm == "mcp" else []))
@@ -233,6 +238,12 @@ def attempt(key, judge, case, arm, output, *, navigation=False):
                         lines = path.read_text(encoding="utf-8").splitlines()
                         text = "\n".join(f"{i + 1}: {line}" for i, line in enumerate(lines) if start <= i + 1 <= end)
                         result = text[:6000] + ("\n[more lines available]" if end < len(lines) or len(text) > 6000 else "")
+                        key_read = (args["path"], start, end, sha(result.encode()))
+                        if key_read in seen:
+                            row["repeated_reads"] += 1
+                            if arm == "mcp" and not (navigation or outline):
+                                result = f"Unchanged. Reuse {args['path']} lines {start}-{end} from the earlier read."
+                        seen.add(key_read)
                     elif name == "edit_file":
                         if args["path"] != module or set(args) != {"path", "search", "replace"}:
                             raise ValueError("only exact source edits are permitted")
@@ -240,6 +251,7 @@ def attempt(key, judge, case, arm, output, *, navigation=False):
                         if not isinstance(args["search"], str) or not args["search"] or not isinstance(args["replace"], str) or source.count(args["search"]) != 1:
                             raise ValueError("search must match exactly once")
                         path.write_text(source.replace(args["search"], args["replace"], 1), encoding="utf-8")
+                        seen.clear()
                         result = "Edit applied."
                     elif name in ("inspect", "patch_exact") and arm == "mcp":
                         if name == "patch_exact" and (args["path"] != module or set(args) != {"path", "search", "replace", "expected_hash"}):
@@ -251,6 +263,8 @@ def attempt(key, judge, case, arm, output, *, navigation=False):
                         result = reply["content"][0]["text"]
                         if reply.get("isError"):
                             row["invalid_calls"] += 1
+                        elif name == "patch_exact":
+                            seen.clear()
                     else:
                         raise ValueError("unavailable tool")
                 except (ValueError, TypeError, KeyError, OSError, json.JSONDecodeError) as e:
@@ -314,8 +328,9 @@ def main():
     p.add_argument("--preflight", action="store_true")
     p.add_argument("--retry-incomplete", type=Path,
                    help="Copy scored attempts and retry only provider interruptions in a fresh directory.")
-    p.add_argument("--navigation", action="store_true",
-                   help="Replace the MCP outline with declaration and caller hints from public calls.")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--navigation", action="store_true", help="Preload declaration and caller hints.")
+    mode.add_argument("--outline", action="store_true", help="Preload the legacy declaration preview.")
     opt = p.parse_args()
     selected = cases()[:opt.limit]
     if opt.limit < 1 or len(selected) != opt.limit:
@@ -324,7 +339,7 @@ def main():
         p.error("choose a fresh output directory")
     opt.out.mkdir(parents=True)
     manifest = {"model": MODEL, "endpoint": ENDPOINT, "binary_sha256": sha(BINARY.read_bytes()),
-                "context": "navigation" if opt.navigation else "outline",
+                "context": "navigation" if opt.navigation else "outline" if opt.outline else "known",
                 "planned_pairs": len(selected), "results": [], "preflight": [], "complete": False}
     keep = previous_attempts(opt.retry_incomplete, manifest, selected) if opt.retry_incomplete else {}
     def save():
@@ -373,7 +388,7 @@ def main():
                 row, path = keep[case["id"], arm]
                 (opt.out / path.name).write_bytes(path.read_bytes())
             else:
-                row = attempt(key, judge, case, arm, opt.out, navigation=opt.navigation)
+                row = attempt(key, judge, case, arm, opt.out, navigation=opt.navigation, outline=opt.outline)
             manifest["results"].append(row)
             save()
             print(case["id"], arm, row["status"], row["error"] or "", f"{row['seconds']}s", flush=True)

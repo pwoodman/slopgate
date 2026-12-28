@@ -1,4 +1,12 @@
 /target
+/.cursor/
+/.hipfire_kernels/
+/.ruff_cache/
+/.slopgate/
+.env
+.env.*
+*.pem
+*.key
 **/*.rs.bk
 .slopgate/cache/
 .slopgate/logs/

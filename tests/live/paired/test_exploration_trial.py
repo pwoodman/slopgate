@@ -91,8 +91,25 @@ class ExplorationHarnessTests(unittest.TestCase):
                     row = trial.attempt("not-a-key", None, case, arm, Path(out))
                 self.assertEqual(row["status"], "PASS", row)
                 self.assertEqual(row["invalid_calls"], 0)
-                self.assertEqual(row["exploration_bytes"] > 0, arm == "mcp")
+                self.assertEqual(row["exploration_bytes"], 0)
                 self.assertTrue(row["padding_unchanged"])
+
+    def test_known_paths_skip_prefill_and_reuse_only_unchanged_reads(self):
+        case = {"id": "mock", "kind": "coordinated", "source": "def f():\n    return 0\n",
+                "public": "import unittest\n", "spec": "Return one.", "module": "mock"}
+        read = reply("read_file", {"path": "mock.py", "end": 2})
+        edit = reply("edit_file", {"path": "mock.py", "search": "return 0", "replace": "return 1"})
+        with tempfile.TemporaryDirectory() as out, patch.object(trial, "grade", return_value={"passed": True, "narrow": True}):
+            for outline in (False, True):
+                with patch.object(trial, "request", side_effect=[read, read, edit, read, reply()]):
+                    row = trial.attempt("unused", None, case, "mcp", Path(out), outline=outline)
+                self.assertEqual(row["exploration_bytes"] > 0, outline)
+                self.assertEqual(row["repeated_reads"], 1)
+                trace = json.loads(Path(out, "mock-mcp.json").read_bytes())["trace"]
+                results = [event["result"] for event in trace if event.get("tool") == "read_file"]
+                self.assertIn("return 0", results[0])
+                self.assertEqual("Reuse" in results[1], not outline)
+                self.assertIn("return 1", results[2])
 
 
 if __name__ == "__main__":

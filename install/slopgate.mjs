@@ -46,7 +46,14 @@ export const SlopGate = async ({directory}) => ({
           }
           continue
         }
+        // Keep the server's probe list with the version. Only strip this
+        // metadata when exactly the advertised number of source rows precede it.
         const m = /^((?:EOF \([^\n]+\n)?([^\n]+):1-(\d+) expected_hash=(?:[0-9a-f]{64}|v[0-9a-f]{16}))\n([\s\S]+)$/.exec(text)
+        let metadata = ""
+        if (m && m[4].split("\n").length === Number(m[3]) + 1) {
+          metadata = /\nsupported_probes=[a-z_]+(?:,[a-z_]+)*$/.exec(m[4])?.[0] ?? ""
+          if (metadata) m[4] = m[4].slice(0, -metadata.length)
+        }
         if (!m || m[4].split("\n").length !== Number(m[3]) || !directory) {
           reads.clear()
           continue
@@ -54,7 +61,7 @@ export const SlopGate = async ({directory}) => ({
         const key = path.resolve(directory, m[2])
         const prior = reads.get(key)
         if (prior && prior.body === m[4]) {
-          state.output = m[1] + "\nIdentical source already shown."
+          state.output = m[1] + "\nIdentical source already shown." + metadata
         } else {
           reads.set(key,{body:m[4],mcp:true})
         }

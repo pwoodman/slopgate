@@ -74,13 +74,15 @@ def summarize(rows):
         "tool_calls": dict(Counter(name for r in rows for name in r["tools"])),
         "automatic_calls": dict(Counter(name for r in rows for name in r["automatic"])),
         "prefill_bytes": sum(r.get("prefill_bytes", 0) for r in rows),
+        "repeated_reads": (sum(r["repeated_reads"] for r in rows)
+                           if all(r.get("repeated_reads") is not None for r in rows) else None),
     }
 
 
 def audit(folder, mode):
     data = load(folder / "results.json")
     arms = ["native", "mcp"]
-    direct = mode in ("navigation", "outline")
+    direct = mode in ("known", "navigation", "outline")
     state = mode == "interactions"
     require(
         data["binary_sha256"] == sha256(exploration.BINARY.read_bytes()).hexdigest(),
@@ -164,8 +166,11 @@ def audit(folder, mode):
                         {"repo_map", "probe"} <= set(auto),
                         "missing navigation evidence",
                     )
-                else:
+                elif mode == "outline":
                     auto = ["inspect"]
+                else:
+                    require(not row.get("automatic_calls") and row["exploration_bytes"] == 0,
+                            "unexpected automatic context")
         else:
             path = folder / f"{row['pair'] if state else name}-{arm}"
             identity = load(path / "input.json")
@@ -232,6 +237,7 @@ def audit(folder, mode):
             "turns": len(usage),
             "finish": row.get("finish"),
             "prefill_bytes": row.get("exploration_bytes", 0),
+            "repeated_reads": row.get("repeated_reads"),
             "source_sha256": sha256(source.encode()).hexdigest(),
         }
         print(mode, name, arm, row["status"], "confirmed", flush=True)
@@ -256,7 +262,7 @@ def audit(folder, mode):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "suite", choices=["outline", "navigation", "interactions", "scoped"]
+        "suite", choices=["known", "outline", "navigation", "interactions", "scoped"]
     )
     parser.add_argument("folder", type=Path)
     parser.add_argument("--out", required=True, type=Path)

@@ -1,6 +1,10 @@
 # SlopGate
 
+[![CI](https://github.com/pwoodman/slopgate/actions/workflows/ci.yml/badge.svg)](https://github.com/pwoodman/slopgate/actions/workflows/ci.yml)
+
 SlopGate is a local Rust verification gate for coding agents. The CLI and MCP server share an engine. Only the opt-in live benchmark calls a model. See the [implementation status](docs/IMPLEMENTATION_STATUS.md), [prior Qwen measurements](docs/benchmarks/quality/README.md) and [test matrix](tests/matrix/README.md) for the scope actually tested.
+
+For known paths, start with `begin_task` and `read` or inspect the named file directly. Reuse returned source and hashes across edits. A second identical compact inspection returns a reuse notice. Use `full: true` for a fresh copy. Use `repo_map` and symbol discovery when the location or callers are unknown. See [scoped retries](docs/SCOPED_REPAIR.md#automatic-selection-and-coordinated-edits) and [CI and release checks](docs/DELIVERY.md).
 
 ## Current release
 
