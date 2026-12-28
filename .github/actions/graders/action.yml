@@ -30,11 +30,14 @@ runs:
     - if: runner.os == 'Windows'
       shell: pwsh
       run: |
-        choco install lua -y --no-progress
+        choco install lua --version=5.1.5.52 -y --no-progress
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
-        if (-not (Get-Command lua -ErrorAction SilentlyContinue)) {
-          $lua = Get-ChildItem "$env:ChocolateyInstall/lib/lua" -Recurse -Filter lua.exe |
-            Select-Object -First 1
-          if (-not $lua) { throw 'lua.exe missing after installation' }
-          $lua.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-        }
+        $luaDir = Join-Path ${env:ProgramFiles(x86)} 'Lua\5.1'
+        $luaExe = Join-Path $luaDir 'lua.exe'
+        if (-not (Test-Path -LiteralPath $luaExe -PathType Leaf)) { throw "Missing $luaExe" }
+        $luaDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+    - name: Check the runner can execute the graders in a fresh process
+      shell: bash
+      run: |
+        python -c "import subprocess; subprocess.run(['lua','-e','assert(1+2==3)'],check=True)"
+        tsc --version
