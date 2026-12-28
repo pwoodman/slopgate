@@ -122,6 +122,8 @@ CASES = {
             "--extra-experimental-features",
             "nix-command",
             "eval",
+            "--store",
+            "dummy://",
             "--offline",
             "--raw",
             "--file",
