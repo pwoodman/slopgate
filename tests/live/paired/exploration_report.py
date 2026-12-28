@@ -54,19 +54,21 @@ def main():
                                 group["native"]["source_sha256"] != group["mcp"]["source_sha256"]):
             raise ValueError("pair mismatch: " + name)
     context = data.get("context", "outline")
-    if context not in {"outline", "navigation"}:
+    if context not in {"known", "outline", "navigation"}:
         raise ValueError("Unknown exploration context")
     treatment = ("The harness used repo_map and symbol probes with discovery on up to two names from public calls. "
                  "It supplied declaration ranges, signatures and possible callers to the MCP arm."
                  if context == "navigation" else
-                 "The harness supplied a multi-file declaration outline to the MCP arm.")
+                 "The harness supplied a multi-file declaration outline to the MCP arm."
+                 if context == "outline" else
+                 "The named files needed no automatic context. Identical native read results were compacted in the MCP arm.")
     lines = [f"# NVIDIA NIM {context} comparison", "", f"Model requested: `{data['model']}`.",
              f"Server-reported model: `{data.get('calibration', {}).get('returned_model')}`.",
              f"SlopGate executable SHA-256: `{data['binary_sha256']}`.",
              f"Planned pairs: {data['planned_pairs']}; completed arm attempts: {len(rows)}; run complete: {data['complete']}.", "",
              "Both arms received the same task, padded source and bounded native read and edit tools. "
              + treatment + " The MCP arm could also call inspect and patch_exact. "
-             "Public and reserved tests ran afterward in WASI. This compares the combined workflow, including the extra context and tool menu.", "",
+             "Public and reserved tests ran afterward in WASI. The comparison covers the entire workflow, including the tool menu.", "",
              "| Case | Native | MCP |", "| --- | --- | --- |"]
     for name, group in pairs.items():
         cell = lambda arm: reason(group[arm]).replace("|", "\\|") if arm in group else "Not run"
@@ -83,6 +85,10 @@ def main():
     for arm in ("native", "mcp"):
         counts = Counter(call["name"] for r in rows if r["arm"] == arm for call in r["calls"])
         lines.append(f"\n{arm} model-selected tool calls: `{dict(counts)}`.")
+        attempts = [r for r in rows if r["arm"] == arm]
+        if attempts and all("repeated_reads" in r for r in attempts):
+            repeats = sum(r["repeated_reads"] for r in attempts)
+            lines.append(f"The {arm} arm requested {repeats} unchanged ranges again.")
     if context == "navigation":
         automatic = Counter(
             call["name"] for r in rows for call in r.get("automatic_calls", []))

@@ -626,22 +626,6 @@ impl Engine {
             }
         }
         let truncated = next.is_some();
-        // Validate cursors first. Keep pagination available even on a repeat.
-        if !full {
-            let mut reads = self.reads.lock().unwrap_or_else(|e| e.into_inner());
-            let page = format!("{key}:{from}:{offset}:{budget}");
-            if reads.contains(&page) {
-                return Ok(json!({
-                    "status":"UNVERIFIED","path":rel,"expected_hash":hash,"from":from,"to":to,
-                    "truncated":truncated,"cursor":next.map(|(line,col)|format!("{key}:{line}:{col}")),
-                    "next":"Unchanged. Reuse prior content and this hash. Set full=true to refresh."
-                }));
-            }
-            if reads.len() >= 256 {
-                reads.pop_first();
-            }
-            reads.insert(page);
-        }
         let mut result = json!({
             "path": rel,
             "expected_hash": hash,"supported_probes":crate::assist::supported(rel),
@@ -783,6 +767,43 @@ impl Engine {
             result["notes"] = json!(parsed.notes);
         }
         Ok(result)
+    }
+
+    // Only client-visible pages count as reads. Compute diagnostics and
+    // cross-file links from complete pages before compacting the response.
+    pub(crate) fn reuse_inspection(&self, page: &mut Value) {
+        let Some(text) = page["text"].as_str() else {
+            return;
+        };
+        let key = sha256_hex(
+            format!(
+                "{}:{}:{}:{}:{}:{}:{}",
+                page["path"],
+                page["expected_hash"],
+                page["from"],
+                page["to"],
+                page["cursor"],
+                page["symbol"],
+                text
+            )
+            .as_bytes(),
+        );
+        let mut reads = self.reads.lock().unwrap_or_else(|e| e.into_inner());
+        if !reads.contains(&key) {
+            if reads.len() >= 256 {
+                reads.pop_first();
+            }
+            reads.insert(key);
+            return;
+        }
+        if let Some(fields) = page.as_object_mut() {
+            fields.remove("text");
+            fields.remove("remaining_symbols");
+            fields.remove("supported_probes");
+        }
+        page["status"] = json!("UNVERIFIED");
+        page["next"] =
+            json!("Unchanged. Reuse prior content and this hash. Set full=true to refresh.");
     }
 
     pub(crate) fn outline(&self, rel: &str) -> Result<Value> {

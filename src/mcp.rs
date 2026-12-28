@@ -958,14 +958,17 @@ fn render(name: &str, body: &Value) -> String {
             }
             text
         }
-        "inspect" if body["text"].is_string() => {
+        "inspect" if body["text"].is_string() || body["call_sites"].is_array() => {
             let mut text = format!(
                 "{}:{}-{} expected_hash={}\n{}",
                 body["path"].as_str().unwrap_or(""),
                 body["from"],
                 body["to"],
                 body["expected_hash"].as_str().unwrap_or(""),
-                body["text"].as_str().unwrap_or("")
+                body["text"]
+                    .as_str()
+                    .or_else(|| body["next"].as_str())
+                    .unwrap_or("")
             );
             if let Some(probes) = body["supported_probes"].as_array() {
                 text.push_str(&format!(
@@ -2169,6 +2172,14 @@ fn call_tool(engine: &Engine, name: &str, args: &Value) -> Result<Value, SgError
                         primary["signature"] = links["signature"].clone();
                         primary["possible_callers"] = links["possible_callers"].clone();
                         primary["caller_matches"] = links["caller_matches"].clone();
+                    }
+                }
+            }
+            if args["full"] != true {
+                engine.reuse_inspection(&mut primary);
+                if let Some(pages) = primary.get_mut("related").and_then(Value::as_array_mut) {
+                    for page in pages {
+                        engine.reuse_inspection(page);
                     }
                 }
             }

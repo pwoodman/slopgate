@@ -62,7 +62,7 @@ def reviews(binary, root):
             full=call("probe",kind="auto",target=path,full=True)
             check(full["items"]==report.get("items",[]) and report["total"]==full["total"],report)
         before = call("inspect", path="actor.cs")
-        check("review" in before, before)
+        check("review" in before and "text" not in before, before)
         write(root, {"actor.cs": "class C:MonoBehaviour{void FixedUpdate(){body.AddForce(v);}}"})
         check("review" not in call("inspect", path="actor.cs"), "stale hint")
 
@@ -188,6 +188,7 @@ def guidance(binary, root):
         check("rounding='down'" in sites[0] and "pkg/report.py:2" in sites[0],sites)
         reply=send("tools/call",{"name":"inspect","arguments":{"path":"pkg/report.py","also":["pkg/ledger.py"]}})
         check("Imported calls" in reply["content"][0]["text"],reply)
+        check("text" not in reply["structuredContent"] and reply["structuredContent"]["call_sites"],reply)
         page=call("inspect",path="pkg/ledger.py",also=["noise.py","other.py"],full=True)
         check("call_sites" not in page,page)
         write(root,{"pkg/ledger.py":"def cents(v):\n    return v\n"})
