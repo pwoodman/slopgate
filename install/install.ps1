@@ -9,6 +9,22 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# Windows PowerShell can inherit a module path from pwsh without Get-FileHash.
+# Stream both executables through the same SHA-256 implementation on either host.
+function Get-SlopGateFileDigest([string]$LiteralPath) {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($LiteralPath)
+        try {
+            return [BitConverter]::ToString($sha.ComputeHash($stream))
+        } finally {
+            $stream.Dispose()
+        }
+    } finally {
+        $sha.Dispose()
+    }
+}
+
 $repo = (Resolve-Path -LiteralPath $Project).Path
 $destDir = [IO.Path]::GetFullPath($Destination)
 $dest = Join-Path $destDir "slopgate.exe"
@@ -28,7 +44,7 @@ if (!$Uninstall) {
     $stage = Join-Path $destDir ("pending-" + [guid]::NewGuid() + ".exe")
     try {
         Copy-Item -LiteralPath $source -Destination $stage
-        if ((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $stage).Hash) { throw "Digest mismatch" }
+        if ((Get-SlopGateFileDigest -LiteralPath $source) -ne (Get-SlopGateFileDigest -LiteralPath $stage)) { throw "Digest mismatch" }
         if (Test-Path -LiteralPath $dest) {
             $backup = Join-Path $destDir ("previous-" + [guid]::NewGuid() + ".exe")
             [IO.File]::Replace($stage, $dest, $backup)
