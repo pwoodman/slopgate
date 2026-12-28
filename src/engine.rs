@@ -459,7 +459,11 @@ impl Engine {
                 "Use one-based lines with end >= start.",
             ));
         }
-        self.inspect_page(rel, start_line, end_line, symbol, full, None, 3200)
+        let mut page = self.inspect_page(rel, start_line, end_line, symbol, full, None, 3200)?;
+        if !full {
+            self.reuse_inspection(&mut page);
+        }
+        Ok(page)
     }
 
     fn inspection_source(&self, rel: &str) -> Result<(PathBuf, String, String, String)> {
@@ -3635,9 +3639,11 @@ mod tests {
             .inspect_details("a.txt", None, None, None, false)
             .unwrap();
         assert!(first["text"].is_string());
-        let _ = engine
+        let second = engine
             .inspect_details("a.txt", None, None, None, false)
             .unwrap();
+        assert_eq!(second["expected_hash"], first["expected_hash"]);
+        assert!(second["text"].is_null());
         let third = engine
             .inspect_details("a.txt", None, None, None, false)
             .unwrap();
