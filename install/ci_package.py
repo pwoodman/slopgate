@@ -99,7 +99,8 @@ def main():
                   if line.startswith("host: "))
     output = root / "dist" / f"slopgate-{version}-{target}.zip"
     output.parent.mkdir(exist_ok=True)
-    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED) as archive:
+    # Registry tarballs can store the Unix epoch. ZIP dates begin in 1980.
+    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, strict_timestamps=False) as archive:
         archive.write(binary, binary.name)
         for name in ["README.md", "LICENSE-APACHE", "LICENSE-MIT", "docs/SCOPED_REPAIR.md",
                      "docs/THREAT_MODEL.md", "docs/CHANGE_REVIEW.md", "docs/EVOLUTION_BENCHMARK.md",
