@@ -199,7 +199,7 @@ fn focus(row: &Change<'_>, flows: &[String]) -> &'static str {
     {
         return "Check existing consumers for changed inputs, outputs and errors.";
     }
-    "Check the user-visible result and a boundary or failure case.";
+    "Check the user-visible result and a boundary or failure case."
 }
 
 impl Engine {
