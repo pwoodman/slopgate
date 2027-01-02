@@ -73,6 +73,8 @@ jobs:
         run: cargo test --workspace --all-features --locked
       - name: release
         run: cargo build --release --locked
+      - name: Package and test the extracted release and evolution controls
+        run: python install/ci_package.py
       - name: Installer lifecycle
         run: python tests/installation.py
       - name: Confirm two live descendants stop at timeout
@@ -138,9 +140,6 @@ jobs:
           python tests/staging_latency.py --binary "$exe" --out target/staging.json
       - name: Record capabilities
         run: cargo run --locked -- --json report --kind capabilities > target/capabilities.json
-      - name: Package the tested binary and client for this tag
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        run: python install/ci_package.py
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         with:
