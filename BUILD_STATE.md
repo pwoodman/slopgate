@@ -1,4 +1,8 @@
-# Current build
+# SlopGate 1.4.0
+
+See [the release](https://github.com/pwoodman/slopgate/releases/tag/v1.4.0) for platform packages and SHA256SUMS. Each archive identifies its revision in COMMIT. See the [delivery procedure](docs/DELIVERY.md) for the build and verification steps.
+
+## Historical Windows candidate
 
 SlopGate 1.4.0-rc.2 is an unsigned private Windows x64 candidate built with MSVC.
 Executable SHA-256 is `44edb0c3486e147c6d84e03bf90b68ed860de0e42769365c9e910470bb5b8952`.

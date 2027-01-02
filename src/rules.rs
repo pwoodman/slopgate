@@ -571,7 +571,7 @@ fn constant_check(stmt: &str) -> bool {
     literals_pattern.is_match(stmt)
 }
 
-fn bad_assertion(spec: &Spec, analysis: &Analysis) -> Option<Finding> {
+fn assertion_patterns() -> Option<(&'static regex::Regex, &'static regex::Regex)> {
     static PAIR: std::sync::LazyLock<Option<regex::Regex>> = std::sync::LazyLock::new(|| {
         regex::Regex::new(r"^(?:assert_eq!\s*\(|(?:self\.)?assertEqual\(|assert\s+|assert!\(|expect\()\s*(\w+)\s*(?:,|==|\.toBe\(|\)\.to(?:Be|Equal)\()\s*(\w+)(?:\s*[,)]|\s*$)").ok()
     });
@@ -580,6 +580,19 @@ fn bad_assertion(spec: &Spec, analysis: &Analysis) -> Option<Finding> {
         regex::Regex::new(r"^(?:assert\s+True\s*(?:$|,)|(?:assert!\(|(?:self\.)?assertTrue\()\s*(?:true|True)\s*[,)]|expect\(\s*true\s*\)\.toBe\(\s*true\s*\))").ok()
     });
     let true_pattern = TRUE.as_ref()?;
+    Some((pair_pattern, true_pattern))
+}
+
+pub(crate) fn trivial_assertion(stmt: &str) -> bool {
+    assertion_patterns().is_some_and(|(pair, truth)| {
+        truth.is_match(stmt)
+            || pair.captures(stmt).is_some_and(|c| c[1] == c[2])
+            || constant_check(stmt)
+    })
+}
+
+fn bad_assertion(spec: &Spec, analysis: &Analysis) -> Option<Finding> {
+    let (pair_pattern, true_pattern) = assertion_patterns()?;
     for file in actionable(analysis).filter(|f| f.is_test || f.text.contains("#[test]")) {
         for (i, line) in file.text.lines().enumerate() {
             for stmt in line.split([';', '{']) {

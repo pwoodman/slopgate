@@ -38,10 +38,24 @@ impl CheckCache {
 struct Record {
     task: String,
     pending: BTreeMap<String, Value>,
+    // Preserve categories through a later green check. Old ledgers hash identically.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    seen_blockers: BTreeSet<String>,
     closed: u64,
     signature: String,
     repeats: u32,
 }
+pub(crate) fn seen_blockers(root: &Path, task: &str) -> Result<BTreeSet<String>> {
+    let path = util::resolve_inside(root, ".slopgate/findings.json")?;
+    if path.is_file() {
+        let record: Record = util::read_json(&path)?;
+        if record.task == task {
+            return Ok(record.seen_blockers);
+        }
+    }
+    Ok(BTreeSet::new())
+}
+
 pub(crate) fn start(root: &Path, task: &str) -> Result<()> {
     util::write_json(
         &util::resolve_inside(root, ".slopgate/findings.json")?,
@@ -104,6 +118,9 @@ pub(crate) fn update(
     }
     let mut blockers = BTreeSet::new();
     for finding in report.findings.iter().filter(|f| f.blocking) {
+        if full {
+            state.seen_blockers.insert(finding.slug.clone());
+        }
         let loc = location(finding, a);
         let key = util::sha256_hex(&serde_json::to_vec(&(
             &finding.slug,

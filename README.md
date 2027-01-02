@@ -8,7 +8,7 @@ For known paths, start with `begin_task` and `read` or inspect the named file di
 
 ## Current release
 
-SlopGate 1.4.0-rc.2 speeds up staged tests and cache writes, adds phase timings, and packages [scoped OpenCode repairs](docs/SCOPED_REPAIR.md) with state diagnostics and optional recovery. Read the [release checks and timings](docs/benchmarks/rc2/README.md) before using the unsigned Windows candidate. TypeScript and Go now have bounded numeric mutation checks alongside Python and JavaScript.
+SlopGate 1.4.0 adds [task change reviews and review history](docs/CHANGE_REVIEW.md) to the CLI and MCP server. Use the [ten-step benchmark](docs/EVOLUTION_BENCHMARK.md) to check whether a solution preserves earlier behavior as requirements grow. The release includes [scoped OpenCode repairs](docs/SCOPED_REPAIR.md) and bounded numeric mutation checks for Python, JavaScript, TypeScript and Go. [RC2 timings](docs/benchmarks/rc2/README.md) describe the earlier Windows candidate.
 
 To see the on-demand specialist tools, start with
 `probe {"kind":"specialist","target":"list"}`. The [behavior guide](docs/benchmarks/behavior/README.md)
@@ -28,6 +28,18 @@ tests through an external policy. Earlier results are in [build history](BUILD_H
 In a build from this checkout, use `repo_map` with `{"query":"total","subdir":"src"}` to find declarations, including names beyond the file preview. Pass a returned range to `inspect` for source and the edit hash. For a supported function, `probe` with `{"kind":"symbol","target":"src/api.py","symbol":"total","discover":true}` checks likely callers and tests. Explicit `also` files have priority within the three-file limit. See the [navigation examples and measurements](docs/SYMBOL_NAVIGATION.md) and [SlopGate repair skill](.agents/skills/slopgate-repair/SKILL.md). Previously packaged binaries do not include these changes.
 
 See the [API, symbol and health guide](docs/API_SYMBOL_HEALTH.md) for version evidence, caller examples, scoped repair suggestions, optional health thresholds on symbol edits and local MCP configuration review.
+
+After editing an active task, use `probe {"kind":"change_review"}` or
+`slopgate --json report --kind change_review` in a build from this checkout.
+The [change review](docs/CHANGE_REVIEW.md) ranks changed files, lists direct
+consumers and likely tests, and summarizes existing suite evidence. It runs
+no project commands and leaves verification and acceptance unchanged.
+
+The report also maps requirements to independent suite receipts, flags
+possible data loss and explains its static test scores. Use
+`slopgate --json record-review` once per task to opt into
+[architecture history and recurring blocker suggestions](docs/CHANGE_REVIEW.md#comparing-tasks).
+The [ten-step benchmark](docs/EVOLUTION_BENCHMARK.md) is a separate, explicit workload.
 
 For a focused Python fix in OpenCode 2, see [scoped line repairs](docs/SCOPED_REPAIR.md). Single-function repairs take a line number and replacement statement. The server checks the candidate syntax before saving. A scoped session automatically runs a unique approved Python test suite from a trusted external policy unless discovery is disabled.
 

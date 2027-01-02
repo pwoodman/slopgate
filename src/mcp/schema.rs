@@ -67,7 +67,7 @@ pub fn tailor(engine: &Engine, page: &mut Value) {
         }
         for t in tools {
             if t["name"] == "probe" {
-                t["description"]=json!(format!("Detected {}. Use kind=auto with a file. kind=symbol with target and qualified symbol returns declaration and callers. kind=health scores functions. See supported_probes on inspect. kind=specialist target=list for more.",if stacks.is_empty(){"mixed sources".into()}else{stacks.join(", ")}));
+                t["description"]=json!(format!("Detected {}. kind=change_review ranks task changes and shows existing evidence. Optional target=path. Use kind=auto with a file. kind=symbol with target and qualified symbol returns declaration and callers. kind=health scores functions. See supported_probes on inspect. kind=specialist target=list for more.",if stacks.is_empty(){"mixed sources".into()}else{stacks.join(", ")}));
             }
         }
     }

@@ -1,5 +1,7 @@
 pub mod behavior;
+mod change_review;
 mod navigation;
+mod review_history;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -2370,8 +2372,31 @@ impl Engine {
         )?)?)
     }
 
+    // Both review entry points hold the repository lock while reading these inputs.
+    fn review_inputs(&self) -> Result<(TaskFile, Baseline)> {
+        if self.root.join(".slopgate/batch.json").try_exists()? {
+            return Err(SgError::fail(
+                "batch_pending",
+                "Recover the pending batch first.",
+            ));
+        }
+        let task = load_task(&self.root)?;
+        if task.policy_hash != self.policy.hash()?
+            || task.policy_hash != Policy::load(&self.root)?.0.hash()?
+        {
+            return Err(SgError::fail(
+                "policy_changed",
+                "Policy changed after begin_task.",
+            ));
+        }
+        let baseline = checked_baseline(&self.root, &task)?;
+        Ok((task, baseline))
+    }
+
     pub fn probe(&self, kind: &str, target: &str) -> Result<Value> {
         match kind {
+            "change_review" => self.change_review(target),
+            "review_history" => self.review_history(),
             "diagnose" => {
                 if target.len() > 16384 {
                     return Err(SgError::fail(
@@ -2606,6 +2631,27 @@ fn suite_checks(
     tree: &str,
     index: &Index,
 ) -> Result<SuiteChecks> {
+    suite_checks_with_links(
+        root,
+        policy,
+        receipts,
+        task,
+        tree,
+        index,
+        &std::cell::OnceCell::new(),
+    )
+}
+
+// The map belongs to this index only. A change review also uses it for direct links.
+fn suite_checks_with_links(
+    root: &Path,
+    policy: &Policy,
+    receipts: &[evidence::Receipt],
+    task: &TaskFile,
+    tree: &str,
+    index: &Index,
+    incoming: &std::cell::OnceCell<BTreeMap<String, Vec<String>>>,
+) -> Result<SuiteChecks> {
     let mut required_commands: BTreeSet<_> = task.required_suites.iter().collect();
     if !policy.acceptance_tests.is_empty() {
         verify_acceptance_inputs(root, policy, task, index)?;
@@ -2623,7 +2669,7 @@ fn suite_checks(
         let conservative =
             task.original_dependents.is_none() && changed.iter().any(|p| !files.contains_key(p));
         if !conservative && !changed.is_empty() {
-            let now = dependents(root, index);
+            let now = incoming.get_or_init(|| dependents(root, index));
             let mut pending: Vec<_> = changed.iter().cloned().collect();
             while let Some(file) = pending.pop() {
                 for path in now
@@ -2948,6 +2994,31 @@ fn graph_from_index(root: &Path, index: &Index) -> Graph {
     graph
 }
 
+fn checked_baseline(root: &Path, task: &TaskFile) -> Result<Baseline> {
+    let stored = baseline::load(root)?;
+    if stored.hashes != task.protected
+        || task.baseline_digest != sha256_hex(&serde_json::to_vec(&stored)?)
+    {
+        return Err(SgError::unverified(
+            "baseline",
+            "Missing or inconsistent baseline. Begin a fresh task.",
+        ));
+    }
+    Ok(stored)
+}
+
+fn baseline_test_counts(baseline: &Baseline) -> BTreeMap<&str, (usize, usize)> {
+    baseline
+        .preexisting_fingerprints
+        .iter()
+        .filter_map(|s| {
+            let (counts, path) = s.strip_prefix("counts:")?.split_once(':')?;
+            let (assertions, disabled) = counts.split_once(',')?;
+            Some((path, (assertions.parse().ok()?, disabled.parse().ok()?)))
+        })
+        .collect()
+}
+
 fn build_analysis(
     root: &Path,
     task: &TaskFile,
@@ -2958,16 +3029,7 @@ fn build_analysis(
     layers: &[crate::policy::LayerRule],
 ) -> Result<Analysis> {
     let baseline = if task.id != "adhoc" {
-        let stored = baseline::load(root)?;
-        if stored.hashes != task.protected
-            || task.baseline_digest != sha256_hex(&serde_json::to_vec(&stored)?)
-        {
-            return Err(SgError::unverified(
-                "baseline",
-                "Missing or inconsistent baseline. Begin a fresh task.",
-            ));
-        }
-        stored
+        checked_baseline(root, task)?
     } else {
         Baseline {
             schema: 1,
@@ -2989,15 +3051,7 @@ fn build_analysis(
     let mut current_tests = Vec::new();
     let mut assertion_delta = 0;
     let mut disabled_added = false;
-    let counts: BTreeMap<_, _> = baseline
-        .preexisting_fingerprints
-        .iter()
-        .filter_map(|s| {
-            s.strip_prefix("counts:")?
-                .split_once(':')
-                .map(|(v, k)| (k, v))
-        })
-        .collect();
+    let counts = baseline_test_counts(&baseline);
     for indexed in &index.files {
         if !scopes.is_empty()
             && !path_in_scope(&indexed.path, scopes)
@@ -3040,8 +3094,7 @@ fn build_analysis(
             if !unchanged && captured {
                 let (before, skipped) = counts
                     .get(indexed.path.as_str())
-                    .and_then(|v| v.split_once(','))
-                    .and_then(|(a, b)| Some((a.parse::<usize>().ok()?, b.parse::<usize>().ok()?)))
+                    .copied()
                     .unwrap_or_default();
                 if rules::assertion_count(&text) < before {
                     assertion_delta = -1;

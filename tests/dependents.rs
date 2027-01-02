@@ -49,6 +49,14 @@ fn changed_and_deleted_shared_code_require_transitive_but_not_unrelated_suites()
         } else {
             fs::write(p.join("shared/rate.ts"), "export const rate = 2;\n").unwrap();
         }
+        let review = engine.probe("change_review", "").unwrap();
+        let links = &review["review_first"][0]["links"];
+        assert_eq!(
+            links["snapshot"],
+            if remove { "baseline" } else { "current" }
+        );
+        assert_eq!(links["importers"], json!(["billing/fee.ts"]));
+        assert_eq!(review["evidence"]["missing_or_invalid_suites"], 2);
         let report = engine.verify(None).unwrap();
         assert_eq!(
             report["missing_suites"],

@@ -17,6 +17,16 @@ See the [current usage guide](benchmarks/review/README.md) for project, profile,
 review, unused and dependency probes, cross-file verification and failure guidance.
 Starting the new binary requires no change to tool names or arguments.
 
+For a [review of changes since task start](CHANGE_REVIEW.md), use
+`probe {"kind":"change_review"}`. The optional `target` limits the displayed
+files to a path or directory. For a single test file without an active task,
+`kind=review` can flag a numeric assertion about a named constant.
+
+Use `probe {"kind":"specialist","target":"record_review"}` to discover the
+optional local history writer. Call `record_review` with an empty object to
+sample the active task. `probe {"kind":"review_history"}` reads saved samples
+without rescanning the project. See [history limits](CHANGE_REVIEW.md#comparing-tasks).
+
 ## Discovery
 
 The stdio server supports the initialize and initialized handshake and per-request version metadata. Protocol versions listed in the source are 2026-07-28, 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05. Version negotiation in the server alone cannot demonstrate client interoperability.
