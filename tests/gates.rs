@@ -145,9 +145,13 @@ fn process_tree_timeout_kills_the_grandchild() {
     assert_eq!(String::from_utf8(warm.stdout).unwrap().trim(), "ready");
     let pid_file = root.join("child.pid");
     let marker = pid_file.clone();
+    // Preflight hashes the debug executable before the command timeout starts.
+    // Keep observing through preflight and execution, even on a slow runner.
+    let (stop, finished) = std::sync::mpsc::channel::<()>();
     let observed = thread::spawn(move || {
-        let start = std::time::Instant::now();
-        while start.elapsed() < Duration::from_secs(8) {
+        while let Err(std::sync::mpsc::RecvTimeoutError::Timeout) =
+            finished.recv_timeout(Duration::from_millis(20))
+        {
             if let Some(pid) = std::fs::read_to_string(&marker)
                 .ok()
                 .and_then(|s| s.trim().parse::<u32>().ok())
@@ -156,7 +160,6 @@ fn process_tree_timeout_kills_the_grandchild() {
                     return Some(pid);
                 }
             }
-            thread::sleep(Duration::from_millis(20));
         }
         None
     });
@@ -185,6 +188,7 @@ fn process_tree_timeout_kills_the_grandchild() {
         },
     )
     .unwrap();
+    drop(stop);
     assert!(
         receipt.timed_out,
         "status {} isolation {}",
