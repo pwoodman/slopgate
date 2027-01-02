@@ -1359,6 +1359,7 @@ fn tools_list(cursor: Option<&Value>, view: Presentation) -> Result<Value, SgErr
         .filter(|tool| {
             (!minimal()
                 && !view.compact
+                && tool["name"] != "record_review"
                 && !crate::engine::behavior::is_tool(tool["name"].as_str().unwrap_or("")))
                 || view
                     .extra
@@ -1409,7 +1410,7 @@ fn tools_list(cursor: Option<&Value>, view: Presentation) -> Result<Value, SgErr
             }
             if tool["name"] == "probe" {
                 tool["description"] = json!(
-                    "kind=symbol target=file symbol=qualified name for signature and callers. health target=file for scores. mcp_config for local server settings. auto for review or lifecycle. repair target=source caller=public tests sample=traceback editable=[names]. Add symbol and replacement to preview. diagnose target=redacted failure. Also syntax, unused, dependencies, project, config, profile, research, regex, sql, html, http, browser, tools, client_health. specialist target=list or name."
+                    "kind=change_review ranks task changes and shows existing evidence. Optional target=path. kind=symbol target=file symbol=qualified name for signature and callers. health target=file for scores. mcp_config for local server settings. auto for review or lifecycle. repair target=source caller=public tests sample=traceback editable=[names]. Add symbol and replacement to preview. diagnose target=redacted failure. Also syntax, unused, dependencies, project, config, profile, research, regex, sql, html, http, browser, tools, client_health. specialist target=list or name."
                 );
             }
         }
@@ -1565,8 +1566,10 @@ fn validate(name: &str, args: &Value) -> Result<(), SgError> {
     }
     if name == "probe" {
         let kind = args["kind"].as_str().unwrap_or("tools");
-        if !matches!(kind, "tools" | "dependencies" | "client_health")
-            && !obj.contains_key("target")
+        if !matches!(
+            kind,
+            "tools" | "dependencies" | "client_health" | "change_review" | "review_history"
+        ) && !obj.contains_key("target")
         {
             return Err(SgError::fail("args", "Missing target for probe"));
         }
@@ -1587,7 +1590,7 @@ fn validate(name: &str, args: &Value) -> Result<(), SgError> {
         for key in obj.keys() {
             let valid = match key.as_str() {
                 "kind" | "full" => true,
-                "target" => kind != "tools",
+                "target" => !matches!(kind, "tools" | "review_history"),
                 "dialect" => kind == "sql",
                 "sample" => matches!(kind, "regex" | "client_health" | "repair"),
                 "caller" | "detail" | "editable" => kind == "repair",
@@ -1841,11 +1844,11 @@ fn tool_defs() -> Vec<Value> {
         ),
         (
             "probe",
-            "Use kind=symbol with target and qualified symbol for signature, examples and possible callers. health scores definitions. mcp_config reviews local JSON, JSONC or TOML server settings without execution. auto selects review or lifecycle. repair accepts Python, JS/TS, Go, Rust or Java source, caller public tests, sample traceback and optional editable names. Add symbol and replacement for preview. diagnose accepts redacted failure text. Other kinds include lifecycle, client_health, review, dependencies, unused, project, config, syntax, research, specialist, sql, html, regex, profile, http, browser and tools.",
+            "Use kind=change_review for ranked task changes, direct dependents and existing suite evidence without running commands. Optional target filters by path. kind=symbol with target and qualified symbol for signature, examples and possible callers. health scores definitions. mcp_config reviews local JSON, JSONC or TOML server settings without execution. auto selects review or lifecycle. repair accepts Python, JS/TS, Go, Rust or Java source, caller public tests, sample traceback and optional editable names. Add symbol and replacement for preview. diagnose accepts redacted failure text. Other kinds include lifecycle, client_health, review, dependencies, unused, project, config, syntax, research, specialist, sql, html, regex, profile, http, browser and tools.",
             json!({
                 "type": "object",
                 "additionalProperties": false,
-                "properties": {"kind": string(), "target": string(),"caller":string(),"sample":string(),"symbol":string(),"replacement":string(),"dialect":string(),"engine":string(),"flags":string(),
+                "properties": {"kind": {"type":"string","description":"review_history reads saved trends. Use specialist target=record_review to discover explicit recording."}, "target": string(),"caller":string(),"sample":string(),"symbol":string(),"replacement":string(),"dialect":string(),"engine":string(),"flags":string(),
                     "min_health":{"type":"integer","minimum":1,"maximum":10,"description":"kind=health reports functions below this threshold. Specify symbol to score one definition."},
                     "editable":{"type":"array","items":{"type":"string","minLength":1,"maxLength":512},"minItems":1,"maxItems":64,"description":"Restrict repair suggestions to exact qualified names."},"detail":{"type":"string","enum":["minimal","focused","expanded"],"description":"Repair evidence depth. Default focused."},
                     "discover":{"type":"boolean","description":"kind=symbol only. Fill unused also slots with direct importers or likely tests from the project index."},
@@ -1895,6 +1898,11 @@ fn tool_defs() -> Vec<Value> {
         }
         return tools;
     }
+    names.push((
+        "record_review",
+        "Save an advisory architecture sample for the active task in local review history. Replaces this task's previous sample. Runs no suites.",
+        open(),
+    ));
     for &(name, description) in crate::engine::behavior::TOOLS {
         let mut schema = json!({"type":"object","additionalProperties":false,"properties":{}});
         if !matches!(name, "capture_behavior") {
@@ -2515,6 +2523,7 @@ fn call_tool(engine: &Engine, name: &str, args: &Value) -> Result<Value, SgError
                 .and_then(|v| v.as_str())
                 .unwrap_or("general"),
         )),
+        "record_review" => engine.record_review(),
         "verify_slop" => engine.verify(args.get("scope").and_then(|v| v.as_str())),
         tool if crate::engine::behavior::is_tool(tool) => {
             crate::engine::behavior::call(engine, tool, args)

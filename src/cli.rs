@@ -28,6 +28,8 @@ enum Command {
         http: Option<std::net::SocketAddr>,
     },
     Gc,
+    /// Save one advisory architecture sample for the active task.
+    RecordReview,
     /// Select a launcher profile without creating project state.
     Workflow,
     Begin {
@@ -71,8 +73,12 @@ enum Command {
         network: bool,
     },
     Report {
+        /// doctor, requirements, rules, capabilities, change_review or review_history.
         #[arg(long, default_value = "doctor")]
         kind: String,
+        /// Limit change_review rows to this project-relative file or directory.
+        #[arg(long)]
+        target: Option<String>,
     },
     Doctor,
     Init,
@@ -114,6 +120,7 @@ pub fn run_from(args: Vec<String>) -> ExitCode {
     let result = match cli.command {
         Command::Workflow => crate::workflow::detect(&root),
         Command::Gc => Engine::open(root).and_then(|e|e.gc()),
+        Command::RecordReview => Engine::open(root).and_then(|e| e.record_review()),
         Command::Serve {http} => { if let Some(addr)=http{std::process::exit(crate::mcp::serve_http(root,addr));}
             std::process::exit(crate::mcp::serve(root));
         }
@@ -127,7 +134,7 @@ pub fn run_from(args: Vec<String>) -> ExitCode {
             Engine::open(root).and_then(|engine| engine.find_docs(&query, package.as_deref(), version.as_deref(), network))
         }
         Command::Doctor => Engine::open(root).and_then(|engine| engine.doctor()),
-        Command::Report { kind } => report(&root, &kind),
+        Command::Report { kind, target } => report(&root, &kind, target.as_deref()),
         Command::Init => init(&root),
         Command::InstallHook { host, dry_run, uninstall } => {
             crate::hooks::apply(&root, &host, uninstall, dry_run).map(|plan| serde_json::json!({"path": plan.path, "enforceable": plan.enforceable, "note": plan.note, "dry_run": dry_run}))
@@ -186,8 +193,18 @@ fn init(root: &std::path::Path) -> crate::error::Result<serde_json::Value> {
     Ok(serde_json::json!({"status": "PASS", "policy": policy_path}))
 }
 
-fn report(root: &std::path::Path, kind: &str) -> crate::error::Result<serde_json::Value> {
+fn report(
+    root: &std::path::Path,
+    kind: &str,
+    target: Option<&str>,
+) -> crate::error::Result<serde_json::Value> {
     match kind {
+        "change_review" => Engine::open(root.to_path_buf())?.probe(kind, target.unwrap_or("")),
+        _ if target.is_some() => Err(crate::SgError::fail(
+            "args",
+            "--target requires --kind change_review",
+        )),
+        "review_history" => Engine::open(root.to_path_buf())?.probe(kind, ""),
         "requirements" => Ok(serde_json::json!({"rows": crate::engine::requirement_catalog()})),
         "rules" => Ok(serde_json::json!({
             "count": crate::rules::rule_count(),

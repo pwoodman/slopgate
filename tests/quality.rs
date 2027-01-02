@@ -21,6 +21,224 @@ fn start(files: &[(&str, &str)]) -> (tempfile::TempDir, Engine) {
 }
 
 #[test]
+fn change_review_prioritizes_the_task_delta_without_issuing_evidence() {
+    let (tmp, e) = start(&[
+        ("auth.py", "enabled = True\n"),
+        ("a.py", "value = 1\n"),
+        ("rate.py", "RATE = 1\n"),
+        ("cart.py", "from rate import RATE\n"),
+        ("test_rate.py", "from rate import RATE\nassert RATE == 1\n"),
+    ]);
+    let p = tmp.path();
+    assert_eq!(e.probe("change_review", "").unwrap()["changed_files"], 0);
+    fs::write(p.join("a.py"), "value = 2\n").unwrap();
+    fs::write(p.join("rate.py"), "RATE = 2\n").unwrap();
+    let request = json!({"id":1,"jsonrpc":"2.0","method":"tools/call","params":{
+        "name":"probe","arguments":{"kind":"change_review"}
+    }});
+    let reply: Value =
+        serde_json::from_str(&mcp::handle_line(&e, &request.to_string(), true).unwrap()).unwrap();
+    let review = &reply["result"]["structuredContent"];
+    assert_eq!(review["changed_files"], 2, "{reply}");
+    let first = &review["review_first"][0];
+    assert_eq!(first["path"], "rate.py");
+    assert_eq!(first["links"]["importers"], json!(["cart.py"]));
+    assert_eq!(first["links"]["related_tests"], json!(["test_rate.py"]));
+    assert_eq!(first["links"]["related_test_count"], 1);
+    fs::write(p.join("auth.py"), "enabled = False\n").unwrap();
+    fs::write(p.join("extra.py"), "value = 3\n").unwrap();
+    let updated = e.probe("change_review", "").unwrap();
+    assert_eq!(updated["review_first"][0]["path"], "auth.py");
+    assert_eq!(updated["outside_scope"], 1);
+    assert_eq!(updated["evidence"]["accepted_suites"], 0);
+    assert_eq!(updated["advisory_only"], true);
+    assert!(updated.get("status").is_none());
+    assert!(
+        slopgate::evidence::for_task(p, updated["task_id"].as_str().unwrap())
+            .unwrap()
+            .is_empty()
+    );
+    let single = e.probe("change_review", "extra.py").unwrap();
+    assert_eq!(single["changed_files"], 4);
+    assert_eq!(single["review_first"].as_array().unwrap().len(), 1);
+    assert_eq!(single["review_first"][0]["change"], "added");
+    assert_eq!(single["review_first"][0]["outside_scope"], true);
+    assert_eq!(
+        e.probe("change_review", ".").unwrap()["review_first"],
+        updated["review_first"]
+    );
+    assert!(e.probe("change_review", "../escape").is_err());
+}
+
+#[test]
+fn change_review_exposes_test_drift_and_bounds_the_list() {
+    let (tmp, e) = start(&[(
+        "test_post.py",
+        "def test_post():\n    assert post(280)\n    assert not post(281)\n",
+    )]);
+    let file = tmp.path().join("test_post.py");
+    fs::write(
+        &file,
+        "@pytest.mark.skip\ndef test_post():\n    assert MAX_CHARS == 280\n",
+    )
+    .unwrap();
+    let review = e.probe("change_review", "").unwrap();
+    let counts = &review["review_first"][0]["test_counts"];
+    assert_eq!(counts["assertions_before"], 2);
+    assert_eq!(counts["assertions_now"], 1);
+    assert_eq!(counts["disabled_now"], 1);
+    assert_eq!(counts["constant_assertion_line"], 3);
+    fs::remove_file(file).unwrap();
+    for i in 0..9 {
+        fs::write(tmp.path().join(format!("new{i}.py")), "x = 1\n").unwrap();
+    }
+    let all = e.probe("change_review", "").unwrap();
+    assert_eq!(all["omitted_matches"], 2);
+    let single = e.probe("change_review", "test_post.py").unwrap();
+    assert_eq!(single["review_first"][0]["change"], "left_index");
+    assert!(single["review_first"][0]["links"].is_null());
+}
+
+#[test]
+fn constant_review_distinguishes_behavior_and_quoted_examples() {
+    let (tmp, e) = start(&[("test_post.py", "pass\n")]);
+    for (path, text, expected) in [
+        (
+            "test_post.py",
+            "assert MAX_CHARS == 280  # boundary\n",
+            true,
+        ),
+        ("post.test.ts", "expect(MAX_CHARS).toBe(280);\n", true),
+        (
+            "post_test.rs",
+            "fn check() {\n    assert_eq!(MAX_CHARS, 280);\n}\n",
+            true,
+        ),
+        ("test_post.py", "assert accepts(MAX_CHARS) == 1\n", false),
+        ("test_post.py", "assert MAX_CHARS == 560 // 2\n", false),
+        (
+            "test_post.py",
+            "example = '''\nassert MAX_CHARS == 280\n'''\n",
+            false,
+        ),
+        (
+            "post.test.ts",
+            "/*\nexpect(MAX_CHARS).toBe(280);\n*/\n",
+            false,
+        ),
+        ("post.py", "assert MAX_CHARS == 280\n", false),
+    ] {
+        fs::write(tmp.path().join(path), text).unwrap();
+        let report = e.probe("review", path).unwrap();
+        let flagged = report["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|hit| hit["check"] == "constant_assertion");
+        assert_eq!(flagged, expected, "{path} {text}");
+    }
+}
+
+#[test]
+fn history_replaces_retries_and_compares_distinct_tasks() {
+    let (tmp, e) = start(&[("api.py", "def price(x):\n    return x\n")]);
+    let first = e.record_review().unwrap();
+    assert_eq!(first["recorded_tasks"], 1);
+    assert!(first["latest_delta"].is_null());
+    assert_eq!(e.record_review().unwrap()["recorded_tasks"], 1);
+    e.begin(
+        "extend",
+        vec!["price".into()],
+        vec!["edge cases".into()],
+        vec!["api.py".into()],
+        "baseline",
+        None,
+    )
+    .unwrap();
+    let body = "    if amount < 0:\n        return 0\n    if amount > 100:\n        return 100\n    return amount\n";
+    fs::write(
+        tmp.path().join("api.py"),
+        format!("def price(amount):\n{body}\ndef copy(amount):\n{body}"),
+    )
+    .unwrap();
+    let request = json!({"id":1,"jsonrpc":"2.0","method":"tools/call","params":{
+        "name":"record_review","arguments":{}
+    }});
+    let reply: Value =
+        serde_json::from_str(&mcp::handle_line(&e, &request.to_string(), true).unwrap()).unwrap();
+    let recorded = &reply["result"]["structuredContent"];
+    assert_eq!(recorded["latest_delta"]["max_branches"], 2, "{reply}");
+    assert_eq!(recorded["latest_delta"]["duplicate_bodies"], 1);
+    let restarted = Engine::open(tmp.path().into()).unwrap();
+    let history = restarted.probe("review_history", "").unwrap();
+    assert_eq!(history["samples"].as_array().unwrap().len(), 2);
+    fs::write(tmp.path().join("api.py"), "def bad(:\n").unwrap();
+    let partial = restarted.record_review().unwrap();
+    assert_eq!(partial["recorded_tasks"], 2);
+    assert!(partial["latest_delta"].is_null());
+    assert_eq!(partial["recorded"]["metrics"]["skipped"], 1);
+}
+
+#[test]
+fn deletion_review_masks_strings_and_comments_and_preserves_locations() {
+    let (tmp, e) = start(&[("api.py", "pass\n"), ("setup.sql", "SELECT 1;\n")]);
+    fs::write(
+        tmp.path().join("api.py"),
+        "example = 'shutil.rmtree(path)'\n# os.remove(path)\n",
+    )
+    .unwrap();
+    fs::write(
+        tmp.path().join("setup.sql"),
+        "-- DROP TABLE a;\nSELECT 'TRUNCATE b';\nDELETE FROM c;\n",
+    )
+    .unwrap();
+    let report = e.probe("change_review", "").unwrap();
+    assert_eq!(report["files_with_deletion_signals"], 1);
+    assert_eq!(
+        report["review_first"][0]["destructive_operations"],
+        json!([{"kind":"sql_delete","line":3}])
+    );
+    fs::write(
+        tmp.path().join("api.py"),
+        "import shutil\nshutil.rmtree(path)\n",
+    )
+    .unwrap();
+    let report = e.probe("change_review", "api.py").unwrap();
+    assert_eq!(
+        report["review_first"][0]["destructive_operations"][0]["kind"],
+        "directory_delete"
+    );
+}
+
+#[test]
+fn behavioral_score_discloses_its_signals() {
+    let (tmp, e) = start(&[("test_price.py", "assert LIMIT == 4\n")]);
+    let constant = e.probe("review", "test_price.py").unwrap();
+    assert_eq!(constant["test_quality"]["score"], 0);
+    let file = tmp.path().join("test_price.py");
+    fs::write(&file, "assert True\nassert value == value\n").unwrap();
+    assert_eq!(
+        e.probe("review", "test_price.py").unwrap()["test_quality"]["score"],
+        0
+    );
+    fs::write(&file, "def test_negative():\n    assert price(-1) == 0\n").unwrap();
+    let good = e.probe("change_review", "").unwrap();
+    assert_eq!(
+        good["review_first"][0]["test_counts"]["quality"]["score"],
+        5
+    );
+    fs::write(
+        &file,
+        "a = Mock()\nb = Mock()\nc = Mock()\nassert inspect.getsource(price)\n",
+    )
+    .unwrap();
+    let weak = e.probe("review", "test_price.py").unwrap();
+    let concerns = weak["test_quality"]["concerns"].as_array().unwrap();
+    assert!(concerns.contains(&json!("multiple_mocks")));
+    assert!(concerns.contains(&json!("source_inspection")));
+}
+
+#[test]
 fn changed_signature_blocker_survives_partial_checks_and_restart() {
     let (tmp, e) = start(&[
         ("api.py", "def cost(x):\n    return x\n"),

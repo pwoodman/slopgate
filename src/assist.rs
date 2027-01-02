@@ -1,4 +1,5 @@
 //! Advisory, file-local checks. Never authorize a release or delete a symbol.
+pub(crate) mod quality;
 use crate::{
     error::{Result, SgError},
     parse, util,
@@ -63,6 +64,27 @@ fn parse_review(lang: &str, source: &str) -> Option<tree_sitter::Tree> {
         return None;
     }
     crate::grammar::parse_bounded(lang, source, std::time::Instant::now())
+}
+
+// A named limit may itself be public. Suggest a boundary case without failing the gate.
+pub(crate) const CONSTANT_ADVICE: &str =
+    "Check what depends on this value. For a limit, exercise inputs at and just beyond it.";
+
+fn constant_assertion(code: &str) -> Option<usize> {
+    static PATTERN: LazyLock<Option<Regex>> = LazyLock::new(|| {
+        Regex::new(
+            r"(?x) ^\s* (?:
+                assert\s+ [A-Z][A-Z0-9_]+ \s*==\s* [0-9]+
+              | (?:self\.assertEqual|assert_eq!) \s*\(\s* [A-Z][A-Z0-9_]+ \s*,\s* [0-9]+ \s*\)
+              | expect\s*\(\s* [A-Z][A-Z0-9_]+ \s*\)\.to(?:Be|Equal)\s*\(\s* [0-9]+ \s*\)
+            ) \s*;?\s*$",
+        )
+        .ok()
+    });
+    let pattern = PATTERN.as_ref()?;
+    code.lines()
+        .position(|line| pattern.is_match(line))
+        .map(|line| line + 1)
 }
 
 fn ancestor<'a>(n: tree_sitter::Node<'a>, kinds: &[&str]) -> Option<tree_sitter::Node<'a>> {
@@ -742,7 +764,7 @@ pub fn probe(root: &Path, path: &str, limit: u64, kind: &str, cache: &ProbeCache
             }
             _ => "review",
         };
-        let mut report = file_probe(&file, source, selected)?;
+        let mut report = file_probe(Path::new(path), source, selected)?;
         report["check"] = json!(selected);
         report["evidence"] = json!("static");
         if report["total"] != 0 {
@@ -750,7 +772,7 @@ pub fn probe(root: &Path, path: &str, limit: u64, kind: &str, cache: &ProbeCache
         }
         report
     } else {
-        file_probe(&file, source, kind)?
+        file_probe(Path::new(path), source, kind)?
     };
     let mut entries = cache.lock().unwrap_or_else(|e| e.into_inner());
     if entries.len() >= 32 {
@@ -782,10 +804,24 @@ fn file_probe(file: &Path, source: &str, kind: &str) -> Result<Value> {
                 return lifecycle(lang, source, parsed);
             }
             let mut hits = review_tree(lang, source, parsed);
+            let quality = if crate::engine::is_test_path(&file.to_string_lossy()) {
+                quality::assess(file, source, Some(parsed))
+            } else {
+                None
+            };
+            if let Some(line) = quality.as_ref().and_then(|q| q.constant_line) {
+                hits.push(
+                    json!({"check":"constant_assertion","line":line,"review":CONSTANT_ADVICE}),
+                );
+                hits.sort_by_key(|h| h["line"].as_u64());
+            }
             let count = hits.len();
             hits.truncate(6);
             let mut result =
                 json!({"scope":"file-local review prompts only","total":count,"items":hits});
+            if let Some(score) = quality {
+                result["test_quality"] = json!(score);
+            }
             if source.len() <= 262144 {
                 match unused(lang, source, tree.as_ref()) {
                     Ok(mut report) => {
